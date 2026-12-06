@@ -421,6 +421,12 @@ html,body{overflow-x:clip}
 .rb-menu .sm-socials{padding-top:28px;gap:10px}
 .rb-menu .sm-socials-title{font-size:13px;font-weight:600;letter-spacing:.04em;color:#7D5E00}
 .rb-menu .sm-socials-link{font-size:16px;color:#0B0B0B}
+
+/* trabalho em destaque: primeiro da grade, ocupando todas as colunas */
+.work.is-feature{column-span:all;margin-bottom:56px}
+.work.is-feature .frame{max-width:560px;margin:0 auto}
+.work.is-feature figcaption{max-width:560px;margin:16px auto 0;font-size:18px}
+@media (max-width:860px){.work.is-feature{margin-bottom:32px}.work.is-feature figcaption{font-size:16px}}
 </style>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -498,6 +504,10 @@ html,body{overflow-x:clip}
       <div class="sec-aside"><a class="more" href="https://www.instagram.com/jhowink/" target="_blank" rel="noopener">Ver todos no Instagram</a></div>
     </div>
     <div class="works">
+      <figure class="work is-feature">
+        <button class="frame" type="button" aria-label="Ampliar: Guerreiro e dragão"><img src="works/guerreiro-dragao.jpg" alt="Guerreiro e dragão em realismo no antebraço" width="862" height="1300"></button>
+        <figcaption><b>Guerreiro e dragão</b><span>Realismo, antebraço</span></figcaption>
+      </figure>
       <figure class="work">
         <button class="frame" type="button" aria-label="Ampliar: Demônia e morcego"><img src="works/demonia-morcego.jpg" alt="Tattoo darkart de demônia com morcego no antebraço" loading="lazy" width="975" height="1300"></button>
         <figcaption><b>Demônia e morcego</b><span>Darkart, antebraço</span></figcaption>
@@ -505,6 +515,10 @@ html,body{overflow-x:clip}
       <figure class="work">
         <button class="frame" type="button" aria-label="Ampliar: Dragão oriental"><img src="works/dragao-oriental.jpg" alt="Dragão oriental em preto e cinza na panturrilha" loading="lazy" width="1000" height="1231"></button>
         <figcaption><b>Dragão oriental</b><span>Realismo, panturrilha</span></figcaption>
+      </figure>
+      <figure class="work">
+        <button class="frame" type="button" aria-label="Ampliar: Mão geek"><img src="works/mao-geek.jpg" alt="Tattoo geek em fineline nas costas da mão" loading="lazy" width="919" height="1300"></button>
+        <figcaption><b>Mão geek</b><span>Fineline, mão</span></figcaption>
       </figure>
       <figure class="work">
         <button class="frame" type="button" aria-label="Ampliar: Naruto e Kurama"><img src="works/naruto-kurama.jpg" alt="Tattoo geek de Naruto e Kurama no antebraço e na mão" loading="lazy" width="975" height="1300"></button>
@@ -531,20 +545,12 @@ html,body{overflow-x:clip}
         <figcaption><b>Bússola e mapa</b><span>Realismo, antebraço</span></figcaption>
       </figure>
       <figure class="work">
-        <button class="frame" type="button" aria-label="Ampliar: Mão geek"><img src="works/mao-geek.jpg" alt="Tattoo geek em fineline nas costas da mão" loading="lazy" width="919" height="1300"></button>
-        <figcaption><b>Mão geek</b><span>Fineline, mão</span></figcaption>
-      </figure>
-      <figure class="work">
         <button class="frame" type="button" aria-label="Ampliar: Darkart na cabeça"><img src="works/darkart-cabeca.jpg" alt="Tattoo darkart na lateral da cabeça descendo pelo pescoço" loading="lazy" width="975" height="1300"></button>
         <figcaption><b>Darkart na cabeça</b><span>Darkart, cabeça</span></figcaption>
       </figure>
       <figure class="work">
         <button class="frame" type="button" aria-label="Ampliar: Coração e coroa de espinhos"><img src="works/coracao-espinhos.jpg" alt="Coração anatômico com coroa de espinhos no peito" loading="lazy" width="975" height="1300"></button>
         <figcaption><b>Coração e coroa de espinhos</b><span>Blackwork, peito</span></figcaption>
-      </figure>
-      <figure class="work">
-        <button class="frame" type="button" aria-label="Ampliar: Guerreiro e dragão"><img src="works/guerreiro-dragao.jpg" alt="Guerreiro e dragão em realismo no antebraço" loading="lazy" width="862" height="1300"></button>
-        <figcaption><b>Guerreiro e dragão</b><span>Realismo, antebraço</span></figcaption>
       </figure>
     </div>
   </div>
