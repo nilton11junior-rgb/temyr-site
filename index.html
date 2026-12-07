@@ -814,7 +814,7 @@ const Fluid = (() => {
   if (!gl) return fail();
   /* se o sistema derrubar o WebGL (app em segundo plano, pouca memória), entra o fundo de reserva */
   canvas.addEventListener('webglcontextlost',e=>{ e.preventDefault(); document.documentElement.classList.add('no-fluid'); });
-  const cfg = { SIM: MOBILE?96:128, DYE: MOBILE?512:1024, DENS:REDUCE?.9:1.4, VEL:.35, PRESS:.8, ITER: MOBILE?14:20, CURL:REDUCE?12:26, RADIUS: MOBILE?.3:.24, K: MOBILE?.62:.7 };
+  const cfg = { SIM: MOBILE?64:128, DYE: MOBILE?256:1024, DENS:REDUCE?.9:1.4, VEL:.35, PRESS:.8, ITER: MOBILE?8:20, CURL:REDUCE?12:26, RADIUS: MOBILE?.3:.24, K: MOBILE?.62:.7 };
   const VS = `precision highp float;attribute vec2 aPosition;varying vec2 vUv,vL,vR,vT,vB;uniform vec2 texelSize;
   void main(){vUv=aPosition*.5+.5;vL=vUv-vec2(texelSize.x,0.);vR=vUv+vec2(texelSize.x,0.);vT=vUv+vec2(0.,texelSize.y);vB=vUv-vec2(0.,texelSize.y);gl_Position=vec4(aPosition,0.,1.);}`;
   const H = 'precision highp float;precision highp sampler2D;varying vec2 vUv,vL,vR,vT,vB;';
@@ -870,7 +870,7 @@ const Fluid = (() => {
   function dbl(w,h,f){ let a=fbo(w,h,f), b=fbo(w,h,f); return {w,h,tx:1/w,ty:1/h,get read(){return a},get write(){return b},swap(){const t=a;a=b;b=t;}}; }
   function res(r){ let a=gl.drawingBufferWidth/gl.drawingBufferHeight; if(a<1)a=1/a; const mn=Math.round(r),mx=Math.round(r*a); return gl.drawingBufferWidth>gl.drawingBufferHeight?{w:mx,h:mn}:{w:mn,h:mx}; }
   let dye,vel,div,crl,pres,lastW=0;
-  function size(){ const d=Math.min(devicePixelRatio||1, MOBILE?1.25:1.5); const w=Math.round(innerWidth*d), h=Math.round(innerHeight*d);
+  function size(){ const d=MOBILE ? .5 : Math.min(devicePixelRatio||1, 1.5);   /* celular: tinta desenhada em meia resolução e ampliada (ela é borrada de todo jeito) */ const w=Math.round(innerWidth*d), h=Math.round(innerHeight*d);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     if(Math.abs(innerWidth-lastW)>40||!dye){ lastW=innerWidth; const s=res(cfg.SIM),q=res(cfg.DYE);
       const L=FMT.linear?gl.LINEAR:gl.NEAREST; dye=dbl(q.w,q.h,L); vel=dbl(s.w,s.h,L); div=fbo(s.w,s.h,gl.NEAREST); crl=fbo(s.w,s.h,gl.NEAREST); pres=dbl(s.w,s.h,gl.NEAREST); } }
