@@ -1,0 +1,175 @@
+// Fluxos do visitante: F01 abrir e WhatsApp · F02 navegação · F03 trabalhos + lightbox · F04 depoimentos
+// F05 formulário · F06 sem animação (movimento reduzido) · F07 sem WebGL · acessibilidade (axe) em todas as telas.
+const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
+const fs = require('fs'), path = require('path');
+const THREE = process.env.THREE_DIR; // cópia local do three@0.147.0 (o CDN não é alcançável no ambiente de teste)
+const WA = 'https://wa.me/message/DBFFLYWKSNBGF1';
+
+test.beforeEach(async ({ page }, info) => {
+  info.errors = [];
+  if (THREE) await page.route(/cdn\.jsdelivr\.net\/npm\/three@0\.147\.0\/(.*)/, r => {
+    const m = r.request().url().match(/three@0\.147\.0\/(.*)$/);
+    r.fulfill({ path: path.join(THREE, m[1]), contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' } }); });
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '', contentType: 'text/css' }));
+  await page.addInitScript(() => document.addEventListener('securitypolicyviolation', e => (window.__csp = window.__csp || []).push(e.violatedDirective + ' ' + e.blockedURI)));
+  page.on('pageerror', e => info.errors.push('pageerror: ' + e.message));
+  page.on('console', m => { if (m.type() === 'error') info.errors.push('console: ' + m.text()); });
+  page.on('response', r => { if (r.status() >= 400 && r.url().startsWith('http://127.0.0.1')) info.errors.push(r.status() + ' ' + r.url()); });
+});
+test.afterEach(async ({ page }, info) => {
+  const csp = await page.evaluate(() => window.__csp || []).catch(() => []);
+  if (!/A11Y/.test(info.title)) expect(csp, 'violações de CSP').toEqual([]); // o axe injeta scripts próprios
+  expect(info.errors.filter(e => !(/A11Y/.test(info.title) && /Content Security Policy/.test(e))), 'erros no console/rede').toEqual([]);
+});
+const goSection = (page, id) => page.evaluate(id => document.getElementById(id).scrollIntoView(), id);
+
+test('F01-H1 abre, hero visível e todos os botões de WhatsApp apontam pro link certo', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const links = page.locator(`a[href="${WA}"]`);
+  expect(await links.count()).toBeGreaterThanOrEqual(4);
+  for (const a of await links.all()) { await expect(a).toHaveAttribute('target', '_blank'); await expect(a).toHaveAttribute('rel', /noopener/); }
+});
+
+test('F02-H1 navegação leva a cada seção (menu do celular ou do topo)', async ({ page, isMobile }) => {
+  await page.goto('/'); await page.waitForTimeout(1500);
+  for (const [label, id] of [['Trabalhos', 'trabalhos'], ['Processo', 'processo'], ['Contato', 'contato']]) {
+    if (isMobile) {
+      await page.getByRole('button', { name: /menu/i }).click();
+      await page.getByRole('menuitem', { name: new RegExp(label, 'i') }).or(page.locator('.sm-panel-item', { hasText: label })).first().click();
+    } else {
+      const nav = page.locator('header').getByRole('link', { name: new RegExp('^' + label, 'i') });
+      if (!(await nav.count())) continue;
+      await nav.first().click();
+    }
+    await page.waitForTimeout(1800);
+    const top = await page.evaluate(id => { const s = document.getElementById(id); const st = s.closest('.pin-spacer') || s; return st.getBoundingClientRect().top; }, id);
+    expect(Math.abs(top), `${label} perto do topo`).toBeLessThan(260);
+  }
+});
+
+test('F03-H1 trabalhos: 12 fotos com legenda, lightbox abre e fecha (botão e Esc)', async ({ page }) => {
+  await page.goto('/'); await page.waitForTimeout(1200);
+  const frames = page.getByRole('button', { name: /^Ampliar:/ });
+  await expect(frames).toHaveCount(12);
+  await expect(page.locator('.work figcaption b')).toHaveCount(12);
+  await goSection(page, 'trabalhos'); await page.waitForTimeout(1500);
+  const first = page.getByRole('button', { name: 'Ampliar: Guerreiro e dragão' });
+  await first.click({ force: true });
+  const dlg = page.locator('#lb'); await expect(dlg).toHaveAttribute('open', '');
+  await expect(page.locator('#lbCap')).toContainText('Guerreiro e dragão');
+  await page.getByRole('button', { name: 'Fechar' }).click(); await expect(dlg).not.toHaveAttribute('open', '');
+  await first.click({ force: true }); await expect(dlg).toHaveAttribute('open', '');
+  await page.keyboard.press('Escape'); await expect(dlg).not.toHaveAttribute('open', '');
+});
+
+test('F03-E1 carrossel: rola pra direita e passa por todos os cards', async ({ page, isMobile }) => {
+  await page.goto('/'); await page.waitForTimeout(1500);
+  const stage = page.locator('.wheel-stage'); await expect(stage).toHaveCount(1);
+  const y = await page.evaluate(() => document.querySelector('.wheel-stage').getBoundingClientRect().top + scrollY);
+  await page.evaluate(y => scrollTo(0, y + 5), y); await page.waitForTimeout(1500);
+  const c0 = await page.locator('.wheel-count').textContent();
+  const end = await page.evaluate(() => ScrollTrigger.getAll().find(t => t.pin && t.pin.classList.contains('wheel-stage')).end);
+  // rola com a roda do mouse / dedo até passar do fim do carrossel (como uma pessoa faria; o Lenis desfaz saltos de scrollTo)
+  await page.mouse.move(200, 400);
+  for (let i = 0; i < 400 && (await page.evaluate(() => scrollY)) < end + 40; i++) { await page.mouse.wheel(0, 240); await page.waitForTimeout(25); }
+  await page.evaluate(e => scrollTo(0, Math.min(scrollY, e - 2)), end); await page.waitForTimeout(3500);
+  const c1 = await page.locator('.wheel-count').textContent();
+  expect(c0.trim()).toMatch(/^01 \//); expect(c1.trim()).toMatch(/^12 \/ 12$/);
+});
+
+test('F04-H1 depoimentos: próximo e anterior trocam o depoimento', async ({ page }) => {
+  await page.goto('/'); await goSection(page, 'depoimentos'); await page.waitForTimeout(1200);
+  const n = page.locator('#qN'); const a = await n.textContent();
+  await page.getByRole('button', { name: 'Próximo depoimento' }).click(); await page.waitForTimeout(900);
+  const b = await n.textContent(); expect(b).not.toBe(a);
+  await page.getByRole('button', { name: 'Depoimento anterior' }).click(); await page.waitForTimeout(900);
+  expect(await n.textContent()).toBe(a);
+});
+
+test('F05-N1 formulário vazio mostra erro e não monta mensagem', async ({ page }) => {
+  await page.goto('/'); await goSection(page, 'contato'); await page.waitForTimeout(800);
+  await page.getByRole('button', { name: 'Montar minha mensagem' }).click();
+  await expect(page.locator('#formErr')).toBeVisible(); await expect(page.locator('#out')).toBeHidden();
+});
+
+test('F05-H1 formulário completo (acentos, emoji, texto longo) monta a mensagem e copia', async ({ page, context, browserName }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+  await page.goto('/'); await goSection(page, 'contato'); await page.waitForTimeout(800);
+  await page.getByLabel('Seu nome').fill('João Ação 🐉');
+  await page.getByLabel('Estilo').selectOption('Realismo');
+  await page.getByLabel('Sua ideia').fill('Um dragão <script>alert(1)</script> "aspas" & ' + 'x'.repeat(900));
+  await page.getByLabel('Local do corpo').fill('antebraço');
+  await page.getByLabel('Sim').check();
+  await page.getByRole('button', { name: 'Montar minha mensagem' }).click();
+  const out = page.locator('#outText'); await expect(page.locator('#out')).toBeVisible();
+  const txt = await out.inputValue();
+  expect(txt).toContain('João Ação 🐉'); expect(txt).toContain('Realismo'); expect(txt).toContain('<script>alert(1)</script>');
+  expect(txt.length).toBeLessThan(1300); // ideia limitada a 800 caracteres
+  expect(await page.evaluate(() => typeof window.alert === 'function' && !document.querySelector('#out script'))).toBe(true);
+  await page.getByRole('button', { name: /Copiar/ }).click();
+  await expect(page.getByRole('link', { name: 'Abrir WhatsApp' })).toHaveAttribute('href', WA);
+});
+
+test('F06-H1 movimento reduzido: grade normal no lugar do carrossel, sem erros', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '' }));
+  await page.goto('/'); await page.waitForTimeout(1500);
+  await expect(page.locator('.wheel-stage')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Ampliar:/ })).toHaveCount(12);
+  expect(errs.filter(e => !/GLTF|THREE/.test(e))).toEqual([]); await ctx.close();
+});
+
+test('F07-H1 sem WebGL: página funciona e logo 2D continua', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.addInitScript(() => { const o = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, a) { return /webgl/.test(t) ? null : o.call(this, t, a); }; });
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '' }));
+  await page.goto('/'); await page.waitForTimeout(2500);
+  await expect(page.locator('.hero-logo .logo-full')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.classList.contains('no-fluid'))).toBe(true);
+  const H = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < H; y += 700) { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(120); }
+  expect(errs.filter(e => !/GLTF|THREE/.test(e))).toEqual([]); await ctx.close();
+});
+
+test('A11Y acessibilidade (axe) no topo e no contato', async ({ page }) => {
+  await page.goto('/'); await page.waitForTimeout(1500);
+  const r1 = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze();
+  await goSection(page, 'contato'); await page.waitForTimeout(1200);
+  const r2 = await new AxeBuilder({ page }).include('#contato').analyze();
+  const sum = [...r1.violations, ...r2.violations].map(v => `${v.impact} ${v.id}: ${v.nodes.length}x ${v.nodes[0].target.join(' ')}`);
+  fs.writeFileSync(path.join(__dirname, `axe-${test.info().project.name}.txt`), sum.join('\n'));
+  expect(sum.filter(s => /^(critical|serious)/.test(s)), 'problemas graves de acessibilidade').toEqual([]);
+  expect(sum.filter(s => /empty-heading/.test(s)), 'títulos vazios pro leitor de tela').toEqual([]);
+});
+
+test('F02-E1 celular: menu abre, fecha com Esc e fica inacessível quando fechado', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'só celular');
+  await page.goto('/'); await page.waitForTimeout(1500);
+  const panel = page.locator('#staggered-menu-panel');
+  expect(await panel.evaluate(p => p.inert)).toBe(true);
+  await page.getByRole('button', { name: /menu/i }).click(); await page.waitForTimeout(700);
+  expect(await panel.evaluate(p => p.inert)).toBe(false);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(700);
+  expect(await panel.evaluate(p => p.inert)).toBe(true);
+});
+
+test('F02-E2 girar/estreitar a tela: navegação nunca some', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'só computador');
+  await page.goto('/'); await page.waitForTimeout(1200);
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(800);
+  await expect(page.locator('.sm-toggle')).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(800);
+  await expect(page.locator('.sm-toggle')).toBeHidden();
+});
+
+test('F05-S1 sem JavaScript o formulário não manda dados pela URL', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false }); const page = await ctx.newPage();
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '' }));
+  await page.goto('/'); await page.locator('#f-nome').fill('Teste', { force: true, timeout: 5000 }); await page.locator('#f-ideia').fill('ideia', { force: true, timeout: 5000 });
+  await page.locator('#quiz button[type=submit]').click({ force: true, timeout: 5000 }); await page.waitForTimeout(800);
+  expect(page.url()).not.toContain('nome='); await ctx.close();
+});

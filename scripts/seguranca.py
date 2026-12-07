@@ -17,13 +17,13 @@ for attrs, body in re.findall(r'<script([^>]*)>(.*?)</script>', html, re.S):
 
 csp = "; ".join([
     "default-src 'self'",
-    "script-src 'self' https://cdn.jsdelivr.net " + " ".join(hashes),
+    "script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js " + " ".join(hashes),
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: blob:",
     "media-src 'self'",
-    "connect-src 'self' blob: data:",
-    "worker-src 'self' blob:",
+    "connect-src 'self' blob:",
+    "worker-src 'none'",
     "frame-src 'none'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -39,7 +39,7 @@ cfg = {
             {"key": "Content-Security-Policy", "value": csp},
             {"key": "X-Content-Type-Options", "value": "nosniff"},
             {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
-            {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"},
+            {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"},
             {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"},
         ]},
         {"source": "/(video|works|img|brand|model)/(.*)", "headers": [
