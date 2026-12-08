@@ -501,7 +501,7 @@ html,body{overflow-x:clip}
 .acts>.act-t:first-child{margin-top:0}
 .acts p{margin:0 0 14px;line-height:1.7}
 .acts{position:relative}
-.acts.is-clamped{max-height:30em;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent);mask-image:linear-gradient(to bottom,#000 45%,transparent)}
+.acts.is-clamped{max-height:var(--cut,30em);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 var(--fade,45%),transparent);mask-image:linear-gradient(to bottom,#000 var(--fade,45%),transparent)}
 .acts-btn{font:inherit;font-weight:600;background:none;cursor:pointer;margin:10px 0 0;padding:10px 18px;border:1px solid currentColor;border-radius:999px;color:var(--amber-text,#7D5E00)}
 .acts-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
@@ -1143,7 +1143,7 @@ void main(){
     gsap.delayedCall(fast?1.2:3.6,()=>{ if(!ftl||!ftl.isActive()){ if(root.classList.contains('skin')!==skinOn) swap(); Ink.stop(); } });
   }
   /* em qualquer aparelho: a cor já trocou quando Trabalhos começa a aparecer */
-  { const ab=document.querySelector('.acts-btn'), ac=document.getElementById('acts'); if(ab&&ac) ab.addEventListener('click',()=>{ const open=ac.classList.toggle('is-clamped')===false; ab.setAttribute('aria-expanded',open); ab.textContent=open?'Recolher':'Continua…'; if(!open) ac.scrollIntoView({block:'start'}); try{ ScrollTrigger.refresh(); }catch(e){} }); }
+  { const ab=document.querySelector('.acts-btn'), ac=document.getElementById('acts'); function cut(){ if(!ac) return; const w=document.createTreeWalker(ac,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const i=n.data.indexOf('eu quebrava tudo'); if(i>=0){ const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1); const y=r.getBoundingClientRect().top-ac.getBoundingClientRect().top+ac.scrollTop; const lh=parseFloat(getComputedStyle(ac.querySelector('p')).lineHeight)||27; ac.style.setProperty('--fade',Math.round(y)+'px'); ac.style.setProperty('--cut',Math.round(y+lh*3.5)+'px'); break; } } } cut(); addEventListener('resize',cut); if(document.fonts) document.fonts.ready.then(cut); if(ab&&ac) ab.addEventListener('click',()=>{ const open=ac.classList.toggle('is-clamped')===false; ab.setAttribute('aria-expanded',open); ab.textContent=open?'Recolher':'Continua…'; if(!open) ac.scrollIntoView({block:'start'}); try{ ScrollTrigger.refresh(); }catch(e){} }); }
 ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
     /* voltando pra gota: o site escurece de novo e a gota aparece outra vez (no celular ela toca de novo) */
     onLeaveBack:()=>{ if(skinOn) setSkin(false,true); if(MOBILE && GOTA){ try{ GOTA.currentTime=0; }catch(e){} const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } });
