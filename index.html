@@ -433,6 +433,10 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .hero{padding-bottom:0}
 .sec.ideia{padding-top:0}
 @media (max-width:860px){ .hero{padding-bottom:8px} .sec.ideia{padding-top:0} }
+
+/* seção ideia presa na tela: cabe inteira numa tela */
+.sec.ideia{min-height:100svh;display:flex;align-items:center;padding-block:84px 24px}
+@media (max-width:860px){ .sec.ideia{padding-block:76px 16px} .ideia-in{gap:18px} .ideia .ideia-video{width:min(220px,56vw)} .ideia .ideia-t{font-size:26px} .ideia-steps{gap:12px} .ideia-steps p{font-size:15px} }
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
@@ -1267,8 +1271,12 @@ if (window.TemyrBits && !document.documentElement.classList.contains('no-bits'))
 if (HAS_GSAP && !REDUCE){
   const tl=gsap.timeline({scrollTrigger:{trigger:'#ideia',start:'top 80%',once:true}});
   tl.from('.ideia-eyebrow',{opacity:0,y:18,duration:.6,ease:'power2.out'})
-    .from('.ideia .ideia-video',{opacity:0,y:60,scale:.92,duration:1.1,ease:'power3.out'},'-=.2')
-    .from('.ideia-steps li',{opacity:0,x:-24,duration:.7,stagger:.15,ease:'power3.out'},'-=.6');
+    .from('.ideia .ideia-video',{opacity:0,y:60,scale:.92,duration:1.1,ease:'power3.out'},'-=.2');
+  /* a seção fica presa: a pessoa vê o vídeo e, rolando, os tópicos aparecem um a um */
+  gsap.set('.ideia-steps li',{opacity:0,y:28});
+  const st=gsap.timeline({scrollTrigger:{trigger:'#ideia',start:'top top',end:'+=170%',pin:true,scrub:.6,anticipatePin:1}});
+  gsap.utils.toArray('.ideia-steps li').forEach((li,i)=>st.to(li,{opacity:1,y:0,duration:1,ease:'power2.out'},i*1.2));
+  st.to({}, {duration:.8});
 }
 addEventListener('pointerdown', e => Fluid.burst(document.documentElement.classList.contains('concrete') ? 'bone' : 'amber', e.clientX/innerWidth, 1-e.clientY/innerHeight, 3, .45), { passive:true });
 
