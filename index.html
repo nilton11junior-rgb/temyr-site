@@ -1034,7 +1034,7 @@ function intro(){
 const GOTA = document.querySelector('video[data-key="gota"]');
 (() => {
   if (REDUCE) return;
-  const tryPlay=v=>{ if(v.dataset.key==='hero'){ v.defaultPlaybackRate=.55; v.playbackRate=.55; } const p=v.play&&v.play(); if(p&&p.catch) p.catch(()=>{});};
+  const tryPlay=v=>{ if(v.dataset.key==='hero'){ v.defaultPlaybackRate=.75; v.playbackRate=.75; } const p=v.play&&v.play(); if(p&&p.catch) p.catch(()=>{});};
   const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ if(!v.src) v.src=VIDEOS[v.dataset.key]; tryPlay(v);} else v.pause(); }),{rootMargin:'200px 0px'});
   document.querySelectorAll('video[data-key]').forEach(v=>{ if(v!==GOTA) io.observe(v); });
   if (GOTA){ GOTA.muted=true; GOTA.setAttribute('muted',''); GOTA.playsInline=true; GOTA.src=VIDEOS.gota;
