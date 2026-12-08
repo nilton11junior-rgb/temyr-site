@@ -880,11 +880,11 @@ const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
 
 /* vídeos (16:9 no computador, 9:16 no celular) */
 const VIDEOS = MOBILE
-  ? { hero:'video/cena1-tinta-m.mp4', gota:'video/cena2-gota-m.mp4', agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' }
+  ? { hero:'video/cena1-tinta-m.mp4', gota:'video/cena2-gota.mp4', agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' }
   : { hero:'video/cena1-tinta.mp4',   gota:'video/cena2-gota.mp4',   agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' };
 if (MOBILE){
   const ph=document.querySelector('video[data-key="hero"]'), pg=document.querySelector('video[data-key="gota"]');
-  if (ph) ph.poster='video/cena1-poster-m.jpg'; if (pg) pg.poster='video/cena2-poster-m.jpg';
+  if (ph) ph.poster='video/cena1-poster-m.jpg'; 
 }
 
 /* ---------------- tinta líquida (WebGL2) — sempre atrás do conteúdo ---------------- */
@@ -1096,8 +1096,8 @@ const GOTA = document.querySelector('video[data-key="gota"]');
   const n=lines.length; const state={p:0}; let cur=0;
 
   /* A GOTA CAI -> o site muda de cor. Instante do impacto em cada vídeo e onde ele acontece na tela */
-  const IMPACT_T = MOBILE ? 2.5 : 4.3;
-  const GS = MOBILE ? 1.3 : 3.0;   /* começa perto da última gota: só uma cai antes do impacto */
+  const IMPACT_T = 4.3;   /* mesmo vídeo no celular e no computador */
+  const GS = 3.0;   /* começa perto da última gota: só uma cai antes do impacto */
   const ORIGIN = MOBILE ? {x:50,y:67} : {x:52,y:80};
   let skinOn=false, ftl=null;
 
