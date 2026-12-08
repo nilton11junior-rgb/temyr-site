@@ -27,7 +27,7 @@ const goSection = (page, id) => page.evaluate(id => document.getElementById(id).
 test('F01-H1 abre; botões de orçamento levam ao questionário; links de WhatsApp certos', async ({ page, isMobile }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  for (const name of ['Pedir meu orçamento', 'Começar meu orçamento']) await expect(page.getByRole('link', { name })).toHaveAttribute('href', '#quiz');
+  for (const name of ['Dar vida à minha ideia', 'Começar meu orçamento']) await expect(page.getByRole('link', { name })).toHaveAttribute('href', '#quiz');
   await expect(page.locator('a.fab')).toHaveAttribute('href', '#quiz');
   await page.waitForTimeout(1500);
   await page.locator('a.fab').click();
@@ -106,7 +106,7 @@ test('F05-H1 formulário completo (acentos, emoji, texto longo) monta a mensagem
   await page.goto('/'); await goSection(page, 'contato'); await page.waitForTimeout(800);
   await page.getByLabel('Seu nome').fill('João Ação 🐉');
   await page.getByLabel('Estilo').selectOption('Realismo');
-  await page.getByLabel('Sua ideia').fill('Um dragão <script>alert(1)</script> "aspas" & ' + 'x'.repeat(900));
+  await page.locator('#f-ideia').fill('Um dragão <script>alert(1)</script> "aspas" & ' + 'x'.repeat(900));
   await page.getByLabel('Local do corpo').fill('antebraço');
   await page.getByLabel('Sim').check();
   await page.getByRole('button', { name: 'Montar minha mensagem' }).click();
