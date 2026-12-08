@@ -1138,7 +1138,9 @@ void main(){
     gsap.delayedCall(fast?1.2:3.6,()=>{ if(!ftl||!ftl.isActive()){ if(root.classList.contains('skin')!==skinOn) swap(); Ink.stop(); } });
   }
   /* em qualquer aparelho: a cor já trocou quando Trabalhos começa a aparecer */
-  ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(!skinOn) setSkin(true,true); } });
+  ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
+    /* voltando pra gota: o site escurece de novo e a gota aparece outra vez (no celular ela toca de novo) */
+    onLeaveBack:()=>{ if(skinOn) setSkin(false,true); if(MOBILE && GOTA){ try{ GOTA.currentTime=0; }catch(e){} const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } });
   if(n){ gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0}); }
   /* CELULAR: o iPhone não desenha o quadro de um vídeo pausado quando a gente pula o tempo (scrub),
      então ali a gota TOCA como vídeo normal ao entrar na seção, e o fundo muda no instante do impacto.
@@ -1163,8 +1165,9 @@ void main(){
       if (!playMode){
         if (GOTA && GOTA.duration){ const t=Math.min(GOTA.duration-.05, p*GOTA.duration); if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
         const ip = IMPACT_T/dur;
-        if (!skinOn && p >= ip) setSkin(true);
+        if (!skinOn && p >= ip && p > (state.lastP||0)) setSkin(true);   /* só liga indo pra frente */
         else if (skinOn && p < ip - .1) setSkin(false);
+        state.lastP=p;
       }
       if(!n) return;
       bars.forEach((b,i)=>gsap.set(b,{scaleX:Math.min(1,Math.max(0,p*n-i))}));
