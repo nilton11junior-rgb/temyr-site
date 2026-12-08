@@ -645,7 +645,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
   </div>
 </section>
 
-<section class="story" id="manifesto" style="--n:4" data-ink="blood" aria-label="Da gota à pele">
+<section class="story" id="manifesto" style="--n:3.2" data-ink="blood" aria-label="Da gota à pele">
   <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-flow-poster.jpg" aria-hidden="true"></video>
 </section>
 
@@ -1115,7 +1115,7 @@ const GOTA = document.querySelector('video[data-key="gota"]');
   const n=lines.length; const state={p:0}; let cur=0;
 
   /* A GOTA CAI -> o site muda de cor. Instante do impacto em cada vídeo e onde ele acontece na tela */
-  const IMPACT_T = 4.8;   /* gota cinza: tela fica toda no cinza da parede aqui */
+  const IMPACT_T = 3.7;   /* gota cinza: tela fica toda no cinza da parede aqui */
   const GS = 0;
   const ORIGIN = MOBILE ? {x:50,y:67} : {x:52,y:80};
   let skinOn=false, ftl=null;
@@ -1238,10 +1238,10 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
       const p=state.p;
       const dur = (GOTA && GOTA.duration) || 7.93;
       if (!playMode){
-        if (GOTA && GOTA.duration){ const t=Math.min(IMPACT_T, Math.min(1,p/.92)*IMPACT_T);   /* vai só até a fumaça cobrir a tela */ if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
+        if (GOTA && GOTA.duration){ const t=Math.min(IMPACT_T, Math.min(1,p/.96)*IMPACT_T);   /* vai só até a fumaça cobrir a tela */ if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
         const ip = (IMPACT_T-GS)/(dur-GS);
-        if (!skinOn && p >= .93) setSkin(true);   /* vídeo inteiro primeiro, depois a parede */
-        else if (skinOn && p < .88) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
+        if (!skinOn && p >= .96) setSkin(true);   /* vídeo inteiro primeiro, depois a parede */
+        else if (skinOn && p < .92) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
         state.lastP=p;
       }
       if(!n) return;
