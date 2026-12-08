@@ -556,8 +556,8 @@ html,body{overflow-x:clip}
 /* ---------- depois da gota: estúdio escuro, parede de cimento queimado (paleta da foto do hero) ---------- */
 :root{--cim-0:#0d0e0b;--cim-1:#22201b;--cim-2:#36332e;--cim-3:#55534d;--led:#C88A45}
 html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s;
-  background:#1b1b1b url(img/parede-grafite.webp) center top/auto 100% repeat-x}
-@media (max-width:860px){ html::before{background-size:cover;background-repeat:no-repeat;background-position:center} }
+  background:#1b1b1b url(img/parede-grafite-web.webp) center/cover no-repeat}
+@media (max-width:860px){ html::before{background-image:url(img/parede-grafite.webp)} }
 :root.concrete::before{opacity:1}
 :root.concrete{--shadow:none;--ink:#1b1b1b;--ink-2:#262626;--top-bg:rgba(20,19,17,.8);--card:rgba(30,28,25,.78);--line:rgba(242,239,232,.13)}
 :root.concrete body{background:transparent}
