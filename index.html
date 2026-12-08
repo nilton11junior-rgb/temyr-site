@@ -457,6 +457,21 @@ html,body{overflow-x:clip}
 @media (hover:none){ .btn-amber:hover,.btn-amber:active{color:var(--amber-ink)} }
 .wheel-stage{overflow:hidden;overflow:clip}
 .lb-x{top:calc(16px + env(safe-area-inset-top,0px))}
+
+/* ---------- seção "É assim que sua ideia ganha vida": frase + espaço do vídeo ---------- */
+.ideia{padding-bottom:calc(var(--sec) * .6)}
+.ideia-t{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,76px);line-height:1.08;text-transform:uppercase;letter-spacing:.01em;max-width:18ch;margin:0 auto clamp(28px,4vw,56px);text-align:center;text-wrap:balance}
+.ideia-video{margin:0 auto;max-width:1100px;aspect-ratio:16/9;border-radius:30px;overflow:hidden;background:var(--ink-2);
+  box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(242,239,232,.07)}
+.ideia-t .rb-split{display:block}
+.ideia-t .split-parent{text-align:center!important;display:block!important;padding-top:.18em;margin-top:-.18em}
+.ideia-video video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){
+  .ideia-video{aspect-ratio:4/5;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.65),0 0 0 1px rgba(242,239,232,.07)}
+  .ideia-t{line-height:1.15}
+}
+/* gota: agora só o vídeo controlado pela rolagem */
+.story .story-video{opacity:.9}
 </style>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -512,19 +527,18 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
+<section class="sec ideia" id="ideia" data-ink="amber" aria-labelledby="ideia-t">
+  <div class="wrap">
+    <h2 class="ideia-t" id="ideia-t" data-split>É assim que sua ideia ganha vida</h2>
+    <!-- ESPAÇO DO VÍDEO: troque o arquivo em VIDEOS.ideia (no script) e o poster abaixo pelo vídeo final do Jhow -->
+    <figure class="ideia-video">
+      <video data-key="ideia" muted loop playsinline preload="none" poster="video/cena3-poster.jpg" aria-label="Vídeo do processo de tatuagem do Jhow"></video>
+    </figure>
+  </div>
+</section>
+
 <section class="story" id="manifesto" style="--n:4" data-ink="blood" aria-label="Da gota à pele">
   <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/cena2-poster.jpg" aria-hidden="true"></video>
-  <div class="story-pin">
-    <div class="wrap story-in">
-      <div class="story-lines">
-        <p class="story-line" data-ink="amber"><small>01 A gota</small>Toda tattoo começa como uma gota de tinta.</p>
-        <p class="story-line" data-ink="blood"><small>02 A ideia</small>A gota vira ideia: a sua história, desenhada do zero.</p>
-        <p class="story-line" data-ink="bone"><small>03 O traço</small>A ideia vira traço fino, preto sólido e sombra precisa.</p>
-        <p class="story-line" data-ink="amber"><small>04 A pele</small>E o traço vira você. Pra sempre.</p>
-      </div>
-      <div class="story-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-    </div>
-  </div>
 </section>
 
 <section class="sec" id="trabalhos" data-ink="bone">
@@ -743,7 +757,7 @@ html,body{overflow-x:clip}
 </footer>
 
 <a class="btn btn-amber fab" href="#quiz" aria-label="Pedir orçamento">
-  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.4-1.6-1-2-2l1-1-1-2Z"/></svg>
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>
   <span class="fab-txt">Orçamento</span>
 </a>
 
@@ -771,8 +785,8 @@ const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
 
 /* vídeos (16:9 no computador, 9:16 no celular) */
 const VIDEOS = MOBILE
-  ? { hero:'video/cena1-tinta-m.mp4', gota:'video/cena2-gota-m.mp4', agulha:'video/cena3-agulha.mp4' }
-  : { hero:'video/cena1-tinta.mp4',   gota:'video/cena2-gota.mp4',   agulha:'video/cena3-agulha.mp4' };
+  ? { hero:'video/cena1-tinta-m.mp4', gota:'video/cena2-gota-m.mp4', agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' }
+  : { hero:'video/cena1-tinta.mp4',   gota:'video/cena2-gota.mp4',   agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' };
 if (MOBILE){
   const ph=document.querySelector('video[data-key="hero"]'), pg=document.querySelector('video[data-key="gota"]');
   if (ph) ph.poster='video/cena1-poster-m.jpg'; if (pg) pg.poster='video/cena2-poster-m.jpg';
@@ -1068,7 +1082,7 @@ void main(){
       .add(()=>{ if(on){ Fluid.burst('bone',gx,.5,14,1.4); Fluid.burst('blood',.25+Math.random()*.5,.45,6,1); } })
       .to(Ink.st,{w:1,duration:on?1.4:.8,ease:'power2.inOut'},'+=.08');
   }
-  gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0});
+  if(n){ gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0}); }
   /* CELULAR: o iPhone não desenha o quadro de um vídeo pausado quando a gente pula o tempo (scrub),
      então ali a gota TOCA como vídeo normal ao entrar na seção, e o fundo muda no instante do impacto.
      Se o aparelho bloquear o play (economia de bateria), volta para o scrub. */
@@ -1095,6 +1109,7 @@ void main(){
         if (!skinOn && p >= ip) setSkin(true);
         else if (skinOn && p < ip - .03) setSkin(false);
       }
+      if(!n) return;
       bars.forEach((b,i)=>gsap.set(b,{scaleX:Math.min(1,Math.max(0,p*n-i))}));
       const i=Math.min(n-1,Math.floor(p*n*.999));
       if(i!==cur){ const prev=lines[cur]; cur=i;
