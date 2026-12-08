@@ -65,7 +65,7 @@ test('F03-H1 trabalhos: 12 fotos com legenda, lightbox abre e fecha (botão e Es
   const first = page.getByRole('button', { name: 'Ampliar: Aura do Guerreiro' });
   await first.click({ force: true });
   const dlg = page.locator('#lb'); await expect(dlg).toHaveAttribute('open', '');
-  await expect(page.locator('#lbCap')).toContainText('Aura do Guerreiro');
+  await expect(page.locator('#lbCap')).toContainText('Cansado, Jamais Vencido');
   await page.getByRole('button', { name: 'Fechar' }).click(); await expect(dlg).not.toHaveAttribute('open', '');
   await first.click({ force: true }); await expect(dlg).toHaveAttribute('open', '');
   await page.keyboard.press('Escape'); await expect(dlg).not.toHaveAttribute('open', '');

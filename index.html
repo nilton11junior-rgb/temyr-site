@@ -484,7 +484,6 @@ html,body{overflow-x:clip}
 .works.is-wheel .frame,.works.is-wheel .work.is-feature .frame{height:min(54svh,540px);width:auto;max-width:none;margin:0}
 .works.is-wheel .frame img{height:100%;width:auto;max-width:none}
 .works.is-wheel figcaption,.works.is-wheel .work.is-feature figcaption{width:0;min-width:100%;max-width:none;margin:14px 0 0;font-size:15px}
-.works.is-wheel .work.is-feature b{color:#7D5E00}
 .wheel-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media (max-width:860px){
   .works.is-wheel{gap:22px;padding-bottom:7svh}
@@ -562,7 +561,6 @@ html::before{content:"";position:fixed;inset:-60px;z-index:0;pointer-events:none
 .act-t,.acts-btn{color:var(--accent-text)}
 .concrete .works .frame,.concrete .about-pics .frame,.concrete .q-img{box-shadow:12px 12px 28px rgba(0,0,0,.55),-6px -6px 22px rgba(85,83,77,.18)}
 .concrete .about-small{outline-color:#2E3033}
-.concrete .works.is-wheel .work.is-feature b{color:var(--amber)}
 
 </style>
 
@@ -646,7 +644,7 @@ html::before{content:"";position:fixed;inset:-60px;z-index:0;pointer-events:none
       <div class="sec-aside"><a class="more" href="https://www.instagram.com/temyr.ink/" target="_blank" rel="noopener">Ver todos no Instagram</a></div>
     </div>
     <div class="works">
-      <figure class="work is-feature">
+      <figure class="work is-feature" data-title="Cansado, Jamais Vencido" data-desc="Esta tatuagem nasceu do desejo de eternizar a resiliência. Ela representa as cicatrizes invisíveis de quem já enfrentou inúmeras tempestades e sente o peso da jornada, mas mantém intacta a sua força. A imponência de um leão que conhece o cansaço da batalha, mas jamais baixa a guarda.">
         <button class="frame" type="button" aria-label="Ampliar: Aura do Guerreiro"><img src="works/aura-guerreiro.jpg" alt="Aura do Guerreiro: guerreiro e dragão em realismo no antebraço" width="725" height="988"></button>
         <figcaption><b>Aura do Guerreiro</b><span>Realismo, antebraço</span></figcaption>
       </figure>
@@ -1384,7 +1382,7 @@ document.getElementById('quiz')?.addEventListener('focus',e=>{ if(e.target.id===
   document.querySelectorAll('.works .frame').forEach(btn=>btn.addEventListener('click',()=>{
     const img=btn.querySelector('img'), fc=btn.parentElement.querySelector('figcaption');
     im.src=img.src; im.alt=img.alt;
-    cap.textContent = fc ? fc.querySelector('b').textContent+', '+fc.querySelector('span').textContent.toLowerCase() : '';
+    cap.textContent = btn.parentElement.dataset.title ? btn.parentElement.dataset.title : fc ? fc.querySelector('b').textContent+', '+fc.querySelector('span').textContent.toLowerCase() : '';
     const dsc=document.getElementById('lbDesc'); if(dsc) dsc.textContent=btn.parentElement.dataset.desc||''; lb.classList.toggle('has-desc',!!btn.parentElement.dataset.desc);
     if(lenis) lenis.stop(); lb.showModal(); }));
   const close=()=>lb.close();
