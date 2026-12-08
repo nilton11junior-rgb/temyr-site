@@ -24,11 +24,18 @@ test.afterEach(async ({ page }, info) => {
 });
 const goSection = (page, id) => page.evaluate(id => document.getElementById(id).scrollIntoView(), id);
 
-test('F01-H1 abre, hero visível e todos os botões de WhatsApp apontam pro link certo', async ({ page }) => {
+test('F01-H1 abre; botões de orçamento levam ao questionário; links de WhatsApp certos', async ({ page, isMobile }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  for (const name of ['Pedir meu orçamento', 'Começar meu orçamento']) await expect(page.getByRole('link', { name })).toHaveAttribute('href', '#quiz');
+  await expect(page.locator('a.fab')).toHaveAttribute('href', '#quiz');
+  await page.waitForTimeout(1500);
+  await page.locator('a.fab').click();
+  await page.waitForTimeout(2200);
+  const top = await page.evaluate(() => document.getElementById('quiz').getBoundingClientRect().top);
+  expect(Math.abs(top), 'questionário perto do topo').toBeLessThan(260);
   const links = page.locator(`a[href="${WA}"]`);
-  expect(await links.count()).toBeGreaterThanOrEqual(4);
+  expect(await links.count()).toBeGreaterThanOrEqual(2);
   for (const a of await links.all()) { await expect(a).toHaveAttribute('target', '_blank'); await expect(a).toHaveAttribute('rel', /noopener/); }
 });
 
@@ -109,7 +116,12 @@ test('F05-H1 formulário completo (acentos, emoji, texto longo) monta a mensagem
   expect(txt.length).toBeLessThan(1300); // ideia limitada a 800 caracteres
   expect(await page.evaluate(() => typeof window.alert === 'function' && !document.querySelector('#out script'))).toBe(true);
   await page.getByRole('button', { name: /Copiar/ }).click();
-  await expect(page.getByRole('link', { name: 'Abrir WhatsApp' })).toHaveAttribute('href', WA);
+  const open = page.getByRole('link', { name: 'Abrir WhatsApp' });
+  await expect(open).toHaveAttribute('href', WA);
+  const [popup] = await Promise.all([page.context().waitForEvent('page').catch(() => null), open.click()]);
+  if (popup) await popup.close();
+  const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+  if (clip !== null) expect(clip).toContain('João Ação');
 });
 
 test('F06-H1 movimento reduzido: grade normal no lugar do carrossel, sem erros', async ({ browser }) => {
