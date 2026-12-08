@@ -511,11 +511,25 @@ html,body{overflow-x:clip}
 .acts.is-clamped{max-height:var(--cut,30em);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 var(--fade,45%),transparent);mask-image:linear-gradient(to bottom,#000 var(--fade,45%),transparent)}
 .acts-btn{font:inherit;font-weight:600;background:none;cursor:pointer;margin:10px 0 0;padding:10px 18px;border:1px solid currentColor;border-radius:999px;color:var(--amber-text,#7D5E00)}
 .acts-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* ---------- depois da gota: estúdio escuro, parede de cimento queimado (paleta da foto do hero) ---------- */
+:root{--cim-0:#0d0e0b;--cim-1:#22201b;--cim-2:#36332e;--cim-3:#55534d;--led:#C88A45}
+html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s;
+  background:radial-gradient(ellipse 70% 40% at 50% -8%,rgba(200,138,69,.16),transparent 70%),url(img/cimento.webp) center/cover no-repeat var(--cim-1)}
+:root.concrete::before{opacity:1}
+:root.concrete{--ink:#1a1917;--ink-2:#26241f;--top-bg:rgba(20,19,17,.8);--card:rgba(30,28,25,.78);--line:rgba(242,239,232,.13)}
+:root.concrete body{background:transparent}
+.concrete .story-video{opacity:0 !important}
+.concrete .acts-btn,.concrete .act-t{color:var(--accent-text)}
+.act-t,.acts-btn{color:var(--accent-text)}
+.concrete .works .frame,.concrete .about-pics .frame,.concrete .q-img{box-shadow:12px 12px 28px rgba(0,0,0,.55),-6px -6px 22px rgba(85,83,77,.18)}
+.concrete .about-small{outline-color:var(--cim-1)}
+.concrete .works.is-wheel .work.is-feature b{color:var(--amber)}
+.hero-bg{z-index:0}
+
 </style>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <canvas id="fluid" aria-hidden="true"></canvas>
-<div class="ink-fb" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <canvas class="flood" id="flood" aria-hidden="true"></canvas>
 <div class="loader" id="loader" aria-hidden="true">
@@ -546,7 +560,6 @@ html,body{overflow-x:clip}
 
 <section class="hero" id="inicio" data-ink="amber">
   <div class="hero-bg" aria-hidden="true"></div>
-  <video class="hero-video" data-key="hero" muted loop playsinline preload="auto" poster="video/cena1-poster.jpg" aria-hidden="true"></video>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-place">Rio das Ostras · Barra da Tijuca (RJ)</p>
@@ -841,6 +854,8 @@ if (MOBILE){
 /* ---------------- tinta líquida (WebGL2) — sempre atrás do conteúdo ---------------- */
 const INKS = { amber:[0.96,0.77,0.09], blood:[0.62,0.44,0.02], bone:[0.30,0.28,0.26] };
 const Fluid = (() => {
+  /* tinta de fundo e rastro do cursor desligados: o fundo agora é cimento queimado */
+  { const c=document.getElementById('fluid'); if(c) c.remove(); return { burst(){}, look:{light:0}, set color(_){} }; }
   const stub = { burst(){}, look:{light:0}, set color(_){} };
   const fail = () => { document.documentElement.classList.add('no-fluid'); return stub; };
   let canvas = document.getElementById('fluid');
@@ -1044,7 +1059,7 @@ const GOTA = document.querySelector('video[data-key="gota"]');
   if (REDUCE || !HAS_GSAP){
     story.classList.add('is-static');
     /* sem animação: a paleta clara entra direto quando a história passa da metade */
-    const chk=()=>{ const on = scrollY > story.offsetTop + story.offsetHeight*.5; root.classList.toggle('skin',on); Fluid.look.light = on?1:0; };
+    const chk=()=>{ const on = scrollY > story.offsetTop + story.offsetHeight*.5; root.classList.toggle('concrete',on); Fluid.look.light = on?1:0; };
     chk(); addEventListener('scroll',chk,{passive:true}); return;
   }
   gsap.registerPlugin(ScrollTrigger);
@@ -1129,19 +1144,19 @@ void main(){
     skinTarget=on; skinOn=on; if (ftl) ftl.kill();
     fast = fast || scrollVel>1100;
     const gx=ORIGIN.x/100, gy=1-ORIGIN.y/100;
-    const swap=()=>{ root.classList.toggle('skin',on); Fluid.look.light=on?1:0; const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=on?'#EEE8DE':'#000000'; };
+    const swap=()=>{ root.classList.toggle('concrete',on); Fluid.look.light=on?1:0; const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=on?'#1a1917':'#000000'; };
     if (on) Fluid.burst('amber',gx,gy,16,1.5);
     if (!Ink){ ftl=gsap.timeline().add(swap); return; }
     Ink.st.p=0; Ink.st.w=0;
-    Ink.start(on?[.96,.77,.09]:[.02,.02,.02], on?[.5,.36,0]:[.28,.06,0], {x:gx,y:ORIGIN.y/100});
+    Ink.start(on?[.17,.165,.15]:[.02,.02,.02], on?[.55,.38,.14]:[.28,.06,0], {x:gx,y:ORIGIN.y/100});
     if (fast) swap();   /* rápido: a cor troca na hora e a tinta só passa por cima */
-    ftl=gsap.timeline({onComplete:()=>Ink.stop(), onInterrupt:()=>{ if(root.classList.contains('skin')!==skinOn) swap(); }})
+    ftl=gsap.timeline({onComplete:()=>Ink.stop(), onInterrupt:()=>{ if(root.classList.contains('concrete')!==skinOn) swap(); }})
       .to(Ink.st,{p:1,duration:fast?.28:(on?1.15:.7),ease:on?'power2.in':'power3.in'})
       .add(swap)
       .add(()=>{ if(on){ Fluid.burst('bone',gx,.5,14,1.4); Fluid.burst('blood',.25+Math.random()*.5,.45,6,1); } })
       .to(Ink.st,{w:1,duration:fast?.45:(on?1.4:.8),ease:'power2.inOut'},fast?'+=0':'+=.08');
     /* segurança: a mancha nunca fica presa cobrindo a tela */
-    gsap.delayedCall(fast?1.2:3.6,()=>{ if(!ftl||!ftl.isActive()){ if(root.classList.contains('skin')!==skinOn) swap(); Ink.stop(); } });
+    gsap.delayedCall(fast?1.2:3.6,()=>{ if(!ftl||!ftl.isActive()){ if(root.classList.contains('concrete')!==skinOn) swap(); Ink.stop(); } });
   }
   /* em qualquer aparelho: a cor já trocou quando Trabalhos começa a aparecer */
   { const ab=document.querySelector('.acts-btn'), ac=document.getElementById('acts'); function cut(){ if(!ac) return; const w=document.createTreeWalker(ac,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const i=n.data.indexOf('eu quebrava tudo'); if(i>=0){ const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1); const y=r.getBoundingClientRect().top-ac.getBoundingClientRect().top+ac.scrollTop; const lh=parseFloat(getComputedStyle(ac.querySelector('p')).lineHeight)||27; ac.style.setProperty('--fade',Math.round(y)+'px'); ac.style.setProperty('--cut',Math.round(y+lh*3.5)+'px'); break; } } } cut(); addEventListener('resize',cut); if(document.fonts) document.fonts.ready.then(cut); if(ab&&ac) ab.addEventListener('click',()=>{ const open=ac.classList.toggle('is-clamped')===false; ab.setAttribute('aria-expanded',open); ab.textContent=open?'Recolher':'Continua…'; if(!open) ac.scrollIntoView({block:'start'}); try{ ScrollTrigger.refresh(); }catch(e){} }); }
@@ -1213,7 +1228,7 @@ if (window.TemyrBits && !document.documentElement.classList.contains('no-bits'))
   } catch (e) { console.warn('React Bits', e); }
 }
 /* cada toque também solta uma gota na tinta do fundo */
-addEventListener('pointerdown', e => Fluid.burst(document.documentElement.classList.contains('skin') ? 'bone' : 'amber', e.clientX/innerWidth, 1-e.clientY/innerHeight, 3, .45), { passive:true });
+addEventListener('pointerdown', e => Fluid.burst(document.documentElement.classList.contains('concrete') ? 'bone' : 'amber', e.clientX/innerWidth, 1-e.clientY/innerHeight, 3, .45), { passive:true });
 
 /* ---------------- estilos: tinta ao passar o mouse ---------------- */
 

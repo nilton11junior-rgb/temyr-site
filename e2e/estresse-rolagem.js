@@ -9,13 +9,13 @@ await p.goto('http://127.0.0.1:8769/');await p.waitForTimeout(3000);
 await p.evaluate(()=>{window.__m={floodLong:0,carroselEscuro:0,maxFlood:0};let fs=0;(function f(t){const fl=getComputedStyle(document.getElementById('flood')).visibility==='visible';
   if(fl){ if(!fs) fs=t; window.__m.maxFlood=Math.max(window.__m.maxFlood,t-fs); } else fs=0;
   const w=document.getElementById('trabalhos').getBoundingClientRect(); const vis=w.top<innerHeight*0.6&&w.bottom>0;
-  if(vis&&!document.documentElement.classList.contains('skin')) window.__m.carroselEscuro++;
+  if(vis&&!document.documentElement.classList.contains('concrete')) window.__m.carroselEscuro++;
   requestAnimationFrame(f)})(performance.now());});
 const y=await p.evaluate(()=>document.getElementById('ideia').getBoundingClientRect().top+scrollY);
 const fling=(d,steps)=>p.evaluate(([d,steps])=>new Promise(r=>{let i=0;(function f(){scrollBy(0,d);if(++i<steps)requestAnimationFrame(f);else r();})();}),[d,steps]);
 await p.evaluate(y=>scrollTo(0,y),y); await p.waitForTimeout(300);
 for(let k=0;k<4;k++){ await fling(320,14); await p.waitForTimeout(200); await fling(-320,14); await p.waitForTimeout(200); }
 await fling(320,16); await p.waitForTimeout(3000);
-const m=await p.evaluate(()=>({...window.__m, maxFlood:Math.round(window.__m.maxFlood), skin:document.documentElement.classList.contains('skin'), flood:getComputedStyle(document.getElementById('flood')).visibility}));
+const m=await p.evaluate(()=>({...window.__m, maxFlood:Math.round(window.__m.maxFlood), concrete:document.documentElement.classList.contains('concrete'), flood:getComputedStyle(document.getElementById('flood')).visibility}));
 console.log(n,JSON.stringify(m),err.slice(0,2)); await c.close();}
 await b.close();})();
