@@ -1149,7 +1149,7 @@ void main(){
   }
   /* em qualquer aparelho: a cor já trocou quando Trabalhos começa a aparecer */
   { const ab=document.querySelector('.acts-btn'), ac=document.getElementById('acts'); function cut(){ if(!ac) return; const w=document.createTreeWalker(ac,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const i=n.data.indexOf('eu quebrava tudo'); if(i>=0){ const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1); const y=r.getBoundingClientRect().top-ac.getBoundingClientRect().top+ac.scrollTop; const lh=parseFloat(getComputedStyle(ac.querySelector('p')).lineHeight)||27; ac.style.setProperty('--fade',Math.round(y)+'px'); ac.style.setProperty('--cut',Math.round(y+lh*3.5)+'px'); break; } } } cut(); addEventListener('resize',cut); if(document.fonts) document.fonts.ready.then(cut); if(ab&&ac) ab.addEventListener('click',()=>{ const open=ac.classList.toggle('is-clamped')===false; ab.setAttribute('aria-expanded',open); ab.textContent=open?'Recolher':'Continua…'; if(!open) ac.scrollIntoView({block:'start'}); try{ ScrollTrigger.refresh(); }catch(e){} }); }
-ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
+ScrollTrigger.create({ trigger:'#trabalhos', start:'top 70%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
     /* voltando pra gota: o site escurece de novo e a gota aparece outra vez (no celular ela toca de novo) */
     onLeaveBack:()=>{ if(skinOn) setSkin(false,true); if(MOBILE && GOTA){ try{ GOTA.currentTime=0; }catch(e){} const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } });
   if(n){ gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0}); }
@@ -1158,15 +1158,13 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(
      Se o aparelho bloquear o play (economia de bateria), volta para o scrub. */
   let playMode = !!(MOBILE && GOTA);
   if (playMode){
-    GOTA.addEventListener('timeupdate',()=>{ if(playMode && !skinOn && GOTA.currentTime>=IMPACT_T) setSkin(true); });
     ScrollTrigger.create({ trigger:story, start:'top 8%', end:'bottom top',   /* a gota só começa com a seção ocupando a tela */
       onEnter:()=>{ if(!playMode) return; try{ GOTA.currentTime=0; }catch(e){}
         const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{ playMode=false; }); },
       onLeaveBack:()=>{ if(!playMode) return; GOTA.pause(); try{ GOTA.currentTime=0; }catch(e){} if(skinOn) setSkin(false); } });
     /* se a pessoa rolar rápido e sair da gota antes do impacto do vídeo, a troca de cor acontece AQUI,
        antes de Trabalhos entrar — assim a tinta nunca explode por cima do carrossel */
-    ScrollTrigger.create({ trigger:story, start:'bottom 112%',
-      onEnter:()=>{ if(!skinOn) setSkin(true,true); } });
+
   }
   gsap.to(state,{ p:1, ease:'none',
     scrollTrigger:{ trigger:story, start:'top top', end:'bottom bottom', scrub:.6 },
@@ -1176,8 +1174,7 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(
       if (!playMode){
         if (GOTA && GOTA.duration){ const t=Math.min(GOTA.duration-.05, p*GOTA.duration); if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
         const ip = IMPACT_T/dur;
-        if (!skinOn && p >= ip && p > (state.lastP||0)) setSkin(true);   /* só liga indo pra frente */
-        else if (skinOn && p < ip - .1) setSkin(false);
+        if (skinOn && p < ip - .1) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
         state.lastP=p;
       }
       if(!n) return;
