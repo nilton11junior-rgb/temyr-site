@@ -437,6 +437,10 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 /* seção ideia presa na tela: cabe inteira numa tela */
 .sec.ideia{min-height:100svh;display:flex;align-items:center;padding-block:84px 24px}
 @media (max-width:860px){ .sec.ideia{padding-block:76px 16px} .ideia-in{gap:18px} .ideia .ideia-video{width:min(220px,56vw)} .ideia .ideia-t{font-size:26px} .ideia-steps{gap:12px} .ideia-steps p{font-size:15px} }
+
+/* carrossel: todas as fotos no mesmo tamanho (3:4), recortadas pelo centro */
+.works.is-wheel .frame,.works.is-wheel .work.is-feature .frame{aspect-ratio:3/4;width:auto}
+.works.is-wheel .frame img{width:100%;height:100%;object-fit:cover;object-position:center}
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
