@@ -1216,7 +1216,11 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
   /* CELULAR: o iPhone não desenha o quadro de um vídeo pausado quando a gente pula o tempo (scrub),
      então ali a gota TOCA como vídeo normal ao entrar na seção, e o fundo muda no instante do impacto.
      Se o aparelho bloquear o play (economia de bateria), volta para o scrub. */
-  let playMode = !!(MOBILE && GOTA);
+  /* agora o celular também segue a rolagem (vídeo novo tem todos os quadros-chave, o iPhone desenha cada quadro).
+     No iPhone o vídeo precisa ser "destravado" uma vez com um toque: dá play e pausa na hora. */
+  let playMode = false;
+  if (MOBILE && GOTA){ const unlock=()=>{ const pr=GOTA.play(); if(pr&&pr.then) pr.then(()=>GOTA.pause()).catch(()=>{}); else GOTA.pause(); };
+    addEventListener('touchstart',unlock,{once:true,passive:true}); addEventListener('scroll',unlock,{once:true,passive:true}); GOTA.preload='auto'; }
   if (playMode){
     ScrollTrigger.create({ trigger:story, start:'top 8%', end:'bottom top',   /* a gota só começa com a seção ocupando a tela */
       onEnter:()=>{ if(!playMode) return; try{ GOTA.currentTime=GS; }catch(e){}
