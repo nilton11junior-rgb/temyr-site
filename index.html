@@ -145,8 +145,8 @@ h1{margin:14px 0 0;max-width:19ch;font-family:var(--display);font-weight:400;fon
 .hero-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s;filter:drop-shadow(0 0 28px rgba(0,0,0,.9)) drop-shadow(0 22px 44px rgba(0,0,0,.6))}
 h1,h2,.story-line,.hero-sub,.lead{text-shadow:var(--shadow)}
 /* fundo do hero: o estúdio (conceito do cliente), escurecido e sumindo no preto embaixo */
-.hero-bg{position:absolute;inset:0;pointer-events:none;background:url(img/hero-estudio.webp) center 80%/cover no-repeat;filter:grayscale(.55) brightness(.6) contrast(1.05)}
-.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(0,0,0,.15),rgba(0,0,0,.55) 70%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 25%,rgba(0,0,0,.35) 78%,#000 100%)}
+.hero-bg{position:absolute;inset:0;z-index:-2;pointer-events:none;background:url(img/hero-estudio.webp) center 80%/cover no-repeat;filter:grayscale(.55) brightness(.6) contrast(1.05)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(0,0,0,.15),rgba(0,0,0,.55) 70%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 25%,rgba(0,0,0,.4) 62%,rgba(0,0,0,.85) 86%,#000 100%)}
 
 
 /* ---------- da gota à pele (fixo enquanto rola) ---------- */
@@ -863,7 +863,7 @@ const Fluid = (() => {
   const stub = { burst(){}, look:{light:0,bg:0}, set color(_){} };
   const fail = () => { document.documentElement.classList.add('no-fluid'); return stub; };
   let canvas = document.getElementById('fluid');
-  const ATTR = {alpha:false,depth:false,stencil:false,antialias:false,powerPreference:'high-performance'};
+  const ATTR = {alpha:true,premultipliedAlpha:true,depth:false,stencil:false,antialias:false,powerPreference:'high-performance'};
   /* testa se o aparelho consegue desenhar numa textura de meia precisão (o que a simulação precisa) */
   function renderable(g, internal, type){
     const t=g.createTexture(); g.bindTexture(g.TEXTURE_2D,t);
@@ -915,7 +915,7 @@ const Fluid = (() => {
         float a=clamp(mx*1.5,0.,1.); float sat=mx>0.001?(mx-mn)/mx:0.;
         vec3 hue=c/max(mx,.001); vec3 inkc=mix(vec3(.04),hue*.9,smoothstep(.25,.75,sat))*clamp(light,.75,1.1);
         vec3 lite=mix(vec3(.933,.91,.871),inkc,a*.66);
-        gl_FragColor=vec4(mix(dark+uBg*(1.-clamp(length(dark)*1.4,0.,1.)),lite,uLight)+(g-.5)*.014,1.);}`
+        float al=clamp(max(dark.r,max(dark.g,dark.b))*1.5+(g-.5)*.01,0.,1.); gl_FragColor=vec4(dark,al);}`
   };
   function shader(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
   const P = {};
@@ -967,8 +967,10 @@ const Fluid = (() => {
 
   let color = INKS.amber; const q=[]; const ptr={x:.5,y:.5,has:false};
   function move(cx,cy){ const x=cx/innerWidth, y=1-cy/innerHeight;
-    if(ptr.has){ let dx=(x-ptr.x)*5200, dy=(y-ptr.y)*5200; if(aspect()<1) dx*=aspect(); else dy/=aspect(); if(Math.abs(dx)+Math.abs(dy)>1) q.push([x,y,dx,dy,color.map(c=>c*.1)]); }
+    if(ptr.has){ let dx=(x-ptr.x)*5200, dy=(y-ptr.y)*5200; if(aspect()<1) dx*=aspect(); else dy/=aspect(); if(Math.abs(dx)+Math.abs(dy)>1) q.push([x,y,dx,dy,color.map(c=>c*.2)]); }
     ptr.x=x; ptr.y=y; ptr.has=true; }
+  addEventListener('pointermove',e=>move(e.clientX,e.clientY),{passive:true});
+  addEventListener('touchmove',e=>{const t=e.touches[0]; if(t) move(t.clientX,t.clientY);},{passive:true});
   addEventListener('pointerdown',()=>{ ptr.has=false; },{passive:true});
   addEventListener('touchstart',()=>{ ptr.has=false; },{passive:true});
   function burst(key,x=.5,y=.5,n=6,power=1){ const c=INKS[key]||color; if(REDUCE){ n=Math.min(n,3); power*=.5; }
