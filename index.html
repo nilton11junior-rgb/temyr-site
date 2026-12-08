@@ -757,12 +757,12 @@ html,body{overflow-x:clip}
         <p>Preencha e eu monto sua mensagem pronta pra mandar no WhatsApp.</p>
         <div class="fgrid">
           <label class="field" for="f-nome">Seu nome<input id="f-nome" name="nome" type="text" maxlength="60" autocomplete="given-name" placeholder="Como você se chama?" required></label>
+          <label class="field" for="f-cidade">De onde você é?<input id="f-cidade" name="cidade" type="text" maxlength="60" autocomplete="address-level2" placeholder="Sua cidade"></label>
           <label class="field" for="f-estilo">Estilo
             <select id="f-estilo" name="estilo">
               <option value="">Escolha um estilo</option>
-              <option>Blackwork</option><option>Realismo</option><option>Darkart</option><option>Geek</option><option>Ainda não sei</option>
+              <option>Blackwork</option><option>Realismo</option><option>Darkart</option><option>Geek</option><option>Fineline</option><option>Ainda não sei</option>
             </select></label>
-          <label class="field full" for="f-ideia">Sua ideia<textarea id="f-ideia" name="ideia" maxlength="800" placeholder="O que você imagina e o que essa tattoo significa pra você" required></textarea></label>
           <label class="field" for="f-local">Local do corpo<input id="f-local" name="local" type="text" maxlength="80" placeholder="Ex.: antebraço, costas"></label>
           <label class="field" for="f-tam">Tamanho aproximado<input id="f-tam" name="tamanho" type="text" maxlength="80" placeholder="Ex.: 15 cm, fechamento"></label>
           <fieldset class="field">
@@ -772,7 +772,7 @@ html,body{overflow-x:clip}
               <label for="f-p2"><input id="f-p2" type="radio" name="primeira" value="Não">Não</label>
             </div>
           </fieldset>
-          <label class="field" for="f-musica">Trilha da sessão<input id="f-musica" name="musica" type="text" maxlength="80" placeholder="Banda ou música favorita"></label>
+          <label class="field" for="f-musica">Escolher playlist<input id="f-musica" name="musica" type="text" maxlength="80" placeholder="Banda ou música favorita"></label>
         </div>
         <button class="btn btn-amber" type="submit">Montar minha mensagem</button>
         <p id="formErr" class="err" role="alert" hidden></p>
@@ -1343,10 +1343,10 @@ document.getElementById('quiz')?.addEventListener('focus',e=>{ if(e.target.id===
 (() => {
   const form=document.getElementById('quiz'), out=document.getElementById('out'), txt=document.getElementById('outText'), err=document.getElementById('formErr');
   form.addEventListener('submit',e=>{ e.preventDefault(); const d=new FormData(form), g=k=>(d.get(k)||'').toString().trim();
-    if(!g('nome')||!g('ideia')){ err.textContent='Preencha seu nome e sua ideia pra montar a mensagem.'; err.hidden=false; (g('nome')?form.ideia:form.nome).focus(); return; }
+    if(!g('nome')){ err.textContent='Preencha seu nome pra montar a mensagem.'; err.hidden=false; form.nome.focus(); return; }
     err.hidden=true;
-    txt.value=[`Oi, Jhow! Meu nome é ${g('nome')}.`,`Ideia: ${g('ideia')}`, g('estilo')&&`Estilo: ${g('estilo')}`, g('local')&&`Local do corpo: ${g('local')}`,
-      g('tamanho')&&`Tamanho: ${g('tamanho')}`, g('primeira')&&`Primeira tattoo: ${g('primeira')}`, g('musica')&&`Trilha pra sessão: ${g('musica')}`].filter(Boolean).join('\n');
+    txt.value=[`Oi, Temyr! Meu nome é ${g('nome')}.`, g('cidade')&&`Sou de: ${g('cidade')}`, g('estilo')&&`Estilo: ${g('estilo')}`, g('local')&&`Local do corpo: ${g('local')}`,
+      g('tamanho')&&`Tamanho: ${g('tamanho')}`, g('primeira')&&`Primeira tattoo: ${g('primeira')}`, g('musica')&&`Playlist: ${g('musica')}`].filter(Boolean).join('\n');
     out.hidden=false; txt.focus(); txt.select(); if (HAS_GSAP) ScrollTrigger.refresh(); });
   document.getElementById('copyBtn').addEventListener('click',e=>{ const b=e.currentTarget;
     const ok=()=>{b.textContent='Copiada'; setTimeout(()=>b.textContent='Copiar mensagem',1800);}; const fall=()=>{txt.focus(); txt.select(); b.textContent='Selecionada: use Ctrl+C';};

@@ -106,14 +106,14 @@ test('F05-H1 formulário completo (acentos, emoji, texto longo) monta a mensagem
   await page.goto('/'); await goSection(page, 'contato'); await page.waitForTimeout(800);
   await page.getByLabel('Seu nome').fill('João Ação 🐉');
   await page.getByLabel('Estilo').selectOption('Realismo');
-  await page.locator('#f-ideia').fill('Um dragão <script>alert(1)</script> "aspas" & ' + 'x'.repeat(900));
-  await page.getByLabel('Local do corpo').fill('antebraço');
+  await page.getByLabel('De onde você é?').fill('Rio das Ostras');
+  await page.getByLabel('Local do corpo').fill('Um dragão <script>alert(1)</script> "aspas" & ' + 'x'.repeat(900));
   await page.locator('#f-p1').check();
   await page.getByRole('button', { name: 'Montar minha mensagem' }).click();
   const out = page.locator('#outText'); await expect(page.locator('#out')).toBeVisible();
   const txt = await out.inputValue();
   expect(txt).toContain('João Ação 🐉'); expect(txt).toContain('Realismo'); expect(txt).toContain('<script>alert(1)</script>');
-  expect(txt.length).toBeLessThan(1300); // ideia limitada a 800 caracteres
+  expect(txt).toContain('Rio das Ostras'); expect(txt.length).toBeLessThan(600); // campos limitados
   expect(await page.evaluate(() => typeof window.alert === 'function' && !document.querySelector('#out script'))).toBe(true);
   await page.getByRole('button', { name: /Copiar/ }).click();
   const open = page.getByRole('link', { name: 'Abrir WhatsApp' });
@@ -181,7 +181,7 @@ test('F02-E2 girar/estreitar a tela: navegação nunca some', async ({ page, isM
 test('F05-S1 sem JavaScript o formulário não manda dados pela URL', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false }); const page = await ctx.newPage();
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '' }));
-  await page.goto('/'); await page.locator('#f-nome').fill('Teste', { force: true, timeout: 5000 }); await page.locator('#f-ideia').fill('ideia', { force: true, timeout: 5000 });
+  await page.goto('/'); await page.locator('#f-nome').fill('Teste', { force: true, timeout: 5000 });
   await page.locator('#quiz button[type=submit]').click({ force: true, timeout: 5000 }); await page.waitForTimeout(800);
   expect(page.url()).not.toContain('nome='); await ctx.close();
 });
