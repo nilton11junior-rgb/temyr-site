@@ -1232,10 +1232,10 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
       const p=state.p;
       const dur = (GOTA && GOTA.duration) || 7.93;
       if (!playMode){
-        if (GOTA && GOTA.duration){ const t=Math.min(GOTA.duration-.05, GS+Math.min(1,p/.88)*(GOTA.duration-GS)); if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
+        if (GOTA && GOTA.duration){ const t=Math.min(IMPACT_T, Math.min(1,p/.92)*IMPACT_T);   /* vai só até a fumaça cobrir a tela */ if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
         const ip = (IMPACT_T-GS)/(dur-GS);
-        if (!skinOn && p >= .97) setSkin(true);   /* vídeo inteiro primeiro, depois a parede */
-        else if (skinOn && p < .9) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
+        if (!skinOn && p >= .93) setSkin(true);   /* vídeo inteiro primeiro, depois a parede */
+        else if (skinOn && p < .88) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
         state.lastP=p;
       }
       if(!n) return;
