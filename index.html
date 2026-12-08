@@ -424,10 +424,6 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 }
 @media (max-width:860px){ .ideia .ideia-video{aspect-ratio:9/14;border-radius:20px} }
 
-/* entrada da gota: véu escuro desfocado que funde a seção de cima com o vídeo */
-.story::before{content:"";position:absolute;left:0;right:0;top:-18svh;height:36svh;z-index:2;pointer-events:none;
-  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 50%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 40%,#000 60%,transparent)}
 
 /* hero e ideia colados: sem faixa vazia entre eles */
 .hero{padding-bottom:0}
@@ -448,6 +444,8 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 /* gota: vídeo inteiro, sem máscara nas bordas */
 .story .story-video{-webkit-mask-image:none!important;mask-image:none!important;object-position:center!important;opacity:1!important}
 .concrete .story .story-video{opacity:0!important}
+.story{isolation:isolate;overflow:clip;background:#000}
+.sec.ideia{position:relative;z-index:2;background:var(--ink)}
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
