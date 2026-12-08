@@ -1113,20 +1113,32 @@ void main(){
     };
   })();
 
-  function setSkin(on){
-    skinOn=on; if (ftl) ftl.kill();
+  /* velocidade da rolagem: quem passa rápido ganha uma troca de cor curta, que termina antes do carrossel */
+  let _ly=scrollY,_lt=performance.now(),scrollVel=0;
+  addEventListener('scroll',()=>{ const t=performance.now(); scrollVel=Math.abs(scrollY-_ly)/Math.max(8,t-_lt)*1000; _ly=scrollY; _lt=t;
+    if(scrollVel>1100 && ftl && ftl.isActive() && ftl.timeScale()<4) ftl.timeScale(5); },{passive:true});
+  let skinTarget=null;
+  function setSkin(on,fast){
+    if (on===skinTarget) return;                 /* não reinicia a mesma troca por cima dela */
+    skinTarget=on; skinOn=on; if (ftl) ftl.kill();
+    fast = fast || scrollVel>1100;
     const gx=ORIGIN.x/100, gy=1-ORIGIN.y/100;
     const swap=()=>{ root.classList.toggle('skin',on); Fluid.look.light=on?1:0; const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=on?'#EEE8DE':'#000000'; };
     if (on) Fluid.burst('amber',gx,gy,16,1.5);
     if (!Ink){ ftl=gsap.timeline().add(swap); return; }
     Ink.st.p=0; Ink.st.w=0;
     Ink.start(on?[.96,.77,.09]:[.02,.02,.02], on?[.5,.36,0]:[.28,.06,0], {x:gx,y:ORIGIN.y/100});
-    ftl=gsap.timeline({onComplete:()=>Ink.stop()})
-      .to(Ink.st,{p:1,duration:on?1.15:.7,ease:on?'power2.in':'power3.in'})
+    if (fast) swap();   /* rápido: a cor troca na hora e a tinta só passa por cima */
+    ftl=gsap.timeline({onComplete:()=>Ink.stop(), onInterrupt:()=>{ if(root.classList.contains('skin')!==skinOn) swap(); }})
+      .to(Ink.st,{p:1,duration:fast?.28:(on?1.15:.7),ease:on?'power2.in':'power3.in'})
       .add(swap)
       .add(()=>{ if(on){ Fluid.burst('bone',gx,.5,14,1.4); Fluid.burst('blood',.25+Math.random()*.5,.45,6,1); } })
-      .to(Ink.st,{w:1,duration:on?1.4:.8,ease:'power2.inOut'},'+=.08');
+      .to(Ink.st,{w:1,duration:fast?.45:(on?1.4:.8),ease:'power2.inOut'},fast?'+=0':'+=.08');
+    /* segurança: a mancha nunca fica presa cobrindo a tela */
+    gsap.delayedCall(fast?1.2:3.6,()=>{ if(!ftl||!ftl.isActive()){ if(root.classList.contains('skin')!==skinOn) swap(); Ink.stop(); } });
   }
+  /* em qualquer aparelho: a cor já trocou quando Trabalhos começa a aparecer */
+  ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(!skinOn) setSkin(true,true); } });
   if(n){ gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0}); }
   /* CELULAR: o iPhone não desenha o quadro de um vídeo pausado quando a gente pula o tempo (scrub),
      então ali a gota TOCA como vídeo normal ao entrar na seção, e o fundo muda no instante do impacto.
@@ -1141,7 +1153,7 @@ void main(){
     /* se a pessoa rolar rápido e sair da gota antes do impacto do vídeo, a troca de cor acontece AQUI,
        antes de Trabalhos entrar — assim a tinta nunca explode por cima do carrossel */
     ScrollTrigger.create({ trigger:story, start:'bottom 112%',
-      onEnter:()=>{ if(!skinOn) setSkin(true); } });
+      onEnter:()=>{ if(!skinOn) setSkin(true,true); } });
   }
   gsap.to(state,{ p:1, ease:'none',
     scrollTrigger:{ trigger:story, start:'top top', end:'bottom bottom', scrub:.6 },
@@ -1152,7 +1164,7 @@ void main(){
         if (GOTA && GOTA.duration){ const t=Math.min(GOTA.duration-.05, p*GOTA.duration); if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
         const ip = IMPACT_T/dur;
         if (!skinOn && p >= ip) setSkin(true);
-        else if (skinOn && p < ip - .03) setSkin(false);
+        else if (skinOn && p < ip - .1) setSkin(false);
       }
       if(!n) return;
       bars.forEach((b,i)=>gsap.set(b,{scaleX:Math.min(1,Math.max(0,p*n-i))}));
