@@ -1283,6 +1283,8 @@ if (HAS_GSAP && !REDUCE){
   const st=gsap.timeline({scrollTrigger:{trigger:'#ideia',start:'top top',end:'+=170%',pin:true,scrub:.6,anticipatePin:1}});
   gsap.utils.toArray('.ideia-steps li').forEach((li,i)=>st.to(li,{opacity:1,y:0,duration:1,ease:'power2.out'},i*1.2));
   st.to({}, {duration:.8});
+  /* a seção presa foi criada depois dos gatilhos de baixo: reordena pra gota e o fundo calcularem a posição certa */
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
 }
 addEventListener('pointerdown', e => Fluid.burst(document.documentElement.classList.contains('concrete') ? 'bone' : 'amber', e.clientX/innerWidth, 1-e.clientY/innerHeight, 3, .45), { passive:true });
 
