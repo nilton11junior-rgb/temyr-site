@@ -56,6 +56,7 @@
 *{box-sizing:border-box}
 html{background:var(--ink)}
 /* body vira o contexto de empilhamento: a tinta (z -1) fica acima do fundo e abaixo de TODO o conteúdo */
+html,body{margin:0}
 body{position:relative;z-index:0;background:var(--ink);color:var(--bone);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img,video{max-width:100%;display:block}
@@ -399,6 +400,16 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .btn-ghost:hover,.skin .btn-ghost:hover{background:transparent;color:var(--ink)}
 .btn-ghost:hover::before{width:170%}
 
+
+/* fumaça do hero: na frente da foto, atrás da logo e do texto. A máscara fica no invólucro (no iPhone máscara direto no vídeo deixa borda) */
+.hero-smoke{position:absolute;inset:0;pointer-events:none;z-index:0;mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 44%,#000 35%,transparent 78%);mask-image:radial-gradient(ellipse 46% 52% at 50% 44%,#000 35%,transparent 78%)}
+.hero-smoke .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.95;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;transform:translateZ(0)}
+.hero-grid{z-index:1}
+@media (max-width:860px){
+  .hero-smoke{-webkit-mask-image:radial-gradient(ellipse 85% 42% at 50% 38%,#000 35%,transparent 80%);mask-image:radial-gradient(ellipse 85% 42% at 50% 38%,#000 35%,transparent 80%)}
+  .hero-smoke .hero-video{object-position:center 30%;opacity:.95;-webkit-mask-image:none;mask-image:none}
+}
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
@@ -561,7 +572,7 @@ html::before{content:"";position:fixed;inset:-60px;z-index:0;pointer-events:none
 
 <section class="hero" id="inicio" data-ink="amber">
   <div class="hero-bg" aria-hidden="true"></div>
-  <video class="hero-video" data-key="hero" muted loop playsinline preload="auto" poster="video/cena1-poster.jpg" aria-hidden="true"></video>
+  <div class="hero-smoke" aria-hidden="true"><video class="hero-video" data-key="hero" muted loop playsinline preload="auto" poster="video/cena1-poster.jpg" aria-hidden="true"></video></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-place">Rio das Ostras · Barra da Tijuca (RJ)</p>
