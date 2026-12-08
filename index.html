@@ -478,6 +478,9 @@ html,body{overflow-x:clip}
 .story .story-video{opacity:.9}
 
 .hero-logo{margin-bottom:2%}
+/* no hero a logo grande já mostra o nome: a do topo só aparece depois de rolar */
+.top .brand,.rb-menu .sm-logo{transition:opacity .4s,visibility .4s}
+.at-hero .top .brand,.at-hero .rb-menu .staggered-menu-wrapper:not([data-open]) .sm-logo{opacity:0;visibility:hidden}
 .hero h1{max-width:18ch;margin-inline:auto}
 
 /* carrossel livre + setas de vidro */
@@ -558,7 +561,7 @@ html,body{overflow-x:clip}
       <p class="hero-status"><i class="dot" aria-hidden="true"></i>Agenda aberta, com sessões limitadas</p>
     </div>
     <div class="hero-logo">
-      <img class="logo-full" src="brand/logo-hand.webp" alt="Logo TEMYR: mão biomecânica com um olho na palma e o M em forma de agulha" width="1000" height="1020" fetchpriority="high">
+      <img class="logo-full" src="brand/logo-dark.webp" alt="Logo TEMYR: mão biomecânica com um olho na palma e o M em forma de agulha" width="1000" height="1020" fetchpriority="high">
       <img class="logo-m" src="brand/logo-m.webp" alt="" aria-hidden="true" width="1000" height="1020">
     </div>
   </div>
@@ -1020,7 +1023,7 @@ function intro(){
   const set=()=>document.querySelectorAll('.clock').forEach(el=>el.textContent=f.format(new Date())); set(); setInterval(set,15000); })();
 
 /* ---------------- topo ganha fundo depois do hero ---------------- */
-(() => { const top=document.getElementById('top'); const upd=()=>top.classList.toggle('solid', scrollY > innerHeight*.6); upd(); addEventListener('scroll',upd,{passive:true}); })();
+(() => { const top=document.getElementById('top'); const upd=()=>{ const d=scrollY > innerHeight*.6; top.classList.toggle('solid', d); document.documentElement.classList.toggle('at-hero', !d); }; upd(); addEventListener('scroll',upd,{passive:true}); })();
 
 /* ---------------- vídeos ---------------- */
 const GOTA = document.querySelector('video[data-key="gota"]');
