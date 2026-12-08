@@ -141,7 +141,7 @@ test('F07-H1 sem WebGL: página funciona e logo 2D continua', async ({ browser }
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '' }));
   await page.goto('/'); await page.waitForTimeout(2500);
   await expect(page.locator('.hero-logo .logo-full')).toBeVisible();
-  expect(await page.locator('#fluid').count()).toBe(0); // tinta de fundo desligada (fundo de cimento)
+  expect(await page.evaluate(() => document.documentElement.classList.contains('no-fluid'))).toBe(true);
   const H = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < H; y += 700) { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(120); }
   expect(errs.filter(e => !/GLTF|THREE/.test(e))).toEqual([]); await ctx.close();
