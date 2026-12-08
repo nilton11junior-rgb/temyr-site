@@ -152,8 +152,8 @@ h1,h2,.story-line,.hero-sub,.lead{text-shadow:var(--shadow)}
 /* ---------- da gota à pele (fixo enquanto rola) ---------- */
 .story{position:relative;height:calc(var(--n) * 55svh + 30svh)}
 .story-video{position:sticky;top:0;width:100%;height:100svh;margin-bottom:-100svh;object-fit:cover;object-position:62% center;opacity:.9;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 58%),linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent 15%,#000 58%),linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}
+  -webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 58%),linear-gradient(180deg,transparent 0%,#000 32%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 15%,#000 58%),linear-gradient(180deg,transparent 0%,#000 32%,#000 80%,transparent 100%);mask-composite:intersect}
 .story-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center}
 .story-in{width:100%}
 .story-lines{position:relative;min-height:4.6em;font-family:var(--display);font-size:clamp(26px,4.6vw,66px);line-height:1.14}
@@ -423,6 +423,11 @@ fieldset.field legend{padding:0;margin-bottom:8px}
   .ideia-steps p{font-size:17px}
 }
 @media (max-width:860px){ .ideia .ideia-video{aspect-ratio:9/14;border-radius:20px} }
+
+/* entrada da gota: véu escuro desfocado que funde a seção de cima com o vídeo */
+.story::before{content:"";position:absolute;left:0;right:0;top:-18svh;height:36svh;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 50%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 40%,#000 60%,transparent)}
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
@@ -621,7 +626,7 @@ html::before{content:"";position:fixed;inset:-60px;z-index:0;pointer-events:none
   </div>
 </section>
 
-<section class="story" id="manifesto" style="--n:4" data-ink="blood" aria-label="Da gota à pele">
+<section class="story" id="manifesto" style="--n:2.5" data-ink="blood" aria-label="Da gota à pele">
   <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/cena2-poster.jpg" aria-hidden="true"></video>
 </section>
 
@@ -1092,6 +1097,7 @@ const GOTA = document.querySelector('video[data-key="gota"]');
 
   /* A GOTA CAI -> o site muda de cor. Instante do impacto em cada vídeo e onde ele acontece na tela */
   const IMPACT_T = MOBILE ? 2.5 : 4.3;
+  const GS = MOBILE ? 1.3 : 3.0;   /* começa perto da última gota: só uma cai antes do impacto */
   const ORIGIN = MOBILE ? {x:50,y:67} : {x:52,y:80};
   let skinOn=false, ftl=null;
 
@@ -1186,7 +1192,7 @@ void main(){
   { const ab=document.querySelector('.acts-btn'), ac=document.getElementById('acts'); function cut(){ if(!ac) return; const w=document.createTreeWalker(ac,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const i=n.data.indexOf('eu quebrava tudo'); if(i>=0){ const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1); const y=r.getBoundingClientRect().top-ac.getBoundingClientRect().top+ac.scrollTop; const lh=parseFloat(getComputedStyle(ac.querySelector('p')).lineHeight)||27; ac.style.setProperty('--fade',Math.round(y)+'px'); ac.style.setProperty('--cut',Math.round(y+lh*3.5)+'px'); break; } } } cut(); addEventListener('resize',cut); if(document.fonts) document.fonts.ready.then(cut); if(ab&&ac) ab.addEventListener('click',()=>{ const open=ac.classList.toggle('is-clamped')===false; ab.setAttribute('aria-expanded',open); ab.textContent=open?'Recolher':'Continua…'; if(!open) ac.scrollIntoView({block:'start'}); try{ ScrollTrigger.refresh(); }catch(e){} }); }
 ScrollTrigger.create({ trigger:'#trabalhos', start:'top 70%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
     /* voltando pra gota: o site escurece de novo e a gota aparece outra vez (no celular ela toca de novo) */
-    onLeaveBack:()=>{ if(skinOn) setSkin(false,true); if(MOBILE && GOTA){ try{ GOTA.currentTime=0; }catch(e){} const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } });
+    onLeaveBack:()=>{ if(skinOn) setSkin(false,true); if(MOBILE && GOTA){ try{ GOTA.currentTime=GS; }catch(e){} const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } });
   if(n){ gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0}); }
   /* CELULAR: o iPhone não desenha o quadro de um vídeo pausado quando a gente pula o tempo (scrub),
      então ali a gota TOCA como vídeo normal ao entrar na seção, e o fundo muda no instante do impacto.
@@ -1194,9 +1200,9 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 70%', onEnter:()=>{ if(!
   let playMode = !!(MOBILE && GOTA);
   if (playMode){
     ScrollTrigger.create({ trigger:story, start:'top 8%', end:'bottom top',   /* a gota só começa com a seção ocupando a tela */
-      onEnter:()=>{ if(!playMode) return; try{ GOTA.currentTime=0; }catch(e){}
+      onEnter:()=>{ if(!playMode) return; try{ GOTA.currentTime=GS; }catch(e){}
         const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{ playMode=false; }); },
-      onLeaveBack:()=>{ if(!playMode) return; GOTA.pause(); try{ GOTA.currentTime=0; }catch(e){} if(skinOn) setSkin(false); } });
+      onLeaveBack:()=>{ if(!playMode) return; GOTA.pause(); try{ GOTA.currentTime=GS; }catch(e){} if(skinOn) setSkin(false); } });
     /* se a pessoa rolar rápido e sair da gota antes do impacto do vídeo, a troca de cor acontece AQUI,
        antes de Trabalhos entrar — assim a tinta nunca explode por cima do carrossel */
 
@@ -1207,8 +1213,8 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 70%', onEnter:()=>{ if(!
       const p=state.p;
       const dur = (GOTA && GOTA.duration) || 7.93;
       if (!playMode){
-        if (GOTA && GOTA.duration){ const t=Math.min(GOTA.duration-.05, p*GOTA.duration); if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
-        const ip = IMPACT_T/dur;
+        if (GOTA && GOTA.duration){ const t=Math.min(GOTA.duration-.05, GS+p*(GOTA.duration-GS)); if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
+        const ip = (IMPACT_T-GS)/(dur-GS);
         if (skinOn && p < ip - .1) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
         state.lastP=p;
       }
