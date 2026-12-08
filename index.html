@@ -391,6 +391,7 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .btn-amber:not(.fab):hover{color:#F2EFE8;transform:none}
 .btn-amber:not(.fab):hover::before{width:100%;background:#0B0B0B}
 .btn-amber:not(.fab):active{transform:scale(.97)}
+.btn-amber.btn-center:not(.fab){padding-left:calc(var(--bh,50px) * .9 + 14px);text-align:center}
 .btn-sm{--bh:40px}.btn-xl{--bh:60px}.form .btn-amber{--bh:56px}
 /* vazado: "Diagonal Swipe" de SujitAdroja. A cor entra na diagonal */
 .btn-ghost{position:relative;isolation:isolate;overflow:hidden}
@@ -411,7 +412,7 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .rb-menu .sm-toggle{font:600 15px/1 var(--body);min-height:44px}
 .rb-menu .sm-panel-item{font-family:var(--display);font-weight:400;letter-spacing:0;font-size:clamp(34px,10vw,52px)}
 .rb-menu .sm-socials-link{color:#0B0B0B}
-@media (max-width:860px){ .nav{display:none} .btn-amber:not(.fab){padding-right:24px} .btn-amber:not(.fab)::before{display:none} }
+@media (max-width:860px){ .nav{display:none} .btn-amber:not(.fab){padding-right:24px} .btn-amber.btn-center:not(.fab){padding-left:24px} .btn-amber:not(.fab)::before{display:none} }
 html,body{overflow-x:clip}
 #contato{overflow-x:clip}
 
@@ -566,9 +567,7 @@ html::before{content:"";position:fixed;inset:-60px;z-index:0;pointer-events:none
       <h1>O que só existia na sua mente agora vive na sua pele.</h1>
       <p class="hero-sub">Criação autoral em blackwork e realismo. Transformo suas memórias e referências em uma arte inédita, sob um ângulo que você nunca imaginou.</p>
       <div class="ctas">
-        <a class="btn btn-amber" data-magnet href="#quiz">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>
-          <span>Dar vida à minha ideia</span></a>
+        <a class="btn btn-amber btn-center" data-magnet href="#quiz"><span>Dar vida à minha ideia</span></a>
         <a class="btn btn-ghost" href="#trabalhos">Ver trabalhos</a>
       </div>
       <p class="hero-status"><i class="dot" aria-hidden="true"></i>Agenda aberta, com sessões limitadas</p>
