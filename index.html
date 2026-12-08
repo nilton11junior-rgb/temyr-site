@@ -914,7 +914,7 @@ const Fluid = (() => {
         float a=clamp(mx*1.5,0.,1.); float sat=mx>0.001?(mx-mn)/mx:0.;
         vec3 hue=c/max(mx,.001); vec3 inkc=mix(vec3(.04),hue*.9,smoothstep(.25,.75,sat))*clamp(light,.75,1.1);
         vec3 lite=mix(vec3(.933,.91,.871),inkc,a*.66);
-        float al=clamp(max(dark.r,max(dark.g,dark.b))*1.0+(g-.5)*.01,0.,1.); gl_FragColor=vec4(dark,al);}`
+        float al=clamp(max(dark.r,max(dark.g,dark.b))*1.0+(g-.5)*.01,0.,1.); gl_FragColor=vec4(dark,al)*.5;}`
   };
   function shader(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
   const P = {};
