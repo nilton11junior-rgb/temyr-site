@@ -441,6 +441,11 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 /* carrossel: todas as fotos no mesmo tamanho (3:4), recortadas pelo centro */
 .works.is-wheel .frame,.works.is-wheel .work.is-feature .frame{aspect-ratio:3/4;width:auto}
 .works.is-wheel .work .frame img{width:100% !important;height:100% !important;max-width:none;object-fit:cover;object-position:center}
+
+/* gota em tons de grafite pra casar com a parede cinza; o fim do vídeo some no mesmo cinza */
+.story-video{filter:saturate(.2) contrast(1.05) brightness(.9)}
+#fluid{transition:filter .8s}
+.concrete #fluid{filter:grayscale(1) brightness(.85)}
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
@@ -1190,7 +1195,7 @@ void main(){
     if (on) Fluid.burst('amber',gx,gy,16,1.5);
     if (!Ink){ ftl=gsap.timeline().add(swap); return; }
     Ink.st.p=0; Ink.st.w=0;
-    Ink.start(on?[.17,.165,.15]:[.02,.02,.02], on?[.55,.38,.14]:[.28,.06,0], {x:gx,y:ORIGIN.y/100});
+    Ink.start(on?[.106,.106,.106]:[.02,.02,.02], on?[.3,.3,.3]:[.28,.06,0], {x:gx,y:ORIGIN.y/100});
     if (fast) swap();   /* rápido: a cor troca na hora e a tinta só passa por cima */
     ftl=gsap.timeline({onComplete:()=>Ink.stop(), onInterrupt:()=>{ if(root.classList.contains('concrete')!==skinOn) swap(); }})
       .to(Ink.st,{p:1,duration:fast?.28:(on?1.15:.7),ease:on?'power2.in':'power3.in'})
