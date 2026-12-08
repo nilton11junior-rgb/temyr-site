@@ -444,6 +444,10 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 
 /* gota em tons de grafite pra casar com a parede cinza; o fim do vídeo some no mesmo cinza */
 .story-video{filter:none}
+
+/* gota: vídeo inteiro, sem máscara nas bordas */
+.story .story-video{-webkit-mask-image:none!important;mask-image:none!important;object-position:center!important;opacity:1!important}
+.concrete .story .story-video{opacity:0!important}
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
@@ -641,7 +645,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
   </div>
 </section>
 
-<section class="story" id="manifesto" style="--n:2.5" data-ink="blood" aria-label="Da gota à pele">
+<section class="story" id="manifesto" style="--n:4" data-ink="blood" aria-label="Da gota à pele">
   <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-cinza-poster.jpg" aria-hidden="true"></video>
 </section>
 
@@ -1191,6 +1195,8 @@ void main(){
     const gx=ORIGIN.x/100, gy=1-ORIGIN.y/100;
     const swap=()=>{ root.classList.toggle('concrete',on); Fluid.look.bg=on?1:0; const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=on?'#1b1b1b':'#000000'; };
     if (on) Fluid.burst('amber',gx,gy,16,1.5);
+    /* o vídeo da gota já termina no cinza da parede: troca direta, sem mancha por cima */
+    swap(); return;
     if (!Ink){ ftl=gsap.timeline().add(swap); return; }
     Ink.st.p=0; Ink.st.w=0;
     Ink.start(on?[.106,.106,.106]:[.02,.02,.02], on?[.3,.3,.3]:[.28,.06,0], {x:gx,y:ORIGIN.y/100});
@@ -1205,7 +1211,7 @@ void main(){
   }
   /* em qualquer aparelho: a cor já trocou quando Trabalhos começa a aparecer */
   { const ab=document.querySelector('.acts-btn'), ac=document.getElementById('acts'); function cut(){ if(!ac) return; const w=document.createTreeWalker(ac,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const i=n.data.indexOf('eu quebrava tudo'); if(i>=0){ const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1); const y=r.getBoundingClientRect().top-ac.getBoundingClientRect().top+ac.scrollTop; const lh=parseFloat(getComputedStyle(ac.querySelector('p')).lineHeight)||27; ac.style.setProperty('--fade',Math.round(y)+'px'); ac.style.setProperty('--cut',Math.round(y+lh*3.5)+'px'); break; } } } cut(); addEventListener('resize',cut); if(document.fonts) document.fonts.ready.then(cut); if(ab&&ac) ab.addEventListener('click',()=>{ const open=ac.classList.toggle('is-clamped')===false; ab.setAttribute('aria-expanded',open); ab.textContent=open?'Recolher':'Continua…'; if(!open) ac.scrollIntoView({block:'start'}); try{ ScrollTrigger.refresh(); }catch(e){} }); }
-ScrollTrigger.create({ trigger:'#trabalhos', start:'top 70%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
+ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
     /* voltando pra gota: o site escurece de novo e a gota aparece outra vez (no celular ela toca de novo) */
     onLeaveBack:()=>{ if(skinOn) setSkin(false,true); if(MOBILE && GOTA){ try{ GOTA.currentTime=GS; }catch(e){} const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } });
   if(n){ gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0}); }
@@ -1228,9 +1234,10 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 70%', onEnter:()=>{ if(!
       const p=state.p;
       const dur = (GOTA && GOTA.duration) || 7.93;
       if (!playMode){
-        if (GOTA && GOTA.duration){ const t=Math.min(GOTA.duration-.05, GS+p*(GOTA.duration-GS)); if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
+        if (GOTA && GOTA.duration){ const t=Math.min(GOTA.duration-.05, GS+Math.min(1,p/.88)*(GOTA.duration-GS)); if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
         const ip = (IMPACT_T-GS)/(dur-GS);
-        if (skinOn && p < ip - .1) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
+        if (!skinOn && p >= .97) setSkin(true);   /* vídeo inteiro primeiro, depois a parede */
+        else if (skinOn && p < .9) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
         state.lastP=p;
       }
       if(!n) return;
