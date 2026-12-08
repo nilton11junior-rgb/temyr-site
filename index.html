@@ -428,6 +428,11 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .story::before{content:"";position:absolute;left:0;right:0;top:-18svh;height:36svh;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 50%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 40%,#000 60%,transparent)}
+
+/* hero e ideia colados: sem faixa vazia entre eles */
+.hero{padding-bottom:0}
+.sec.ideia{padding-top:0}
+@media (max-width:860px){ .hero{padding-bottom:8px} .sec.ideia{padding-top:0} }
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
@@ -1258,6 +1263,13 @@ if (window.TemyrBits && !document.documentElement.classList.contains('no-bits'))
   } catch (e) { console.warn('React Bits', e); }
 }
 /* cada toque também solta uma gota na tinta do fundo */
+/* entrada da seção "ideia": cada peça sobe e aparece em sequência */
+if (HAS_GSAP && !REDUCE){
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#ideia',start:'top 80%',once:true}});
+  tl.from('.ideia-eyebrow',{opacity:0,y:18,duration:.6,ease:'power2.out'})
+    .from('.ideia .ideia-video',{opacity:0,y:60,scale:.92,duration:1.1,ease:'power3.out'},'-=.2')
+    .from('.ideia-steps li',{opacity:0,x:-24,duration:.7,stagger:.15,ease:'power3.out'},'-=.6');
+}
 addEventListener('pointerdown', e => Fluid.burst(document.documentElement.classList.contains('concrete') ? 'bone' : 'amber', e.clientX/innerWidth, 1-e.clientY/innerHeight, 3, .45), { passive:true });
 
 /* ---------------- estilos: tinta ao passar o mouse ---------------- */
