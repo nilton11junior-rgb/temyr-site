@@ -405,6 +405,24 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .hero .hero-video{z-index:0;opacity:.38;-webkit-mask-image:radial-gradient(ellipse 40% 38% at 50% 34%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 40% 38% at 50% 34%,#000 30%,transparent 75%)}
 .hero-grid{z-index:1}
 @media (max-width:860px){ .hero .hero-video{opacity:.38;-webkit-mask-image:radial-gradient(ellipse 80% 30% at 50% 28%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 80% 30% at 50% 28%,#000 30%,transparent 78%)} }
+
+/* ---------- "É assim que sua ideia ganha vida": título menor, vídeo vertical em moldura âmbar, 3 passos ---------- */
+.ideia-in{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px}
+.ideia-head{text-align:center}
+.ideia-eyebrow{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ideia .ideia-t{font-size:clamp(28px,3.6vw,46px);line-height:1.12;text-transform:none;letter-spacing:0;max-width:16ch;margin:0 auto}
+.ideia .ideia-video{width:min(300px,72vw);max-width:none;aspect-ratio:9/14;border-radius:22px;border:1.5px solid rgba(245,197,24,.75);
+  box-shadow:0 0 34px rgba(245,197,24,.22),0 0 2px rgba(245,197,24,.9),0 30px 70px rgba(0,0,0,.6);margin:8px 0 0}
+.ideia-steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:18px;max-width:36ch}
+.ideia-steps li{display:grid;grid-template-columns:2.4em 1fr;align-items:baseline}
+.ideia-steps span{font-family:var(--display);color:var(--accent-text);font-size:15px}
+.ideia-steps p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
+@media (min-width:861px){
+  .ideia-in{grid-template-columns:auto minmax(0,38ch);grid-template-areas:"head head" "vid steps";column-gap:72px;justify-content:center;align-items:center}
+  .ideia-head{grid-area:head;margin-bottom:12px} .ideia .ideia-video{grid-area:vid;width:320px} .ideia-steps{grid-area:steps;gap:26px}
+  .ideia-steps p{font-size:17px}
+}
+@media (max-width:860px){ .ideia .ideia-video{aspect-ratio:9/14;border-radius:20px} }
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
 .rb-magnet{display:inline-flex}
@@ -586,12 +604,20 @@ html::before{content:"";position:fixed;inset:-60px;z-index:0;pointer-events:none
 </section>
 
 <section class="sec ideia" id="ideia" data-ink="amber" aria-labelledby="ideia-t">
-  <div class="wrap">
-    <h2 class="ideia-t" id="ideia-t" data-split>É assim que sua ideia ganha vida</h2>
-    <!-- ESPAÇO DO VÍDEO: troque o arquivo em VIDEOS.ideia (no script) e o poster abaixo pelo vídeo final do Temyr -->
+  <div class="wrap ideia-in">
+    <header class="ideia-head">
+      <p class="ideia-eyebrow">Criação autoral do zero</p>
+      <h2 class="ideia-t" id="ideia-t" data-split>É assim que sua ideia ganha vida.</h2>
+    </header>
+    <!-- ESPAÇO DO VÍDEO: troque o arquivo em VIDEOS.ideia (no script) e o poster pelo vídeo final do Temyr (vertical) -->
     <figure class="ideia-video">
       <video data-key="ideia" muted loop playsinline preload="none" poster="video/cena3-poster.jpg" aria-label="Vídeo do processo de tatuagem do Temyr"></video>
     </figure>
+    <ol class="ideia-steps">
+      <li><span>01.</span><p>Tudo nasce da ideia ou memória que só existe na sua cabeça.</p></li>
+      <li><span>02.</span><p>Eu reconstruo essa visão do zero, sob um ângulo totalmente inédito.</p></li>
+      <li><span>03.</span><p>Depois, a tinta eterniza na pele. Role e veja o resultado abaixo.</p></li>
+    </ol>
   </div>
 </section>
 
