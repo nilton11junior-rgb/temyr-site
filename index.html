@@ -513,8 +513,8 @@ html,body{overflow-x:clip}
 .acts-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /* ---------- depois da gota: estúdio escuro, parede de cimento queimado (paleta da foto do hero) ---------- */
 :root{--cim-0:#0d0e0b;--cim-1:#22201b;--cim-2:#36332e;--cim-3:#55534d;--led:#C88A45}
-html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s;
-  background:radial-gradient(ellipse 70% 40% at 50% -8%,rgba(200,138,69,.16),transparent 70%),url(img/cimento.webp) center/cover no-repeat var(--cim-1)}
+html::before{content:"";position:fixed;inset:-60px;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s;
+  background:url(img/hero-estudio.webp) center 60%/cover no-repeat var(--cim-1);filter:blur(18px) brightness(.55) saturate(.85)}
 :root.concrete::before{opacity:1}
 :root.concrete{--ink:#1a1917;--ink-2:#26241f;--top-bg:rgba(20,19,17,.8);--card:rgba(30,28,25,.78);--line:rgba(242,239,232,.13)}
 :root.concrete body{background:transparent}
