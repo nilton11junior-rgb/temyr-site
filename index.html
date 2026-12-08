@@ -444,9 +444,9 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 /* gota: vídeo inteiro, sem máscara nas bordas */
 .story .story-video{-webkit-mask-image:none!important;mask-image:none!important;object-position:center!important;opacity:1!important}
 .concrete .story .story-video{opacity:0!important}
-.story{isolation:isolate;overflow:clip;background:#1b1b1b url(img/parede-grafite-web.webp) center/cover no-repeat}
+.story{isolation:isolate;overflow:clip;background:transparent}
+:root.wall::before{opacity:1}
 @media (min-width:861px){ .story .story-video{object-fit:cover!important;width:calc(100svh * .5625);margin-left:auto;margin-right:auto;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%)!important} }
-@media (max-width:860px){ .story{background-image:url(img/parede-grafite.webp)} }
 .sec.ideia{position:relative;z-index:2;background:var(--ink)}
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
@@ -1211,7 +1211,8 @@ void main(){
   }
   /* em qualquer aparelho: a cor já trocou quando Trabalhos começa a aparecer */
   { const ab=document.querySelector('.acts-btn'), ac=document.getElementById('acts'); function cut(){ if(!ac) return; const w=document.createTreeWalker(ac,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const i=n.data.indexOf('eu quebrava tudo'); if(i>=0){ const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1); const y=r.getBoundingClientRect().top-ac.getBoundingClientRect().top+ac.scrollTop; const lh=parseFloat(getComputedStyle(ac.querySelector('p')).lineHeight)||27; ac.style.setProperty('--fade',Math.round(y)+'px'); ac.style.setProperty('--cut',Math.round(y+lh*3.5)+'px'); break; } } } cut(); addEventListener('resize',cut); if(document.fonts) document.fonts.ready.then(cut); if(ab&&ac) ab.addEventListener('click',()=>{ const open=ac.classList.toggle('is-clamped')===false; ab.setAttribute('aria-expanded',open); ab.textContent=open?'Recolher':'Continua…'; if(!open) ac.scrollIntoView({block:'start'}); try{ ScrollTrigger.refresh(); }catch(e){} }); }
-ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
+ScrollTrigger.create({ trigger:story, start:'top 60%', end:'max', toggleClass:{targets:document.documentElement, className:'wall'} });
+  ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
     /* voltando pra gota: o site escurece de novo e a gota aparece outra vez (no celular ela toca de novo) */
     onLeaveBack:()=>{ if(skinOn) setSkin(false,true); if(MOBILE && GOTA){ try{ GOTA.currentTime=GS; }catch(e){} const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } });
   if(n){ gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0}); }
