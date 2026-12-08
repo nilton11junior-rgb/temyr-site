@@ -514,15 +514,15 @@ html,body{overflow-x:clip}
 /* ---------- depois da gota: estúdio escuro, parede de cimento queimado (paleta da foto do hero) ---------- */
 :root{--cim-0:#0d0e0b;--cim-1:#22201b;--cim-2:#36332e;--cim-3:#55534d;--led:#C88A45}
 html::before{content:"";position:fixed;inset:-60px;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s;
-  background:url(img/hero-estudio.webp) center 60%/cover no-repeat var(--cim-1);filter:blur(9px) brightness(.55) saturate(.85)}
+  background:#2E3033}
 :root.concrete::before{opacity:1}
-:root.concrete{--ink:#1a1917;--ink-2:#26241f;--top-bg:rgba(20,19,17,.8);--card:rgba(30,28,25,.78);--line:rgba(242,239,232,.13)}
+:root.concrete{--ink:#2E3033;--ink-2:#383A3E;--top-bg:rgba(20,19,17,.8);--card:rgba(30,28,25,.78);--line:rgba(242,239,232,.13)}
 :root.concrete body{background:transparent}
 .concrete .story-video{opacity:0 !important}
 .concrete .acts-btn,.concrete .act-t{color:var(--accent-text)}
 .act-t,.acts-btn{color:var(--accent-text)}
 .concrete .works .frame,.concrete .about-pics .frame,.concrete .q-img{box-shadow:12px 12px 28px rgba(0,0,0,.55),-6px -6px 22px rgba(85,83,77,.18)}
-.concrete .about-small{outline-color:var(--cim-1)}
+.concrete .about-small{outline-color:#2E3033}
 .concrete .works.is-wheel .work.is-feature b{color:var(--amber)}
 .hero-bg{z-index:0}
 
@@ -1144,7 +1144,7 @@ void main(){
     skinTarget=on; skinOn=on; if (ftl) ftl.kill();
     fast = fast || scrollVel>1100;
     const gx=ORIGIN.x/100, gy=1-ORIGIN.y/100;
-    const swap=()=>{ root.classList.toggle('concrete',on); Fluid.look.light=on?1:0; const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=on?'#1a1917':'#000000'; };
+    const swap=()=>{ root.classList.toggle('concrete',on); Fluid.look.light=on?1:0; const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=on?'#2E3033':'#000000'; };
     if (on) Fluid.burst('amber',gx,gy,16,1.5);
     if (!Ink){ ftl=gsap.timeline().add(swap); return; }
     Ink.st.p=0; Ink.st.w=0;
