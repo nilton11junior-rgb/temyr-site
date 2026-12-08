@@ -108,7 +108,7 @@ test('F05-H1 formulário completo (acentos, emoji, texto longo) monta a mensagem
   await page.getByLabel('Estilo').selectOption('Realismo');
   await page.locator('#f-ideia').fill('Um dragão <script>alert(1)</script> "aspas" & ' + 'x'.repeat(900));
   await page.getByLabel('Local do corpo').fill('antebraço');
-  await page.getByLabel('Sim').check();
+  await page.locator('#f-p1').check();
   await page.getByRole('button', { name: 'Montar minha mensagem' }).click();
   const out = page.locator('#outText'); await expect(page.locator('#out')).toBeVisible();
   const txt = await out.inputValue();
