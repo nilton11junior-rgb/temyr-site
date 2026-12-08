@@ -446,6 +446,7 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .concrete .story .story-video{opacity:0!important}
 .story{isolation:isolate;overflow:clip;background:#000}
 .concrete .story{background:transparent}
+.story .story-video.wait{opacity:0!important}
 :root.wall::before{opacity:1}
 @media (min-width:861px){ .story .story-video{object-fit:contain!important;mix-blend-mode:normal} }
 .sec.ideia{position:relative;z-index:2;background:var(--ink)}
@@ -1222,8 +1223,8 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
   /* agora o celular também segue a rolagem (vídeo novo tem todos os quadros-chave, o iPhone desenha cada quadro).
      No iPhone o vídeo precisa ser "destravado" uma vez com um toque: dá play e pausa na hora. */
   let playMode = false;
-  if (MOBILE && GOTA){ const unlock=()=>{ const pr=GOTA.play(); if(pr&&pr.then) pr.then(()=>GOTA.pause()).catch(()=>{}); else GOTA.pause(); };
-    addEventListener('touchstart',unlock,{once:true,passive:true}); addEventListener('scroll',unlock,{once:true,passive:true}); GOTA.preload='auto'; }
+  if (MOBILE && GOTA){ const unlock=()=>{ const t=GOTA.currentTime; GOTA.style.visibility='hidden'; const back=()=>{ GOTA.pause(); try{ GOTA.currentTime=t; }catch(e){} GOTA.style.visibility=''; }; const pr=GOTA.play(); if(pr&&pr.then) pr.then(back).catch(back); else back(); };
+    addEventListener('touchstart',unlock,{once:true,passive:true}); GOTA.preload='auto'; }
   if (playMode){
     ScrollTrigger.create({ trigger:story, start:'top 8%', end:'bottom top',   /* a gota só começa com a seção ocupando a tela */
       onEnter:()=>{ if(!playMode) return; try{ GOTA.currentTime=GS; }catch(e){}
@@ -1237,6 +1238,7 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
     scrollTrigger:{ trigger:story, start:'top top', end:'bottom bottom', scrub:.6 },
     onUpdate(){
       const p=state.p;
+      if (GOTA) GOTA.classList.toggle('wait', p<.015);   /* antes de começar: só preto, a gota é surpresa */
       const dur = (GOTA && GOTA.duration) || 7.93;
       if (!playMode){
         if (GOTA && GOTA.duration){ const t=Math.min(IMPACT_T, Math.min(1,p/.96)*IMPACT_T);   /* vai só até a fumaça cobrir a tela */ if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
