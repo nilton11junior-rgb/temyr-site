@@ -500,6 +500,14 @@ html,body{overflow-x:clip}
 .act-t{font-family:var(--display);font-weight:400;font-size:clamp(18px,2vw,22px);margin:36px 0 12px;color:var(--amber-text,#7D5E00)}
 .acts>.act-t:first-child{margin-top:0}
 .acts p{margin:0 0 14px;line-height:1.7}
+.acts-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin:4px 0 0;padding:10px 18px;border:1px solid currentColor;border-radius:999px;font-weight:600;color:var(--amber-text,#7D5E00)}
+.acts-more>summary::-webkit-details-marker{display:none}
+.acts-more>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.acts-more .m-close,.acts-more[open] .m-open{display:none}
+.acts-more[open] .m-close{display:inline}
+.acts-more[open]>summary{order:2;margin-top:8px}
+.acts-more[open]{display:flex;flex-direction:column;align-items:flex-start}
+.acts-more[open]>.act-t:first-of-type{margin-top:16px}
 </style>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -661,6 +669,8 @@ html,body{overflow-x:clip}
           <h3 class="act-t">Ato I: A fome de criar</h3>
           <p>Nunca me contentei apenas com a superfície das coisas. Desde cedo eu sentia a necessidade de desmontar bonecos e brinquedos para entender como eles funcionam e são feitos, e reconstruí-los do meu jeito. Minha família ficava revoltada quando eu quebrava tudo, mas para mim aquilo não era destruição: era a fome de aprender a dar vida ao que estava na minha mente. Esse olhar criativo também despertou em mim uma profunda admiração pela mente de outros artistas e pelas grandes obras de ficção.</p>
           <p>Cresci fascinado por quadrinhos, animes de heróis e dark fantasy, games mais sérios e densos como God of War e The Last of Us e, principalmente, pelo universo do cinema, admirando diretores de escala monumental, estética sombria e atmosferas épicas como Christopher Nolan e Zack Snyder. O desejo de entender como aqueles mundos eram construídos me levou à antiga Seven (atual Red Zero), uma escola de desenvolvedores de games e artes digitais, onde me especializei em design gráfico e artes visuais, dominando, ainda aos 14 anos, mais de seis ferramentas da Adobe.</p>
+          <details class="acts-more">
+            <summary><span class="m-open">Continua…</span><span class="m-close">Recolher</span></summary>
           <h3 class="act-t">Ato II: O domínio da matéria</h3>
           <p>Logo depois, decidi monetizar minhas habilidades manuais, tornando-me barbeiro aos 15 anos, profissão que carrego há mais de uma década. Buscando expandir meus horizontes e minhas capacidades dentro da estética corporal, fui introduzido à micropigmentação no Instituto Makebeauty, em São Paulo. A afinidade foi tão imediata que, com apenas uma semana de aula, me tornei instrutor da instituição, passando mais de um ano em São Paulo ensinando e formando novos profissionais.</p>
           <p>Quando comecei a pigmentar as peles, foi amor à primeira vista. Dominar a pele foi o passo decisivo para mergulhar de vez na tatuagem, onde pude fundir toda a minha trajetória visual em um traço próprio e inconfundível. Desse amadurecimento nasce Temyr, uma assinatura artística derivada do meu sobrenome, criada para consolidar minha visão como artista visual e materializar obras únicas na pele.</p>
@@ -668,6 +678,7 @@ html,body{overflow-x:clip}
           <p>Tudo o que construí até aqui, cada boneco desmontado na infância, cada noite de estudo e cada técnica dominada, ganha sentido real no instante em que nos encontramos para criar.</p>
           <p>Quando você me confia uma ideia, nós entramos juntos na sua história: você traz o sentimento, a memória ou o universo que carrega, e eu mergulho nessa cena como quem busca o melhor ângulo para eternizá-la.</p>
           <p>Não se trata apenas de aplicar tinta na pele, mas de vencer o limite entre o que você imagina e o que o mundo pode ver, transformando algo abstrato em uma obra visceral, densa e impossível de ignorar. Com bases na Barra da Tijuca, em Rio das Ostras e temporadas pelo Brasil, abro minha agenda limitada para quem está pronto para viver essa entrega e carregar uma arte definitiva.</p>
+          </details>
         </div>
         <dl class="facts">
           <div><dt>Bases</dt><dd>Barra da Tijuca e Rio das Ostras, RJ</dd></div>
@@ -1138,7 +1149,8 @@ void main(){
     gsap.delayedCall(fast?1.2:3.6,()=>{ if(!ftl||!ftl.isActive()){ if(root.classList.contains('skin')!==skinOn) swap(); Ink.stop(); } });
   }
   /* em qualquer aparelho: a cor já trocou quando Trabalhos começa a aparecer */
-  ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
+  { const am=document.querySelector('.acts-more'); if(am) am.addEventListener('toggle',()=>{ try{ ScrollTrigger.refresh(); }catch(e){} }); }
+ScrollTrigger.create({ trigger:'#trabalhos', start:'top 115%', onEnter:()=>{ if(!skinOn) setSkin(true,true); },
     /* voltando pra gota: o site escurece de novo e a gota aparece outra vez (no celular ela toca de novo) */
     onLeaveBack:()=>{ if(skinOn) setSkin(false,true); if(MOBILE && GOTA){ try{ GOTA.currentTime=0; }catch(e){} const pr=GOTA.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } });
   if(n){ gsap.set(lines,{opacity:0,y:28}); gsap.set(lines[0],{opacity:1,y:0}); }
