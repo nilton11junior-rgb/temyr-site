@@ -59,8 +59,8 @@ test('F02-H1 navegação leva a cada seção (menu do celular ou do topo)', asyn
 test('F03-H1 trabalhos: 12 fotos com legenda, lightbox abre e fecha (botão e Esc)', async ({ page }) => {
   await page.goto('/'); await page.waitForTimeout(1200);
   const frames = page.getByRole('button', { name: /^Ampliar:/ });
-  await expect(frames).toHaveCount(12);
-  await expect(page.locator('.work figcaption b')).toHaveCount(12);
+  await expect(frames).toHaveCount(14);
+  await expect(page.locator('.work figcaption b')).toHaveCount(14);
   await goSection(page, 'trabalhos'); await page.waitForTimeout(1500);
   const first = page.getByRole('button', { name: 'Ampliar: Guerreiro e dragão' });
   await first.click({ force: true });
@@ -71,19 +71,19 @@ test('F03-H1 trabalhos: 12 fotos com legenda, lightbox abre e fecha (botão e Es
   await page.keyboard.press('Escape'); await expect(dlg).not.toHaveAttribute('open', '');
 });
 
-test('F03-E1 carrossel: rola pra direita e passa por todos os cards', async ({ page, isMobile }) => {
+test('F03-E1 carrossel livre: setas e arrastar passam pelos cards sem prender a página', async ({ page, isMobile }) => {
   await page.goto('/'); await page.waitForTimeout(1500);
-  const stage = page.locator('.wheel-stage'); await expect(stage).toHaveCount(1);
-  const y = await page.evaluate(() => document.querySelector('.wheel-stage').getBoundingClientRect().top + scrollY);
-  await page.evaluate(y => scrollTo(0, y + 5), y); await page.waitForTimeout(1500);
-  const c0 = await page.locator('.wheel-count').textContent();
-  const end = await page.evaluate(() => ScrollTrigger.getAll().find(t => t.pin && t.pin.classList.contains('wheel-stage')).end);
-  // rola com a roda do mouse / dedo até passar do fim do carrossel (como uma pessoa faria; o Lenis desfaz saltos de scrollTo)
-  await page.mouse.move(200, 400);
-  for (let i = 0; i < 400 && (await page.evaluate(() => scrollY)) < end + 40; i++) { await page.mouse.wheel(0, 240); await page.waitForTimeout(25); }
-  await page.evaluate(e => scrollTo(0, Math.min(scrollY, e - 2)), end); await page.waitForTimeout(3500);
-  const c1 = await page.locator('.wheel-count').textContent();
-  expect(c0.trim()).toMatch(/^01 \//); expect(c1.trim()).toMatch(/^12 \/ 12$/);
+  await page.evaluate(() => document.getElementById('trabalhos').scrollIntoView()); await page.waitForTimeout(1200);
+  const count = page.locator('.wheel-count');
+  await expect(count).toHaveText(/^01 \/ 14/);
+  const next = page.getByRole('button', { name: 'Próximo trabalho' });
+  for (let i = 0; i < 13; i++) { await next.click(); await page.waitForTimeout(120); }
+  await page.waitForTimeout(1500); await expect(count).toHaveText(/^14 \/ 14/);
+  await page.getByRole('button', { name: 'Trabalho anterior' }).click(); await page.waitForTimeout(1200);
+  await expect(count).toHaveText(/^13 \/ 14/);
+  if (isMobile) return; // roda do mouse não rola em emulação de toque
+  const y0 = await page.evaluate(() => scrollY); await page.mouse.wheel(0, 600); await page.waitForTimeout(800);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(y0 + 200); // a página continua rolando
 });
 
 test('F04-H1 depoimentos: próximo e anterior trocam o depoimento', async ({ page }) => {
@@ -130,7 +130,7 @@ test('F06-H1 movimento reduzido: grade normal no lugar do carrossel, sem erros',
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '' }));
   await page.goto('/'); await page.waitForTimeout(1500);
   await expect(page.locator('.wheel-stage')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /^Ampliar:/ })).toHaveCount(12);
+  await expect(page.getByRole('button', { name: /^Ampliar:/ })).toHaveCount(14);
   expect(errs.filter(e => !/GLTF|THREE/.test(e))).toEqual([]); await ctx.close();
 });
 
