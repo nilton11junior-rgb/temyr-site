@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('fs'), path = require('path');
 const THREE = process.env.THREE_DIR; // cópia local do three@0.147.0 (o CDN não é alcançável no ambiente de teste)
-const WA = 'https://wa.me/message/DBFFLYWKSNBGF1';
+const WA = 'https://wa.me/message/IAPX54EXRFSAF1';
 
 test.beforeEach(async ({ page }, info) => {
   info.errors = [];
