@@ -647,8 +647,8 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
   </div>
 </section>
 
-<section class="story" id="manifesto" style="--n:3.2" data-ink="blood" aria-label="Da gota à pele">
-  <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-preto-poster.jpg" aria-hidden="true"></video>
+<section class="story" id="manifesto" style="--n:3.8" data-ink="blood" aria-label="Da gota à pele">
+  <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-preto2-poster.jpg" aria-hidden="true"></video>
 </section>
 
 <section class="sec" id="trabalhos" data-ink="bone">
@@ -901,8 +901,8 @@ const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
 
 /* vídeos (16:9 no computador, 9:16 no celular) */
 const VIDEOS = MOBILE
-  ? { hero:'video/cena1-tinta-m.mp4', gota:'video/gota-preto.mp4', agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' }
-  : { hero:'video/cena1-tinta.mp4',   gota:'video/gota-preto.mp4',   agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' };
+  ? { hero:'video/cena1-tinta-m.mp4', gota:'video/gota-preto2.mp4', agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' }
+  : { hero:'video/cena1-tinta.mp4',   gota:'video/gota-preto2.mp4',   agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' };
 if (MOBILE){
   const ph=document.querySelector('video[data-key="hero"]'), pg=document.querySelector('video[data-key="gota"]');
   if (ph) ph.poster='video/cena1-poster-m.jpg'; 
@@ -1117,7 +1117,7 @@ const GOTA = document.querySelector('video[data-key="gota"]');
   const n=lines.length; const state={p:0}; let cur=0;
 
   /* A GOTA CAI -> o site muda de cor. Instante do impacto em cada vídeo e onde ele acontece na tela */
-  const IMPACT_T = 3.9;   /* gota cinza: tela fica toda no cinza da parede aqui */
+  const IMPACT_T = 5.5;   /* gota cinza: tela fica toda no cinza da parede aqui */
   const GS = 0;
   const ORIGIN = MOBILE ? {x:50,y:67} : {x:52,y:80};
   let skinOn=false, ftl=null;
