@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#000000">
 <title>TEMYR</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" type="image/png" href="brand/favicon.png">
+<link rel="icon" type="image/png" href="brand/favicon.png?v=1c442d9e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=Montserrat:wght@400;500;600;700&display=swap">
@@ -126,7 +126,7 @@ h2 sup{font-family:var(--body);font-size:.3em;font-weight:500;color:var(--muted)
 
 /* ---------- hero ---------- */
 /* hero: a logo é a peça principal, centralizada; a fumaça fica só em volta dela; o texto vem embaixo, no preto limpo */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:92px 64px;overflow:hidden}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:92px 64px;overflow:hidden}
 .hero-video,.story-video,.band video{mix-blend-mode:screen}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.5;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 40% 40% at 50% 31%,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse 40% 40% at 50% 31%,#000 30%,transparent 70%)}
@@ -141,20 +141,20 @@ h1{margin:14px 0 0;max-width:19ch;font-family:var(--display);font-weight:400;fon
 .hero-logo.is-3d .logo-full{opacity:0}.hero-logo.is-3d .logo-m{opacity:1}
 .hand3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .8s}
 .is-3d .hand3d{opacity:1;filter:drop-shadow(0 18px 40px rgba(0,0,0,.7))}
-.hero-logo{order:-1;position:relative;width:min(600px,80vw,56svh);aspect-ratio:1000/1020}
+.hero-logo{order:-1;position:relative;width:min(600px,80vw,56vh);width:min(600px,80vw,56svh);aspect-ratio:1000/1020}
 .hero-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s;filter:drop-shadow(0 0 28px rgba(0,0,0,.9)) drop-shadow(0 22px 44px rgba(0,0,0,.6))}
 h1,h2,.story-line,.hero-sub,.lead{text-shadow:var(--shadow)}
 /* fundo do hero: o estúdio (conceito do cliente), escurecido e sumindo no preto embaixo */
-.hero-bg{position:absolute;inset:0;z-index:-2;pointer-events:none;background:url(img/hero-estudio.webp) center 80%/cover no-repeat;filter:grayscale(.55) brightness(.6) contrast(1.05)}
+.hero-bg{position:absolute;inset:0;z-index:-2;pointer-events:none;background:url(img/hero-estudio.webp?v=183cc4a9) center 80%/cover no-repeat;filter:grayscale(.55) brightness(.6) contrast(1.05)}
 .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(0,0,0,.15),rgba(0,0,0,.55) 70%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 25%,rgba(0,0,0,.4) 62%,rgba(0,0,0,.85) 86%,#000 100%)}
 
 
 /* ---------- da gota à pele (fixo enquanto rola) ---------- */
-.story{position:relative;height:calc(var(--n) * 55svh + 30svh)}
-.story-video{position:sticky;top:0;width:100%;height:100svh;margin-bottom:-100svh;object-fit:cover;object-position:62% center;opacity:.9;pointer-events:none;
+.story{position:relative;height:calc(var(--n) * 55vh + 30vh);height:calc(var(--n) * 55svh + 30svh)}
+.story-video{position:sticky;top:0;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;object-fit:cover;object-position:62% center;opacity:.9;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 58%),linear-gradient(180deg,transparent 0%,#000 32%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent 15%,#000 58%),linear-gradient(180deg,transparent 0%,#000 32%,#000 80%,transparent 100%);mask-composite:intersect}
-.story-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.story-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
 .story-in{width:100%}
 .story-lines{position:relative;min-height:4.6em;font-family:var(--display);font-size:clamp(26px,4.6vw,66px);line-height:1.14}
 .story-line{position:absolute;inset:0 auto auto 0;margin:0;max-width:16ch;text-wrap:balance;opacity:0;transform:translateY(28px)}
@@ -184,10 +184,10 @@ h1,h2,.story-line,.hero-sub,.lead{text-shadow:var(--shadow)}
 .works .frame:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 .work figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:15px}
 .work figcaption span{color:var(--muted);text-align:right}
-.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100svh;color:#F2EFE8}
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100svh;color:#F2EFE8}
 .lb[open]{display:grid;place-items:center;align-content:center;gap:14px}
 .lb::backdrop{background:rgba(0,0,0,.92)}
-.lb img{max-width:min(92vw,900px);max-height:82svh;width:auto;height:auto;display:block;border-radius:30px}
+.lb img{max-width:min(92vw,900px);max-height:82vh;max-height:82svh;width:auto;height:auto;display:block;border-radius:30px}
 .lb p{margin:0;font-size:15px}
 .lb-x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(242,239,232,.35);background:rgba(0,0,0,.4);color:#F2EFE8;display:grid;place-items:center;cursor:pointer}
 
@@ -295,8 +295,8 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .wordmark{position:relative;margin:0;padding-top:36px;border-top:1px solid var(--line)}
 .wordmark img{width:100%;height:auto}
 .wm-tex{position:absolute;left:0;right:0;bottom:0;top:36px;pointer-events:none;
-  background:url(brand/swirl.webp) center/clamp(180px,26vw,380px) repeat;filter:invert(1);opacity:.85;
-  -webkit-mask:url(brand/wordmark-white.webp) center/100% 100% no-repeat;mask:url(brand/wordmark-white.webp) center/100% 100% no-repeat}
+  background:url(brand/swirl.webp?v=7e88c478) center/clamp(180px,26vw,380px) repeat;filter:invert(1);opacity:.85;
+  -webkit-mask:url(brand/wordmark-white.webp?v=d97a5e80) center/100% 100% no-repeat;mask:url(brand/wordmark-white.webp?v=d97a5e80) center/100% 100% no-repeat}
 .skin .wm-tex{filter:none;opacity:.9}
 
 /* versões da marca pra cada fundo */
@@ -332,8 +332,8 @@ fieldset.field legend{padding:0;margin-bottom:8px}
   .ctas .btn{flex:1 1 100%}
   .story-video{object-position:center;opacity:.75;
     -webkit-mask-image:linear-gradient(180deg,transparent 6%,#000 38%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 6%,#000 38%,#000 84%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
-  .story{height:calc(var(--n) * 50svh + 40svh)}
-  .story-pin{height:auto;top:calc(50svh - 150px);align-items:center}
+  .story{height:calc(var(--n) * 50vh + 40vh);height:calc(var(--n) * 50svh + 40svh)}
+  .story-pin{height:auto;top:calc(50vh - 150px);top:calc(50svh - 150px);align-items:center}
   #trabalhos{padding-top:40px}
   .story-in{padding-top:0}
   .story-lines{min-height:4.4em}
@@ -431,7 +431,7 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 @media (max-width:860px){ .hero{padding-bottom:8px} .sec.ideia{padding-top:0} }
 
 /* seção ideia presa na tela: cabe inteira numa tela */
-.sec.ideia{min-height:100svh;display:flex;align-items:center;padding-block:84px 24px}
+.sec.ideia{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:84px 24px}
 @media (max-width:860px){ .sec.ideia{padding-block:76px 16px} .ideia-in{gap:18px} .ideia .ideia-video{width:min(220px,56vw)} .ideia .ideia-t{font-size:26px} .ideia-steps{gap:12px} .ideia-steps p{font-size:15px} }
 
 /* carrossel: todas as fotos no mesmo tamanho (3:4), recortadas pelo centro */
@@ -443,11 +443,13 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 
 /* gota: vídeo inteiro, sem máscara nas bordas */
 .story .story-video{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent)!important;mask-image:linear-gradient(180deg,#000 82%,transparent)!important;object-position:center!important;opacity:var(--gv,1)!important;transition:none!important}
-.story{isolation:isolate;overflow:clip;background:#000}
+.story{isolation:isolate;overflow:hidden;overflow:clip;background:#000}
 .concrete .story{background:transparent}
 .story .story-video.wait{opacity:0!important}
+/* celular deitado: o vídeo é em pé, então mostra inteiro no centro em vez de cortar */
+@media (orientation:landscape) and (max-height:600px){ .story .story-video{object-fit:contain!important} }
 /* Trabalhos já sobe de dentro da fumaça: sem trecho vazio entre a gota e a seção */
-#trabalhos{position:relative;z-index:3;margin-top:-55svh}
+#trabalhos{position:relative;z-index:3;margin-top:-55vh;margin-top:-55svh}
 :root.wall::before{opacity:1}
 @media (min-width:861px){ .story .story-video{object-fit:contain!important;mix-blend-mode:normal} }
 .sec.ideia{position:relative;z-index:2;background:var(--ink)}
@@ -490,18 +492,18 @@ html,body{overflow-x:clip}
 @media (max-width:860px){.work.is-feature{margin-bottom:32px}.work.is-feature figcaption{font-size:16px}}
 
 /* ---------- trabalhos em roda: seção presa, cards andando para a direita num arco, flutuando ---------- */
-.wheel-stage{position:relative;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3svh,36px)}
+.wheel-stage{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px);gap:clamp(18px,3svh,36px)}
 .wheel-stage>.wrap{width:100%}
 .wheel-stage .sec-head{margin-bottom:0}
-.works.is-wheel{columns:auto;display:flex;flex-wrap:nowrap;align-items:flex-start;gap:clamp(28px,4vw,64px);width:max-content;will-change:transform;padding:0 0 9svh}
+.works.is-wheel{columns:auto;display:flex;flex-wrap:nowrap;align-items:flex-start;gap:clamp(28px,4vw,64px);width:max-content;will-change:transform;padding:0 0 9vh;padding:0 0 9svh}
 .works.is-wheel .work,.works.is-wheel .work.is-feature{flex:none;display:flex;flex-direction:column;margin:0;column-span:none;will-change:transform;transform-origin:50% 120%}
-.works.is-wheel .frame,.works.is-wheel .work.is-feature .frame{height:min(54svh,540px);width:auto;max-width:none;margin:0}
+.works.is-wheel .frame,.works.is-wheel .work.is-feature .frame{height:min(54vh,540px);height:min(54svh,540px);width:auto;max-width:none;margin:0}
 .works.is-wheel .frame img{height:100%;width:auto;max-width:none}
 .works.is-wheel figcaption,.works.is-wheel .work.is-feature figcaption{width:0;min-width:100%;max-width:none;margin:14px 0 0;font-size:15px}
 .wheel-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media (max-width:860px){
-  .works.is-wheel{gap:22px;padding-bottom:7svh}
-  .works.is-wheel .frame,.works.is-wheel .work.is-feature .frame{height:44svh}
+  .works.is-wheel{gap:22px;padding-bottom:7vh;padding-bottom:7svh}
+  .works.is-wheel .frame,.works.is-wheel .work.is-feature .frame{height:44vh;height:44svh}
   .works.is-wheel figcaption{display:block;font-size:13px}
 }
 
@@ -552,7 +554,7 @@ html,body{overflow-x:clip}
 .lb p#lbCap{font-weight:600}
 
 .lb::backdrop{background:rgba(0,0,0,.96)}
-.lb.has-desc img{max-height:min(56svh,620px)}
+.lb.has-desc img{max-height:min(56vh,620px);max-height:min(56svh,620px)}
 .lb{overflow-y:auto;padding-block:24px}
 
 .acts{max-width:62ch}
@@ -566,8 +568,8 @@ html,body{overflow-x:clip}
 /* ---------- depois da gota: estúdio escuro, parede de cimento queimado (paleta da foto do hero) ---------- */
 :root{--cim-0:#0d0e0b;--cim-1:#22201b;--cim-2:#36332e;--cim-3:#55534d;--led:#C88A45}
 html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s;
-  background:#1b1b1b url(img/parede-grafite-web.webp) center/cover no-repeat}
-@media (max-width:860px){ html::before{background-image:url(img/parede-grafite.webp)} }
+  background:#1b1b1b url(img/parede-grafite-web.webp?v=1385b49a) center/cover no-repeat}
+@media (max-width:860px){ html::before{background-image:url(img/parede-grafite.webp?v=ac2f8ee4)} }
 :root.concrete::before{opacity:1}
 :root.concrete{--shadow:none;--ink:#1b1b1b;--ink-2:#262626;--top-bg:rgba(20,19,17,.8);--card:rgba(30,28,25,.78);--line:rgba(242,239,232,.13)}
 :root.concrete body{background:transparent}
@@ -592,7 +594,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 <body>
 <header class="top" id="top">
   <div class="wrap top-in">
-    <a class="brand" href="#inicio" aria-label="TEMYR, início"><img class="on-dark" src="brand/wordmark-white-flat.webp" alt="" width="700" height="100"><img class="on-light" src="brand/wordmark-black-flat.webp" alt="" width="700" height="100"></a>
+    <a class="brand" href="#inicio" aria-label="TEMYR, início"><img class="on-dark" src="brand/wordmark-white-flat.webp?v=ebd83474" alt="" width="700" height="100"><img class="on-light" src="brand/wordmark-black-flat.webp?v=d92664f5" alt="" width="700" height="100"></a>
     <div class="meta">
       <span>Macaé, <span class="clock">--:--</span></span>
       <span class="status"><i class="dot" aria-hidden="true"></i>Agenda aberta</span>
@@ -610,7 +612,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 
 <section class="hero" id="inicio" data-ink="amber">
   <div class="hero-bg" aria-hidden="true"></div>
-  <video class="hero-video" data-key="hero" muted loop playsinline autoplay preload="auto" poster="video/cena1-poster.jpg" aria-hidden="true"></video>
+  <video class="hero-video" data-key="hero" muted loop playsinline autoplay preload="auto" poster="video/cena1-poster.jpg?v=53e9abb3" aria-hidden="true"></video>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-place">Rio das Ostras · Barra da Tijuca (RJ)</p>
@@ -623,8 +625,8 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
       <p class="hero-status"><i class="dot" aria-hidden="true"></i>Agenda aberta, com sessões limitadas</p>
     </div>
     <div class="hero-logo">
-      <img class="logo-full" src="brand/logo-dark.webp" alt="Logo TEMYR: mão biomecânica com um olho na palma e o M em forma de agulha" width="1000" height="1020" fetchpriority="high">
-      <img class="logo-m" src="brand/logo-temyr.webp" alt="" aria-hidden="true" width="1000" height="1020">
+      <img class="logo-full" src="brand/logo-dark.webp?v=0e21805a" alt="Logo TEMYR: mão biomecânica com um olho na palma e o M em forma de agulha" width="1000" height="1020" fetchpriority="high">
+      <img class="logo-m" src="brand/logo-temyr.webp?v=4c84fb6b" alt="" aria-hidden="true" width="1000" height="1020">
     </div>
   </div>
 </section>
@@ -637,7 +639,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
     </header>
     <!-- ESPAÇO DO VÍDEO: troque o arquivo em VIDEOS.ideia (no script) e o poster pelo vídeo final do Temyr (vertical) -->
     <figure class="ideia-video">
-      <video data-key="ideia" muted loop playsinline preload="none" poster="video/cena3-poster.jpg" aria-label="Vídeo do processo de tatuagem do Temyr"></video>
+      <video data-key="ideia" muted loop playsinline preload="none" poster="video/cena3-poster.jpg?v=48a2fccb" aria-label="Vídeo do processo de tatuagem do Temyr"></video>
     </figure>
     <ol class="ideia-steps">
       <li><span>01.</span><p>Tudo nasce da ideia ou memória que só existe na sua cabeça.</p></li>
@@ -648,7 +650,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 </section>
 
 <section class="story" id="manifesto" style="--n:3.8" data-ink="blood" aria-label="Da gota à pele">
-  <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-preto2-poster.jpg" aria-hidden="true"></video>
+  <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-preto2-poster.jpg?v=4a01bbb9" aria-hidden="true"></video>
 </section>
 
 <section class="sec" id="trabalhos" data-ink="bone">
@@ -659,47 +661,47 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
     </div>
     <div class="works">
       <figure class="work is-feature" data-title="Cansado, Jamais Vencido" data-desc="Esta tatuagem nasceu do desejo de eternizar a resiliência. Ela representa as cicatrizes invisíveis de quem já enfrentou inúmeras tempestades e sente o peso da jornada, mas mantém intacta a sua força. A imponência de um leão que conhece o cansaço da batalha, mas jamais baixa a guarda.">
-        <button class="frame" type="button" aria-label="Ampliar: Aura do Guerreiro"><img src="works/aura-guerreiro-v2.jpg" alt="Aura do Guerreiro: guerreiro e dragão em realismo no antebraço" width="1040" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Aura do Guerreiro"><img src="works/aura-guerreiro-v2.jpg?v=0f7558b3" alt="Aura do Guerreiro: guerreiro e dragão em realismo no antebraço" width="1040" height="1300"></button>
         <figcaption><b>Aura do Guerreiro</b><span>Realismo, antebraço</span></figcaption>
       </figure>
       <figure class="work" data-desc="Projeto desenvolvido para eternizar o marco zero da história do cliente: o ano em que tudo começou. A tipografia expressiva carrega o peso da sua trajetória e superação, complementada por uma cruz minimalista sob os olhos que traduz sua identidade de forma sutil e autêntica.">
-        <button class="frame" type="button" aria-label="Ampliar: 1996"><img src="works/pescoco-lettering.jpg" alt="Lettering em blackwork no pescoço de um cliente" loading="lazy" decoding="async" width="975" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: 1996"><img src="works/pescoco-lettering.jpg?v=92c6f90d" alt="Lettering em blackwork no pescoço de um cliente" loading="lazy" decoding="async" width="975" height="1300"></button>
         <figcaption><b>1996</b><span>Dark Lettering</span></figcaption>
       </figure>
       <figure class="work" data-desc="Uma criação exclusiva que representa a personalidade marcante e a dualidade da cliente. A composição faz referência à mitologia da súcubo e sua estética vampírica, unindo sensualidade, mistério e poder por meio de traços e sombras intensas em blackwork.">
-        <button class="frame" type="button" aria-label="Ampliar: Sucubus"><img src="works/sucubus-v3.jpg" alt="Tattoo darkart de demônia com morcego no antebraço" loading="lazy" decoding="async" width="905" height="1207"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Sucubus"><img src="works/sucubus-v3.jpg?v=d6c1bd78" alt="Tattoo darkart de demônia com morcego no antebraço" loading="lazy" decoding="async" width="905" height="1207"></button>
         <figcaption><b>Sucubus</b><span>Blackwork</span></figcaption>
       </figure>
       <figure class="work" data-desc="Uma composição autoral criada para representar a identidade do cliente além dos clichês. O projeto integra detalhes em microrrealismo inspirados em Fullmetal Alchemist, Star Wars, The Last of Us e Chainsaw Man à sua paixão pela fotografia, conectando universo geek e profissão com precisão e fluidez.">
-        <button class="frame" type="button" aria-label="Ampliar: Troca Equivalente"><img src="works/troca-equivalente-v2.jpg" alt="Tattoo geek em fineline nas costas da mão" loading="lazy" decoding="async" width="912" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Troca Equivalente"><img src="works/troca-equivalente-v2.jpg?v=ad3ad631" alt="Tattoo geek em fineline nas costas da mão" loading="lazy" decoding="async" width="912" height="1300"></button>
         <figcaption><b>Troca Equivalente</b><span>Conceptual Micro-Realism</span></figcaption>
       </figure>
       <figure class="work" data-desc="Criação exclusiva pensada para materializar a identidade da cliente na pele, unindo linhas intensas, movimento e um equilíbrio preciso entre força e sensualidade.">
-        <button class="frame" type="button" aria-label="Ampliar: Musa Dark"><img src="works/musa-dark.jpg" alt="Tattoo dark ornamental na lateral do corpo de uma cliente" loading="lazy" decoding="async" width="975" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Musa Dark"><img src="works/musa-dark.jpg?v=da88b834" alt="Tattoo dark ornamental na lateral do corpo de uma cliente" loading="lazy" decoding="async" width="975" height="1300"></button>
         <figcaption><b>Musa Dark</b><span>Dark Ornamental</span></figcaption>
       </figure>
       <figure class="work" data-desc="Uma homenagem à paixão do cliente pela mitologia oriental. Desenvolvida sob medida em blackwork, a arte destaca a fluidez e a imponência do dragão chinês por meio de traços marcantes, texturas e profundidade.">
-        <button class="frame" type="button" aria-label="Ampliar: Dragão Chinês"><img src="works/dragao-oriental.jpg" alt="Dragão oriental em preto e cinza na panturrilha" loading="lazy" decoding="async" width="1000" height="1231"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Dragão Chinês"><img src="works/dragao-oriental.jpg?v=b8bae81f" alt="Dragão oriental em preto e cinza na panturrilha" loading="lazy" decoding="async" width="1000" height="1231"></button>
         <figcaption><b>Dragão Chinês</b><span>Blackwork</span></figcaption>
       </figure>
       <figure class="work">
-        <button class="frame" type="button" aria-label="Ampliar: Arcanjo"><img src="works/arcanjo-v3.jpg" alt="Arcanjo realista no braço descendo até a mão" loading="lazy" decoding="async" width="919" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Arcanjo"><img src="works/arcanjo-v3.jpg?v=aa2d00a4" alt="Arcanjo realista no braço descendo até a mão" loading="lazy" decoding="async" width="919" height="1300"></button>
         <figcaption><b>Arcanjo</b><span>Realismo, braço e mão</span></figcaption>
       </figure>
       <figure class="work">
-        <button class="frame" type="button" aria-label="Ampliar: Rosa com espinhos"><img src="works/rosa-v2.jpg" alt="Rosa com galhos de espinhos no peitoral" loading="lazy" decoding="async" width="936" height="702"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Rosa com espinhos"><img src="works/rosa-v2.jpg?v=aa0cdcbd" alt="Rosa com galhos de espinhos no peitoral" loading="lazy" decoding="async" width="936" height="702"></button>
         <figcaption><b>Rosa com espinhos</b><span>Blackwork, peitoral</span></figcaption>
       </figure>
       <figure class="work" data-desc="Arte exclusiva criada para materializar a conexão e o amor do cliente pelo mar, equilibrando textura, profundidade e delicadeza.">
-        <button class="frame" type="button" aria-label="Ampliar: O Mapa"><img src="works/bussola-mapa.jpg" alt="Bússola sobre mapa em realismo no antebraço" loading="lazy" decoding="async" width="984" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: O Mapa"><img src="works/bussola-mapa.jpg?v=ad717fc7" alt="Bússola sobre mapa em realismo no antebraço" loading="lazy" decoding="async" width="984" height="1300"></button>
         <figcaption><b>O Mapa</b><span>Realismo preto e cinza</span></figcaption>
       </figure>
       <figure class="work" data-desc="Projeto desenvolvido para refletir sobre a passagem implacável do tempo e sua soberania sobre tudo o que nasce e vive. Inspirada no mito de Cronus, a figura que devorava os próprios filhos como metáfora do tempo consumindo a juventude, a arte traduz o ciclo entre o início e o fim com dramaticidade e contrastes profundos em blackwork.">
-        <button class="frame" type="button" aria-label="Ampliar: Ira de Cronus"><img src="works/cronus-v4.jpg" alt="Tattoo darkart na lateral da cabeça descendo pelo pescoço" loading="lazy" decoding="async" width="973" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Ira de Cronus"><img src="works/cronus-v4.jpg?v=a0e85106" alt="Tattoo darkart na lateral da cabeça descendo pelo pescoço" loading="lazy" decoding="async" width="973" height="1300"></button>
         <figcaption><b>Ira de Cronus</b><span>Blackwork</span></figcaption>
       </figure>
       <figure class="work">
-        <button class="frame" type="button" aria-label="Ampliar: Coração e coroa de espinhos"><img src="works/coracao-espinhos.jpg" alt="Coração anatômico com coroa de espinhos no peito" loading="lazy" decoding="async" width="975" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Coração e coroa de espinhos"><img src="works/coracao-espinhos.jpg?v=ac1e8c52" alt="Coração anatômico com coroa de espinhos no peito" loading="lazy" decoding="async" width="975" height="1300"></button>
         <figcaption><b>Coração e coroa de espinhos</b><span>Blackwork, peito</span></figcaption>
       </figure>
     </div>
@@ -723,8 +725,8 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
     </div>
     <div class="about">
       <div class="about-pics">
-        <div class="frame about-main"><img src="img/jhow-retrato.jpg" alt="Temyr de perfil, com as mãos tatuadas cruzadas" loading="lazy" decoding="async" width="1099" height="1466" style="object-position:center 30%"></div>
-        <div class="frame about-small"><img src="img/jhow-perfil.jpg" alt="Temyr de perfil com a mão em blackwork no queixo" loading="lazy" decoding="async" width="1099" height="1466" style="object-position:center 40%"></div>
+        <div class="frame about-main"><img src="img/jhow-retrato.jpg?v=7a089000" alt="Temyr de perfil, com as mãos tatuadas cruzadas" loading="lazy" decoding="async" width="1099" height="1466" style="object-position:center 30%"></div>
+        <div class="frame about-small"><img src="img/jhow-perfil.jpg?v=b489a56a" alt="Temyr de perfil com a mão em blackwork no queixo" loading="lazy" decoding="async" width="1099" height="1466" style="object-position:center 40%"></div>
       </div>
       <div class="about-text">
         <div class="acts is-clamped" id="acts">
@@ -757,7 +759,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
       <h2 data-split>Como funciona</h2>
       <div class="sec-aside">4 passos, da ideia à pele</div>
     </div>
-    <div class="band"><video data-key="agulha" muted loop playsinline preload="metadata" poster="video/cena3-poster.jpg" aria-label="Close da máquina de tatuagem traçando uma águia realista no antebraço"></video></div>
+    <div class="band"><video data-key="agulha" muted loop playsinline preload="metadata" poster="video/cena3-poster.jpg?v=48a2fccb" aria-label="Close da máquina de tatuagem traçando uma águia realista no antebraço"></video></div>
     <ol class="steps">
       <li class="step"><span class="step-n">01</span><h3>Você conta a ideia</h3><p>Pelo questionário aqui embaixo, que já chega no WhatsApp do Temyr. Mande referências, foto do local e o que a tattoo significa pra você.</p></li>
       <li class="step"><span class="step-n">02</span><h3>Eu desenho do zero</h3><p>Uma arte exclusiva pra sua ideia e pro seu corpo. A gente ajusta junto até ficar do jeito certo.</p></li>
@@ -777,17 +779,17 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
       </div>
     </div>
     <div class="quotes">
-      <div class="q-img"><img id="qImg" src="works/aura-guerreiro-v2.jpg" alt="Tattoo feita pelo Temyr" loading="lazy"></div>
+      <div class="q-img"><img id="qImg" src="works/aura-guerreiro-v2.jpg?v=0f7558b3" alt="Tattoo feita pelo Temyr" loading="lazy"></div>
       <div aria-live="polite">
-        <figure class="q-slide" data-img="works/aura-guerreiro-v2.jpg" style="margin:0">
+        <figure class="q-slide" data-img="works/aura-guerreiro-v2.jpg?v=0f7558b3" style="margin:0">
           <blockquote class="q-text">“Era minha primeira tattoo e cheguei bem nervoso, sem saber o que esperar. Desde o início, fui muito bem recebido. Ele explicou todo o processo, me deixou tranquilo e respeitou meu tempo. O resultado ficou melhor do que eu imaginava.”</blockquote>
           <figcaption class="q-who"><b>Primeira tatuagem</b><span>Cliente do estúdio</span></figcaption>
         </figure>
-        <figure class="q-slide" data-img="works/sucubus-v3.jpg" style="margin:0" hidden>
+        <figure class="q-slide" data-img="works/sucubus-v3.jpg?v=d6c1bd78" style="margin:0" hidden>
           <blockquote class="q-text">“Já tinha vontade de tatuar há muito tempo, mas sempre tive receio. O atendimento fez toda a diferença. Desde a escolha do desenho até a finalização, me senti completamente à vontade. Dá pra perceber o cuidado com cada detalhe do trabalho.”</blockquote>
           <figcaption class="q-who"><b>Confiança e profissionalismo</b><span>Cliente do estúdio</span></figcaption>
         </figure>
-        <figure class="q-slide" data-img="works/cronus-v4.jpg" style="margin:0" hidden>
+        <figure class="q-slide" data-img="works/cronus-v4.jpg?v=a0e85106" style="margin:0" hidden>
           <blockquote class="q-text">“Confesso que estava com bastante medo da dor, mas a sessão foi muito mais tranquila do que esperava. Ambiente confortável, atendimento diferenciado e um trabalho impecável. Saí de lá já pensando na próxima tattoo.”</blockquote>
           <figcaption class="q-who"><b>Experiência e resultado</b><span>Cliente do estúdio</span></figcaption>
         </figure>
@@ -804,14 +806,14 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
     </div>
     <div class="contact">
       <div class="contact-copy">
-        <img class="splash on-dark" src="brand/lines-white.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="957" height="1624">
-        <img class="splash on-light" src="brand/lines-black.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="957" height="1624">
+        <img class="splash on-dark" src="brand/lines-white.webp?v=e325d3fb" alt="" aria-hidden="true" loading="lazy" decoding="async" width="957" height="1624">
+        <img class="splash on-light" src="brand/lines-black.webp?v=9a220edb" alt="" aria-hidden="true" loading="lazy" decoding="async" width="957" height="1624">
         <p class="big" data-split>Bora tatuar?</p>
         <p class="lead" style="margin-top:24px">Responda umas perguntas rápidas aqui embaixo. Sua ideia chega completa no WhatsApp do Temyr, e o orçamento é sem compromisso.</p>
         <a class="btn btn-amber btn-xl" data-magnet href="#quiz">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>
           <span>Começar meu orçamento</span></a>
-        <div class="me"><img src="img/jhow-aponta.jpg" alt="" width="400" height="400" loading="lazy"><p>Quem responde a mensagem é o próprio Temyr.</p></div>
+        <div class="me"><img src="img/jhow-aponta.jpg?v=154fe1a8" alt="" width="400" height="400" loading="lazy"><p>Quem responde a mensagem é o próprio Temyr.</p></div>
         <ul class="clist">
           <li><a href="https://www.instagram.com/temyr.ink/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg>@temyr.ink<small>Instagram</small></a></li>
           <li><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-11.5a7 7 0 0 1 14 0C19 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Macaé, RJ<small>[Endereço do estúdio]</small></div></li>
@@ -860,7 +862,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 
 <footer class="foot">
   <div class="wrap">
-    <div class="wordmark" aria-hidden="true"><img class="on-dark" src="brand/wordmark-white.webp" alt="" width="1400" height="419"><img class="on-light" src="brand/wordmark-black.webp" alt="" width="1400" height="419"><span class="wm-tex"></span></div>
+    <div class="wordmark" aria-hidden="true"><img class="on-dark" src="brand/wordmark-white.webp?v=d97a5e80" alt="" width="1400" height="419"><img class="on-light" src="brand/wordmark-black.webp?v=541f5d84" alt="" width="1400" height="419"><span class="wm-tex"></span></div>
     <div class="foot-row">
       <span>Macaé, <span class="clock">--:--</span>. © 2026 TEMYR</span>
       <nav aria-label="Rodapé">
@@ -879,7 +881,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-FassWWYNEPQsuRQm+59KIMcDetEc30bNyE9yfx16Ok8lvoowyH81LtrPmLWltJMh" crossorigin="anonymous" defer></script>
-<script src="js/hand3d.js" defer></script>
+<script src="js/hand3d.js?v=8c25affd" defer></script>
 <script id="rb-bundle">(()=>{var uE=Object.create;var cv=Object.defineProperty;var cE=Object.getOwnPropertyDescriptor;var fE=Object.getOwnPropertyNames;var pE=Object.getPrototypeOf,dE=Object.prototype.hasOwnProperty;var hE=(t=>typeof require!="undefined"?require:typeof Proxy!="undefined"?new Proxy(t,{get:(e,n)=>(typeof require!="undefined"?require:e)[n]}):t)(function(t){if(typeof require!="undefined")return require.apply(this,arguments);throw Error('Dynamic require of "'+t+'" is not supported')});var yi=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports);var mE=(t,e,n,r)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of fE(e))!dE.call(t,i)&&i!==n&&cv(t,i,{get:()=>e[i],enumerable:!(r=cE(e,i))||r.enumerable});return t};var pe=(t,e,n)=>(n=t!=null?uE(pE(t)):{},mE(e||!t||!t.__esModule?cv(n,"default",{value:t,enumerable:!0}):n,t));var Sv=yi(Pe=>{"use strict";var El=Symbol.for("react.element"),gE=Symbol.for("react.portal"),yE=Symbol.for("react.fragment"),vE=Symbol.for("react.strict_mode"),_E=Symbol.for("react.profiler"),xE=Symbol.for("react.provider"),wE=Symbol.for("react.context"),SE=Symbol.for("react.forward_ref"),TE=Symbol.for("react.suspense"),PE=Symbol.for("react.memo"),CE=Symbol.for("react.lazy"),fv=Symbol.iterator;function kE(t){return t===null||typeof t!="object"?null:(t=fv&&t[fv]||t["@@iterator"],typeof t=="function"?t:null)}var hv={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},mv=Object.assign,gv={};function Fs(t,e,n){this.props=t,this.context=e,this.refs=gv,this.updater=n||hv}Fs.prototype.isReactComponent={};Fs.prototype.setState=function(t,e){if(typeof t!="object"&&typeof t!="function"&&t!=null)throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,t,e,"setState")};Fs.prototype.forceUpdate=function(t){this.updater.enqueueForceUpdate(this,t,"forceUpdate")};function yv(){}yv.prototype=Fs.prototype;function hh(t,e,n){this.props=t,this.context=e,this.refs=gv,this.updater=n||hv}var mh=hh.prototype=new yv;mh.constructor=hh;mv(mh,Fs.prototype);mh.isPureReactComponent=!0;var pv=Array.isArray,vv=Object.prototype.hasOwnProperty,gh={current:null},_v={key:!0,ref:!0,__self:!0,__source:!0};function xv(t,e,n){var r,i={},o=null,s=null;if(e!=null)for(r in e.ref!==void 0&&(s=e.ref),e.key!==void 0&&(o=""+e.key),e)vv.call(e,r)&&!_v.hasOwnProperty(r)&&(i[r]=e[r]);var a=arguments.length-2;if(a===1)i.children=n;else if(1<a){for(var l=Array(a),u=0;u<a;u++)l[u]=arguments[u+2];i.children=l}if(t&&t.defaultProps)for(r in a=t.defaultProps,a)i[r]===void 0&&(i[r]=a[r]);return{$$typeof:El,type:t,key:o,ref:s,props:i,_owner:gh.current}}function EE(t,e){return{$$typeof:El,type:t.type,key:e,ref:t.ref,props:t.props,_owner:t._owner}}function yh(t){return typeof t=="object"&&t!==null&&t.$$typeof===El}function ME(t){var e={"=":"=0",":":"=2"};return"$"+t.replace(/[=:]/g,function(n){return e[n]})}var dv=/\/+/g;function dh(t,e){return typeof t=="object"&&t!==null&&t.key!=null?ME(""+t.key):e.toString(36)}function wc(t,e,n,r,i){var o=typeof t;(o==="undefined"||o==="boolean")&&(t=null);var s=!1;if(t===null)s=!0;else switch(o){case"string":case"number":s=!0;break;case"object":switch(t.$$typeof){case El:case gE:s=!0}}if(s)return s=t,i=i(s),t=r===""?"."+dh(s,0):r,pv(i)?(n="",t!=null&&(n=t.replace(dv,"$&/")+"/"),wc(i,e,n,"",function(u){return u})):i!=null&&(yh(i)&&(i=EE(i,n+(!i.key||s&&s.key===i.key?"":(""+i.key).replace(dv,"$&/")+"/")+t)),e.push(i)),1;if(s=0,r=r===""?".":r+":",pv(t))for(var a=0;a<t.length;a++){o=t[a];var l=r+dh(o,a);s+=wc(o,e,n,l,i)}else if(l=kE(t),typeof l=="function")for(t=l.call(t),a=0;!(o=t.next()).done;)o=o.value,l=r+dh(o,a++),s+=wc(o,e,n,l,i);else if(o==="object")throw e=String(t),Error("Objects are not valid as a React child (found: "+(e==="[object Object]"?"object with keys {"+Object.keys(t).join(", ")+"}":e)+"). If you meant to render a collection of children, use an array instead.");return s}function xc(t,e,n){if(t==null)return t;var r=[],i=0;return wc(t,r,"","",function(o){return e.call(n,o,i++)}),r}function AE(t){if(t._status===-1){var e=t._result;e=e(),e.then(function(n){(t._status===0||t._status===-1)&&(t._status=1,t._result=n)},function(n){(t._status===0||t._status===-1)&&(t._status=2,t._result=n)}),t._status===-1&&(t._status=0,t._result=e)}if(t._status===1)return t._result.default;throw t._result}var vn={current:null},Sc={transition:null},RE={ReactCurrentDispatcher:vn,ReactCurrentBatchConfig:Sc,ReactCurrentOwner:gh};function wv(){throw Error("act(...) is not supported in production builds of React.")}Pe.Children={map:xc,forEach:function(t,e,n){xc(t,function(){e.apply(this,arguments)},n)},count:function(t){var e=0;return xc(t,function(){e++}),e},toArray:function(t){return xc(t,function(e){return e})||[]},only:function(t){if(!yh(t))throw Error("React.Children.only expected to receive a single React element child.");return t}};Pe.Component=Fs;Pe.Fragment=yE;Pe.Profiler=_E;Pe.PureComponent=hh;Pe.StrictMode=vE;Pe.Suspense=TE;Pe.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=RE;Pe.act=wv;Pe.cloneElement=function(t,e,n){if(t==null)throw Error("React.cloneElement(...): The argument must be a React element, but you passed "+t+".");var r=mv({},t.props),i=t.key,o=t.ref,s=t._owner;if(e!=null){if(e.ref!==void 0&&(o=e.ref,s=gh.current),e.key!==void 0&&(i=""+e.key),t.type&&t.type.defaultProps)var a=t.type.defaultProps;for(l in e)vv.call(e,l)&&!_v.hasOwnProperty(l)&&(r[l]=e[l]===void 0&&a!==void 0?a[l]:e[l])}var l=arguments.length-2;if(l===1)r.children=n;else if(1<l){a=Array(l);for(var u=0;u<l;u++)a[u]=arguments[u+2];r.children=a}return{$$typeof:El,type:t.type,key:i,ref:o,props:r,_owner:s}};Pe.createContext=function(t){return t={$$typeof:wE,_currentValue:t,_currentValue2:t,_threadCount:0,Provider:null,Consumer:null,_defaultValue:null,_globalName:null},t.Provider={$$typeof:xE,_context:t},t.Consumer=t};Pe.createElement=xv;Pe.createFactory=function(t){var e=xv.bind(null,t);return e.type=t,e};Pe.createRef=function(){return{current:null}};Pe.forwardRef=function(t){return{$$typeof:SE,render:t}};Pe.isValidElement=yh;Pe.lazy=function(t){return{$$typeof:CE,_payload:{_status:-1,_result:t},_init:AE}};Pe.memo=function(t,e){return{$$typeof:PE,type:t,compare:e===void 0?null:e}};Pe.startTransition=function(t){var e=Sc.transition;Sc.transition={};try{t()}finally{Sc.transition=e}};Pe.unstable_act=wv;Pe.useCallback=function(t,e){return vn.current.useCallback(t,e)};Pe.useContext=function(t){return vn.current.useContext(t)};Pe.useDebugValue=function(){};Pe.useDeferredValue=function(t){return vn.current.useDeferredValue(t)};Pe.useEffect=function(t,e){return vn.current.useEffect(t,e)};Pe.useId=function(){return vn.current.useId()};Pe.useImperativeHandle=function(t,e,n){return vn.current.useImperativeHandle(t,e,n)};Pe.useInsertionEffect=function(t,e){return vn.current.useInsertionEffect(t,e)};Pe.useLayoutEffect=function(t,e){return vn.current.useLayoutEffect(t,e)};Pe.useMemo=function(t,e){return vn.current.useMemo(t,e)};Pe.useReducer=function(t,e,n){return vn.current.useReducer(t,e,n)};Pe.useRef=function(t){return vn.current.useRef(t)};Pe.useState=function(t){return vn.current.useState(t)};Pe.useSyncExternalStore=function(t,e,n){return vn.current.useSyncExternalStore(t,e,n)};Pe.useTransition=function(){return vn.current.useTransition()};Pe.version="18.3.1"});var Ee=yi((YO,Tv)=>{"use strict";Tv.exports=Sv()});var Ov=yi(Xe=>{"use strict";function wh(t,e){var n=t.length;t.push(e);e:for(;0<n;){var r=n-1>>>1,i=t[r];if(0<Tc(i,e))t[r]=e,t[n]=i,n=r;else break e}}function Or(t){return t.length===0?null:t[0]}function Cc(t){if(t.length===0)return null;var e=t[0],n=t.pop();if(n!==e){t[0]=n;e:for(var r=0,i=t.length,o=i>>>1;r<o;){var s=2*(r+1)-1,a=t[s],l=s+1,u=t[l];if(0>Tc(a,n))l<i&&0>Tc(u,a)?(t[r]=u,t[l]=n,r=l):(t[r]=a,t[s]=n,r=s);else if(l<i&&0>Tc(u,n))t[r]=u,t[l]=n,r=l;else break e}}return e}function Tc(t,e){var n=t.sortIndex-e.sortIndex;return n!==0?n:t.id-e.id}typeof performance=="object"&&typeof performance.now=="function"?(Pv=performance,Xe.unstable_now=function(){return Pv.now()}):(vh=Date,Cv=vh.now(),Xe.unstable_now=function(){return vh.now()-Cv});var Pv,vh,Cv,ei=[],$i=[],DE=1,mr=null,Jt=3,kc=!1,Yo=!1,Al=!1,Mv=typeof setTimeout=="function"?setTimeout:null,Av=typeof clearTimeout=="function"?clearTimeout:null,kv=typeof setImmediate!="undefined"?setImmediate:null;typeof navigator!="undefined"&&navigator.scheduling!==void 0&&navigator.scheduling.isInputPending!==void 0&&navigator.scheduling.isInputPending.bind(navigator.scheduling);function Sh(t){for(var e=Or($i);e!==null;){if(e.callback===null)Cc($i);else if(e.startTime<=t)Cc($i),e.sortIndex=e.expirationTime,wh(ei,e);else break;e=Or($i)}}function Th(t){if(Al=!1,Sh(t),!Yo)if(Or(ei)!==null)Yo=!0,Ch(Ph);else{var e=Or($i);e!==null&&kh(Th,e.startTime-t)}}function Ph(t,e){Yo=!1,Al&&(Al=!1,Av(Rl),Rl=-1),kc=!0;var n=Jt;try{for(Sh(e),mr=Or(ei);mr!==null&&(!(mr.expirationTime>e)||t&&!Lv());){var r=mr.callback;if(typeof r=="function"){mr.callback=null,Jt=mr.priorityLevel;var i=r(mr.expirationTime<=e);e=Xe.unstable_now(),typeof i=="function"?mr.callback=i:mr===Or(ei)&&Cc(ei),Sh(e)}else Cc(ei);mr=Or(ei)}if(mr!==null)var o=!0;else{var s=Or($i);s!==null&&kh(Th,s.startTime-e),o=!1}return o}finally{mr=null,Jt=n,kc=!1}}var Ec=!1,Pc=null,Rl=-1,Rv=5,Dv=-1;function Lv(){return!(Xe.unstable_now()-Dv<Rv)}function _h(){if(Pc!==null){var t=Xe.unstable_now();Dv=t;var e=!0;try{e=Pc(!0,t)}finally{e?Ml():(Ec=!1,Pc=null)}}else Ec=!1}var Ml;typeof kv=="function"?Ml=function(){kv(_h)}:typeof MessageChannel!="undefined"?(xh=new MessageChannel,Ev=xh.port2,xh.port1.onmessage=_h,Ml=function(){Ev.postMessage(null)}):Ml=function(){Mv(_h,0)};var xh,Ev;function Ch(t){Pc=t,Ec||(Ec=!0,Ml())}function kh(t,e){Rl=Mv(function(){t(Xe.unstable_now())},e)}Xe.unstable_IdlePriority=5;Xe.unstable_ImmediatePriority=1;Xe.unstable_LowPriority=4;Xe.unstable_NormalPriority=3;Xe.unstable_Profiling=null;Xe.unstable_UserBlockingPriority=2;Xe.unstable_cancelCallback=function(t){t.callback=null};Xe.unstable_continueExecution=function(){Yo||kc||(Yo=!0,Ch(Ph))};Xe.unstable_forceFrameRate=function(t){0>t||125<t?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):Rv=0<t?Math.floor(1e3/t):5};Xe.unstable_getCurrentPriorityLevel=function(){return Jt};Xe.unstable_getFirstCallbackNode=function(){return Or(ei)};Xe.unstable_next=function(t){switch(Jt){case 1:case 2:case 3:var e=3;break;default:e=Jt}var n=Jt;Jt=e;try{return t()}finally{Jt=n}};Xe.unstable_pauseExecution=function(){};Xe.unstable_requestPaint=function(){};Xe.unstable_runWithPriority=function(t,e){switch(t){case 1:case 2:case 3:case 4:case 5:break;default:t=3}var n=Jt;Jt=t;try{return e()}finally{Jt=n}};Xe.unstable_scheduleCallback=function(t,e,n){var r=Xe.unstable_now();switch(typeof n=="object"&&n!==null?(n=n.delay,n=typeof n=="number"&&0<n?r+n:r):n=r,t){case 1:var i=-1;break;case 2:i=250;break;case 5:i=1073741823;break;case 4:i=1e4;break;default:i=5e3}return i=n+i,t={id:DE++,callback:e,priorityLevel:t,startTime:n,expirationTime:i,sortIndex:-1},n>r?(t.sortIndex=n,wh($i,t),Or(ei)===null&&t===Or($i)&&(Al?(Av(Rl),Rl=-1):Al=!0,kh(Th,n-r))):(t.sortIndex=i,wh(ei,t),Yo||kc||(Yo=!0,Ch(Ph))),t};Xe.unstable_shouldYield=Lv;Xe.unstable_wrapCallback=function(t){var e=Jt;return function(){var n=Jt;Jt=e;try{return t.apply(this,arguments)}finally{Jt=n}}}});var Nv=yi((GO,Vv)=>{"use strict";Vv.exports=Ov()});var Ix=yi(ir=>{"use strict";var LE=Ee(),nr=Nv();function F(t){for(var e="https://reactjs.org/docs/error-decoder.html?invariant="+t,n=1;n<arguments.length;n++)e+="&args[]="+encodeURIComponent(arguments[n]);return"Minified React error #"+t+"; visit "+e+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var U1=new Set,Zl={};function os(t,e){ia(t,e),ia(t+"Capture",e)}function ia(t,e){for(Zl[t]=e,t=0;t<e.length;t++)U1.add(e[t])}var Ti=!(typeof window=="undefined"||typeof window.document=="undefined"||typeof window.document.createElement=="undefined"),Kh=Object.prototype.hasOwnProperty,OE=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,bv={},Fv={};function VE(t){return Kh.call(Fv,t)?!0:Kh.call(bv,t)?!1:OE.test(t)?Fv[t]=!0:(bv[t]=!0,!1)}function NE(t,e,n,r){if(n!==null&&n.type===0)return!1;switch(typeof e){case"function":case"symbol":return!0;case"boolean":return r?!1:n!==null?!n.acceptsBooleans:(t=t.toLowerCase().slice(0,5),t!=="data-"&&t!=="aria-");default:return!1}}function bE(t,e,n,r){if(e===null||typeof e=="undefined"||NE(t,e,n,r))return!0;if(r)return!1;if(n!==null)switch(n.type){case 3:return!e;case 4:return e===!1;case 5:return isNaN(e);case 6:return isNaN(e)||1>e}return!1}function wn(t,e,n,r,i,o,s){this.acceptsBooleans=e===2||e===3||e===4,this.attributeName=r,this.attributeNamespace=i,this.mustUseProperty=n,this.propertyName=t,this.type=e,this.sanitizeURL=o,this.removeEmptyString=s}var Wt={};"children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style".split(" ").forEach(function(t){Wt[t]=new wn(t,0,!1,t,null,!1,!1)});[["acceptCharset","accept-charset"],["className","class"],["htmlFor","for"],["httpEquiv","http-equiv"]].forEach(function(t){var e=t[0];Wt[e]=new wn(e,1,!1,t[1],null,!1,!1)});["contentEditable","draggable","spellCheck","value"].forEach(function(t){Wt[t]=new wn(t,2,!1,t.toLowerCase(),null,!1,!1)});["autoReverse","externalResourcesRequired","focusable","preserveAlpha"].forEach(function(t){Wt[t]=new wn(t,2,!1,t,null,!1,!1)});"allowFullScreen async autoFocus autoPlay controls default defer disabled disablePictureInPicture disableRemotePlayback formNoValidate hidden loop noModule noValidate open playsInline readOnly required reversed scoped seamless itemScope".split(" ").forEach(function(t){Wt[t]=new wn(t,3,!1,t.toLowerCase(),null,!1,!1)});["checked","multiple","muted","selected"].forEach(function(t){Wt[t]=new wn(t,3,!0,t,null,!1,!1)});["capture","download"].forEach(function(t){Wt[t]=new wn(t,4,!1,t,null,!1,!1)});["cols","rows","size","span"].forEach(function(t){Wt[t]=new wn(t,6,!1,t,null,!1,!1)});["rowSpan","start"].forEach(function(t){Wt[t]=new wn(t,5,!1,t.toLowerCase(),null,!1,!1)});var jm=/[\-:]([a-z])/g;function Um(t){return t[1].toUpperCase()}"accent-height alignment-baseline arabic-form baseline-shift cap-height clip-path clip-rule color-interpolation color-interpolation-filters color-profile color-rendering dominant-baseline enable-background fill-opacity fill-rule flood-color flood-opacity font-family font-size font-size-adjust font-stretch font-style font-variant font-weight glyph-name glyph-orientation-horizontal glyph-orientation-vertical horiz-adv-x horiz-origin-x image-rendering letter-spacing lighting-color marker-end marker-mid marker-start overline-position overline-thickness paint-order panose-1 pointer-events rendering-intent shape-rendering stop-color stop-opacity strikethrough-position strikethrough-thickness stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width text-anchor text-decoration text-rendering underline-position underline-thickness unicode-bidi unicode-range units-per-em v-alphabetic v-hanging v-ideographic v-mathematical vector-effect vert-adv-y vert-origin-x vert-origin-y word-spacing writing-mode xmlns:xlink x-height".split(" ").forEach(function(t){var e=t.replace(jm,Um);Wt[e]=new wn(e,1,!1,t,null,!1,!1)});"xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type".split(" ").forEach(function(t){var e=t.replace(jm,Um);Wt[e]=new wn(e,1,!1,t,"http://www.w3.org/1999/xlink",!1,!1)});["xml:base","xml:lang","xml:space"].forEach(function(t){var e=t.replace(jm,Um);Wt[e]=new wn(e,1,!1,t,"http://www.w3.org/XML/1998/namespace",!1,!1)});["tabIndex","crossOrigin"].forEach(function(t){Wt[t]=new wn(t,1,!1,t.toLowerCase(),null,!1,!1)});Wt.xlinkHref=new wn("xlinkHref",1,!1,"xlink:href","http://www.w3.org/1999/xlink",!0,!1);["src","href","action","formAction"].forEach(function(t){Wt[t]=new wn(t,1,!1,t.toLowerCase(),null,!0,!0)});function Wm(t,e,n,r){var i=Wt.hasOwnProperty(e)?Wt[e]:null;(i!==null?i.type!==0:r||!(2<e.length)||e[0]!=="o"&&e[0]!=="O"||e[1]!=="n"&&e[1]!=="N")&&(bE(e,n,i,r)&&(n=null),r||i===null?VE(e)&&(n===null?t.removeAttribute(e):t.setAttribute(e,""+n)):i.mustUseProperty?t[i.propertyName]=n===null?i.type===3?!1:"":n:(e=i.attributeName,r=i.attributeNamespace,n===null?t.removeAttribute(e):(i=i.type,n=i===3||i===4&&n===!0?"":""+n,r?t.setAttributeNS(r,e,n):t.setAttribute(e,n))))}var Ei=LE.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED,Mc=Symbol.for("react.element"),Bs=Symbol.for("react.portal"),js=Symbol.for("react.fragment"),Hm=Symbol.for("react.strict_mode"),Qh=Symbol.for("react.profiler"),W1=Symbol.for("react.provider"),H1=Symbol.for("react.context"),$m=Symbol.for("react.forward_ref"),qh=Symbol.for("react.suspense"),Zh=Symbol.for("react.suspense_list"),Ym=Symbol.for("react.memo"),Xi=Symbol.for("react.lazy");Symbol.for("react.scope");Symbol.for("react.debug_trace_mode");var $1=Symbol.for("react.offscreen");Symbol.for("react.legacy_hidden");Symbol.for("react.cache");Symbol.for("react.tracing_marker");var zv=Symbol.iterator;function Dl(t){return t===null||typeof t!="object"?null:(t=zv&&t[zv]||t["@@iterator"],typeof t=="function"?t:null)}var at=Object.assign,Eh;function Il(t){if(Eh===void 0)try{throw Error()}catch(n){var e=n.stack.trim().match(/\n( *(at )?)/);Eh=e&&e[1]||""}return`
 `+Eh+t}var Mh=!1;function Ah(t,e){if(!t||Mh)return"";Mh=!0;var n=Error.prepareStackTrace;Error.prepareStackTrace=void 0;try{if(e)if(e=function(){throw Error()},Object.defineProperty(e.prototype,"props",{set:function(){throw Error()}}),typeof Reflect=="object"&&Reflect.construct){try{Reflect.construct(e,[])}catch(u){var r=u}Reflect.construct(t,[],e)}else{try{e.call()}catch(u){r=u}t.call(e.prototype)}else{try{throw Error()}catch(u){r=u}t()}}catch(u){if(u&&r&&typeof u.stack=="string"){for(var i=u.stack.split(`
 `),o=r.stack.split(`
@@ -901,11 +903,11 @@ const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
 
 /* vídeos (16:9 no computador, 9:16 no celular) */
 const VIDEOS = MOBILE
-  ? { hero:'video/cena1-tinta-m.mp4', gota:'video/gota-preto2.mp4', agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' }
-  : { hero:'video/cena1-tinta.mp4',   gota:'video/gota-preto2.mp4',   agulha:'video/cena3-agulha.mp4', ideia:'video/cena3-agulha.mp4' };
+  ? { hero:'video/cena1-tinta-m.mp4?v=53bafdcd', gota:'video/gota-preto2.mp4?v=d0152b42', agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/cena3-agulha.mp4?v=3d45c3e8' }
+  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-preto2.mp4?v=d0152b42',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/cena3-agulha.mp4?v=3d45c3e8' };
 if (MOBILE){
   const ph=document.querySelector('video[data-key="hero"]'), pg=document.querySelector('video[data-key="gota"]');
-  if (ph) ph.poster='video/cena1-poster-m.jpg'; 
+  if (ph) ph.poster='video/cena1-poster-m.jpg?v=20a365ed'; 
 }
 
 /* ---------------- tinta líquida (WebGL2) — sempre atrás do conteúdo ---------------- */
@@ -1223,7 +1225,7 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
   /* agora o celular também segue a rolagem (vídeo novo tem todos os quadros-chave, o iPhone desenha cada quadro).
      No iPhone o vídeo precisa ser "destravado" uma vez com um toque: dá play e pausa na hora. */
   let playMode = false;
-  if (MOBILE && GOTA){ const unlock=()=>{ const t=GOTA.currentTime; GOTA.style.visibility='hidden'; const back=()=>{ GOTA.pause(); try{ GOTA.currentTime=t; }catch(e){} GOTA.style.visibility=''; }; const pr=GOTA.play(); if(pr&&pr.then) pr.then(back).catch(back); else back(); };
+  if (MOBILE && GOTA){ const unlock=()=>{ const t=GOTA.currentTime; GOTA.style.visibility='hidden'; const back=()=>{ GOTA.pause(); try{ GOTA.currentTime=t; }catch(e){} GOTA.style.visibility=''; }; const pr=GOTA.play(); if(pr&&pr.then) pr.then(back).catch(()=>{ back(); if(GOTA.readyState<2){ try{ GOTA.load(); }catch(e){} } }); else back(); };
     addEventListener('touchstart',unlock,{once:true,passive:true}); GOTA.preload='auto'; }
   if (playMode){
     ScrollTrigger.create({ trigger:story, start:'top 8%', end:'bottom top',   /* a gota só começa com a seção ocupando a tela */
@@ -1274,7 +1276,7 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
 /* ---------------- mão 3D da logo (modelo do Blender) ---------------- */
 (() => {
   const box=document.querySelector('.hero-logo'); if(!box) return;
-  const go=()=>{ if(!window.TemyrHand||!window.THREE||!THREE.GLTFLoader) return; try{ const h3=TemyrHand.mount(box,{ src:'model/temyr-mao.txt', reduce:REDUCE, mobile:MOBILE,
+  const go=()=>{ if(!window.TemyrHand||!window.THREE||!THREE.GLTFLoader) return; try{ const h3=TemyrHand.mount(box,{ src:'model/temyr-mao.txt?v=80dcc86a', reduce:REDUCE, mobile:MOBILE,
       onReady:()=>box.classList.add('is-3d'), onFail:e=>console.warn('mão 3D',e) }); if(h3&&h3.canvas) h3.canvas.addEventListener('webglcontextlost',()=>box.classList.remove('is-3d')); }catch(e){ console.warn('mão 3D',e); } };
   if (document.readyState==='complete') setTimeout(go,150); else addEventListener('load',()=>setTimeout(go,150));
 })();
