@@ -571,13 +571,14 @@ html,body{overflow-x:clip}
 html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s;
   background:url(img/parede-tile.webp?v=efe197d4) left 0 top var(--wy,0px)/auto max(150vh,1100px) repeat-y,url(img/parede-tile.webp?v=efe197d4) right 0 top var(--wy,0px)/auto max(150vh,1100px) repeat-y,#1b1b1b}
 @media (max-width:860px){ html::before{background:url(img/parede-tile.webp?v=efe197d4) center top var(--wy,0px)/100% auto repeat-y,#1b1b1b} }
-:root.concrete::before{opacity:1}
-:root.concrete{--shadow:none;--ink:#1b1b1b;--ink-2:#262626;--top-bg:rgba(20,19,17,.8);--card:rgba(30,28,25,.78);--line:rgba(242,239,232,.13)}
-:root.concrete body{background:transparent}
+/* depois da gota: volta o fundo claro (pele) */
+:root.concrete{--ink:#EEE8DE;--ink-2:#E2DACD;--bone:#0B0B0B;--muted:#5A564F;--line:rgba(11,11,11,.16);--accent-text:#7D5E00;--soft:#2A2824;--shadow:none;--top-bg:rgba(238,232,222,.82);--card:rgba(244,241,234,.55);color-scheme:light}
+:root.concrete body{background:var(--ink)}
+.skin .story .story-video{opacity:0!important}
+.skin .story{background:transparent}
 .concrete .acts-btn,.concrete .act-t{color:var(--accent-text)}
 .act-t,.acts-btn{color:var(--accent-text)}
-.concrete .works .frame,.concrete .about-pics .frame,.concrete .q-img{box-shadow:12px 12px 28px rgba(0,0,0,.55),-6px -6px 22px rgba(85,83,77,.18)}
-.concrete .about-small{outline-color:#1b1b1b}
+.concrete .about-small{outline-color:#EEE8DE}
 
 </style>
 
@@ -1117,7 +1118,7 @@ const GOTA = document.querySelector('video[data-key="gota"]');
   if (REDUCE || !HAS_GSAP){
     story.classList.add('is-static');
     /* sem animação: a paleta clara entra direto quando a história passa da metade */
-    const chk=()=>{ const on = scrollY > story.offsetTop + story.offsetHeight*.5; root.classList.toggle('concrete',on); Fluid.look.bg = on?1:0; };
+    const chk=()=>{ const on = scrollY > story.offsetTop + story.offsetHeight*.5; root.classList.toggle('concrete',on); root.classList.toggle('skin',on); Fluid.look.bg = 0; };
     chk(); addEventListener('scroll',chk,{passive:true}); return;
   }
   gsap.registerPlugin(ScrollTrigger);
@@ -1203,13 +1204,11 @@ void main(){
     skinTarget=on; skinOn=on; if (ftl) ftl.kill();
     fast = fast || scrollVel>1100;
     const gx=ORIGIN.x/100, gy=1-ORIGIN.y/100;
-    const swap=()=>{ root.classList.toggle('concrete',on); Fluid.look.bg=on?1:0; const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=on?'#1b1b1b':'#000000'; };
+    const swap=()=>{ root.classList.toggle('concrete',on); root.classList.toggle('skin',on); Fluid.look.bg=0; const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=on?'#EEE8DE':'#000000'; };
     if (on) Fluid.burst('amber',gx,gy,16,1.5);
-    /* o vídeo da gota já termina no cinza da parede: troca direta, sem mancha por cima */
-    swap(); return;
     if (!Ink){ ftl=gsap.timeline().add(swap); return; }
     Ink.st.p=0; Ink.st.w=0;
-    Ink.start(on?[.106,.106,.106]:[.02,.02,.02], on?[.3,.3,.3]:[.28,.06,0], {x:gx,y:ORIGIN.y/100});
+    Ink.start(on?[.933,.91,.871]:[.02,.02,.02], on?[.5,.36,0]:[.28,.06,0], {x:gx,y:ORIGIN.y/100});
     if (fast) swap();   /* rápido: a cor troca na hora e a tinta só passa por cima */
     ftl=gsap.timeline({onComplete:()=>Ink.stop(), onInterrupt:()=>{ if(root.classList.contains('concrete')!==skinOn) swap(); }})
       .to(Ink.st,{p:1,duration:fast?.28:(on?1.15:.7),ease:on?'power2.in':'power3.in'})
@@ -1252,8 +1251,8 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
       if (!playMode){
         if (GOTA && GOTA.duration){ const t=Math.min(IMPACT_T, Math.min(1,p/.85)*IMPACT_T);   /* vai só até a fumaça cobrir a tela */ if(Math.abs(GOTA.currentTime-t)>.03) GOTA.currentTime=t; }
         const ip = (IMPACT_T-GS)/(dur-GS);
-        if (!skinOn && p >= .64) setSkin(true);   /* vídeo inteiro primeiro, depois a parede */
-        else if (skinOn && p < .6) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
+        if (!skinOn && p >= .8) setSkin(true);   /* vídeo inteiro primeiro, depois a parede */
+        else if (skinOn && p < .74) setSkin(false);   /* liga só quando os trabalhos já ocupam a tela (sem área vazia) */
         state.lastP=p;
       }
       if(!n) return;
