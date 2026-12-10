@@ -216,12 +216,26 @@ h1,h2,.story-line,.hero-sub,.lead{text-shadow:var(--shadow)}
 .band{position:relative;aspect-ratio:21/8;overflow:hidden;
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 70%,transparent 100%)}
 .band video{width:100%;height:100%;object-fit:cover;object-position:center 55%}
-.steps{list-style:none;padding:0;margin:-48px 0 0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.step{padding:32px 28px 8px 0;border-left:0}
-.step + .step{padding-left:28px;border-left:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.step{border-bottom:1px solid var(--line)}
+.step-h{margin:0;font:inherit}
+.step-btn{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;display:grid;grid-template-columns:88px minmax(0,1fr) 46px;align-items:center;gap:16px;padding:28px 0}
+.step-btn:focus-visible{outline:2px solid var(--accent-text);outline-offset:4px;border-radius:4px}
 .step-n{font-family:var(--display);font-size:40px;line-height:1;color:var(--accent-text)}
-.step h3{margin:22px 0 0;font-size:18px;font-weight:600}
-.step p{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.step-t{font-size:clamp(18px,1.9vw,24px);font-weight:600;line-height:1.25}
+.step-x{position:relative;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;color:var(--bone);transition:transform .6s cubic-bezier(.22,1,.36,1),border-color .3s,background-color .3s,color .3s}
+.step-x::before,.step-x::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.step-x::after{transform:translate(-50%,-50%) rotate(90deg)}
+.step-btn:hover .step-x{border-color:var(--accent-text)}
+.step.open .step-x{transform:rotate(135deg);background:var(--accent-text);border-color:var(--accent-text);color:var(--ink)}
+.step-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.22,1,.36,1)}
+.step.open .step-body{grid-template-rows:1fr}
+.step-in{overflow:hidden;min-height:0;padding-left:104px}
+.step-in p{margin:0;max-width:64ch;font-size:16px;line-height:1.6;color:var(--muted);opacity:0;transform:translateY(-10px);transition:opacity .35s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.step-in p + p{margin-top:12px}
+.step-in p:last-child{margin-bottom:30px}
+.step.open .step-in p{opacity:1;transform:none;transition-delay:.12s}
+@media (prefers-reduced-motion:reduce){.step-body,.step-x,.step-in p{transition:none}}
 
 /* ---------- estilos ---------- */
 .styles{border-bottom:1px solid var(--line)}
@@ -318,9 +332,6 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 /* ---------- responsivo ---------- */
 @media (max-width:1080px){
   .meta{display:none}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .step:nth-child(3){padding-left:0;border-left:0}
-  .step:nth-child(n+3){border-top:1px solid var(--line);margin-top:24px}
 }
 @media (max-width:860px){
   :root{--sec:64px;--head:32px}
@@ -348,9 +359,10 @@ fieldset.field legend{padding:0;margin-bottom:8px}
   .about,.quotes,.contact{grid-template-columns:minmax(0,1fr);gap:56px}
   .about-pics{padding:0 32px 72px 0;max-width:460px}
   .band{aspect-ratio:4/3}
-  .steps{margin-top:-24px;grid-template-columns:minmax(0,1fr)}
-  .step,.step + .step{padding:28px 0 20px;border-left:0}
-  .step + .step{border-top:1px solid var(--line);margin-top:0}
+  .step-btn{grid-template-columns:44px minmax(0,1fr) 40px;gap:12px;padding:22px 0}
+  .step-n{font-size:28px}
+  .step-x{width:40px;height:40px}
+  .step-in{padding-left:0}
   .style-row{grid-template-columns:minmax(0,1fr) 46px;gap:10px 16px;padding:28px 0}
   .style-row:hover{padding-left:0}
   .style-arrow{grid-column:2;grid-row:1 / span 3;align-self:center}
@@ -762,16 +774,18 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
   <div class="wrap">
     <div class="sec-head">
       <h2 data-split>Como funciona</h2>
-      <div class="sec-aside">4 passos, da ideia à pele</div>
+      <div class="sec-aside">5 passos, da primeira ideia ao pós-tattoo</div>
     </div>
     <ol class="steps">
-      <li class="step"><span class="step-n">01</span><h3>Você conta a ideia</h3><p>Pelo questionário aqui embaixo, que já chega no WhatsApp do Temyr. Mande referências, foto do local e o que a tattoo significa pra você.</p></li>
-      <li class="step"><span class="step-n">02</span><h3>Eu desenho do zero</h3><p>Uma arte exclusiva pra sua ideia e pro seu corpo. A gente ajusta junto até ficar do jeito certo.</p></li>
-      <li class="step"><span class="step-n">03</span><h3>A sessão</h3><p>Agenda reduzida e atenção total. Você escolhe a trilha que toca enquanto a gente tatua.</p></li>
-      <li class="step"><span class="step-n">04</span><h3>Cicatrização</h3><p>Você sai com as orientações de cuidado pra tattoo cicatrizar bonita e durar.</p></li>
+      <li class="step"><h3 class="step-h"><button class="step-btn" type="button" id="sb1" aria-expanded="false" aria-controls="st1"><span class="step-n">01</span><span class="step-t">O Primeiro Contato</span><span class="step-x" aria-hidden="true"></span></button></h3><div class="step-body" id="st1" role="region" aria-labelledby="sb1" inert><div class="step-in"><p>Tudo começa no formulário aqui embaixo. Você manda as primeiras informações da sua ideia e já cai direto no meu WhatsApp para a gente alinhar o início do projeto.</p></div></div></li>
+      <li class="step"><h3 class="step-h"><button class="step-btn" type="button" id="sb2" aria-expanded="false" aria-controls="st2"><span class="step-n">02</span><span class="step-t">A Avaliação e Criação</span><span class="step-x" aria-hidden="true"></span></button></h3><div class="step-body" id="st2" role="region" aria-labelledby="sb2" inert><div class="step-in"><p>Fazemos uma conversa profunda (online ou presencial) para tirar medidas, entender a sua história e o significado da arte. Aqui eu disseco o conceito usando anatomia e encaixe muscular para criar uma composição inédita, muito além do que você imaginou.</p><p>Ao aprovar, você garante a data e libera a produção exclusiva da arte com um sinal a partir de 25% (valor abatido no dia da tattoo).</p></div></div></li>
+      <li class="step"><h3 class="step-h"><button class="step-btn" type="button" id="sb3" aria-expanded="false" aria-controls="st3"><span class="step-n">03</span><span class="step-t">Preparação da Pele</span><span class="step-x" aria-hidden="true"></span></button></h3><div class="step-body" id="st3" role="region" aria-labelledby="sb3" inert><div class="step-in"><p>Dias antes da sessão, você recebe um guia rápido de preparo corporal. Hidratar a região (como com Nivea Milk), beber bastante água, dormir e se alimentar bem garantem que a sua pele esteja no ponto ideal para receber o pigmento com perfeição.</p></div></div></li>
+      <li class="step"><h3 class="step-h"><button class="step-btn" type="button" id="sb4" aria-expanded="false" aria-controls="st4"><span class="step-n">04</span><span class="step-t">O Dia da Sessão (Exclusividade Total)</span><span class="step-x" aria-hidden="true"></span></button></h3><div class="step-body" id="st4" role="region" aria-labelledby="sb4" inert><div class="step-in"><p>Atendo apenas um cliente por dia: o meu tempo e o estúdio são 100% seus. Sem pressa, com pausas estratégicas, foco absoluto nos detalhes e trilha sonora do seu jeito até a arte ganhar vida na pele.</p></div></div></li>
+      <li class="step"><h3 class="step-h"><button class="step-btn" type="button" id="sb5" aria-expanded="false" aria-controls="st5"><span class="step-n">05</span><span class="step-t">Pós-Tattoo e Acompanhamento</span><span class="step-x" aria-hidden="true"></span></button></h3><div class="step-body" id="st5" role="region" aria-labelledby="sb5" inert><div class="step-in"><p>Eu não sumo depois que a sessão acaba. Você sai com um kit home care de brinde contendo tudo o que precisa para cuidar da pele, além do meu acompanhamento direto durante toda a fase de cicatrização para tirar dúvidas e, se necessário, realizar retoques após 30 dias.</p></div></div></li>
     </ol>
   </div>
 </section>
+<script>document.querySelectorAll('.step-btn').forEach(function(b){var li=b.closest('.step'),bd=li.querySelector('.step-body');b.addEventListener('click',function(){var o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');bd.inert=!o;});bd.addEventListener('transitionend',function(e){if(e.target===bd&&window.ScrollTrigger)ScrollTrigger.refresh();});});</script>
 <section class="sec" id="depoimentos" data-ink="amber">
   <div class="wrap">
     <div class="sec-head">
