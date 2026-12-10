@@ -6,7 +6,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js 'sha256-tBEVSZnSy0cjEB9bT6QsawTs72jYVCup9oKdemlQJnY=' 'sha256-OXEU5W1MSDB9sBFc5s7CmRC78iZqE4kb8oNthCBNlWo=' 'sha256-GkTsbxvw6wlrr03PhzZtq88Ad6XPTyfO9r1Gz6eEoGA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' blob:; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js 'sha256-tBEVSZnSy0cjEB9bT6QsawTs72jYVCup9oKdemlQJnY=' 'sha256-OXEU5W1MSDB9sBFc5s7CmRC78iZqE4kb8oNthCBNlWo=' 'sha256-h/dUAVp6iX5/49Wq1AeZyb1iBRYc77TCpM1Z0V21zdQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' blob:; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",
