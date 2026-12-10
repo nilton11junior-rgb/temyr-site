@@ -51,7 +51,7 @@
 .skin .q-btn:hover{background:#0B0B0B;color:#EEE8DE}
 .skin .field input,.skin .field select,.skin .field textarea,.skin .out textarea{border-color:rgba(11,11,11,.28);background:#F8F4EE}
 .skin .field input::placeholder,.skin .field textarea::placeholder{color:#6D6A64}
-.skin .splash{opacity:.2}
+.skin .splash{opacity:.5}
 .flood{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:140;pointer-events:none;visibility:hidden}
 *{box-sizing:border-box}
 html{background:var(--ink)}
@@ -252,8 +252,8 @@ h1,h2,.story-line,.hero-sub,.lead{text-shadow:var(--shadow)}
 
 /* ---------- depoimentos ---------- */
 .quotes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center}
-.q-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink-2)}
-.q-img img{width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.q-img{position:relative;overflow:hidden;width:fit-content;max-width:100%;margin:0 auto;background:var(--ink-2)}
+.q-img img{display:block;width:auto;max-width:100%;height:min(500px,62vh);object-fit:contain;transition:opacity .45s}
 .q-slide[hidden]{display:none}
 .q-text{margin:0;font-family:var(--display);font-size:clamp(18px,1.8vw,24px);line-height:1.45;text-wrap:pretty}
 .q-who{margin-top:32px;display:flex;flex-direction:column;gap:4px;font-size:15px}
@@ -270,7 +270,7 @@ h1,h2,.story-line,.hero-sub,.lead{text-shadow:var(--shadow)}
 .me img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;outline:2px solid var(--amber);outline-offset:3px}
 .me p{margin:0;font-size:15px;color:var(--soft)}
 .contact-copy > *:not(.splash){position:relative}
-.splash{position:absolute;right:-40px;top:-150px;width:min(430px,90%);height:auto;max-width:none;pointer-events:none;opacity:.26}
+.splash{position:absolute;left:0;right:0;margin:0 auto;top:-200px;width:min(560px,117%);height:auto;max-width:none;pointer-events:none;opacity:.56}
 .big{font-family:var(--display);font-size:clamp(46px,7.4vw,112px);line-height:.95;margin:0}
 .btn-xl{min-height:60px;padding:0 30px;font-size:16px;margin-top:32px}
 .clist{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -367,8 +367,8 @@ fieldset.field legend{padding:0;margin-bottom:8px}
   .style-row:hover{padding-left:0}
   .style-arrow{grid-column:2;grid-row:1 / span 3;align-self:center}
   .style-name,.style-desc,.style-price{grid-column:1}
-  .q-img{aspect-ratio:16/11}
-  .splash{right:-70px;top:-90px;width:min(300px,80%)}
+  .q-img img{height:min(420px,56vh)}
+  .splash{top:-170px;width:min(390px,104%)}
   .form{padding:28px 18px}
   .fgrid{grid-template-columns:minmax(0,1fr)}
   .btn-xl{width:100%}
@@ -797,13 +797,13 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
       </div>
     </div>
     <div class="quotes">
-      <div class="q-img"><img id="qImg" src="works/depo-pescoco.jpg?v=9ab1d64a" alt="Tattoo no pescoço feita pelo Temyr" loading="lazy"></div>
+      <div class="q-img"><img id="qImg" src="works/depo-pescoco.jpg?v=655d80aa" alt="Tattoo no pescoço feita pelo Temyr" loading="lazy"></div>
       <div aria-live="polite">
-        <figure class="q-slide" data-img="works/depo-pescoco.jpg?v=9ab1d64a" style="margin:0">
+        <figure class="q-slide" data-img="works/depo-pescoco.jpg?v=655d80aa" style="margin:0">
           <blockquote class="q-text">“Era minha primeira tattoo e cheguei bem nervoso, sem saber o que esperar. Desde o início, fui muito bem recebido. Ele explicou todo o processo, me deixou tranquilo e respeitou meu tempo. O resultado ficou melhor do que eu imaginava.”</blockquote>
           <figcaption class="q-who"><b>Primeira tatuagem</b><span>Cliente do estúdio</span></figcaption>
         </figure>
-        <figure class="q-slide" data-img="works/depo-costas.jpg?v=c97b553f" style="margin:0" hidden>
+        <figure class="q-slide" data-img="works/depo-costas.jpg?v=918790af" style="margin:0" hidden>
           <blockquote class="q-text">“Gostei muito de como a ideia foi desenvolvida e de como cada detalhe ganhou significado. O que mais me marcou foi a criatividade na construção do desenho e o cuidado na execução. Foi muito especial ver nossa ideia se transformar em uma tatuagem tão bonita e cheia de significado. Estou amando ❤️”</blockquote>
           <figcaption class="q-who"><b>Ideia cheia de significado</b><span>Cliente do estúdio</span></figcaption>
         </figure>
