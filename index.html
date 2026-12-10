@@ -411,7 +411,7 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .ideia-head{text-align:center}
 .ideia-eyebrow{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .ideia .ideia-t{font-size:clamp(28px,3.6vw,46px);line-height:1.12;text-transform:none;letter-spacing:0;max-width:16ch;margin:0 auto}
-.ideia .ideia-video{width:min(300px,72vw);max-width:none;aspect-ratio:9/14;border-radius:22px;border:1.5px solid rgba(245,197,24,.75);
+.ideia .ideia-video{width:min(300px,72vw);max-width:none;aspect-ratio:9/16;border-radius:22px;border:1.5px solid rgba(245,197,24,.75);
   box-shadow:0 0 34px rgba(245,197,24,.22),0 0 2px rgba(245,197,24,.9),0 30px 70px rgba(0,0,0,.6);margin:8px 0 0}
 .ideia-steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:18px;max-width:36ch}
 .ideia-steps li{display:grid;grid-template-columns:2.4em 1fr;align-items:baseline}
@@ -422,7 +422,7 @@ fieldset.field legend{padding:0;margin-bottom:8px}
   .ideia-head{grid-area:head;margin-bottom:12px} .ideia .ideia-video{grid-area:vid;width:320px} .ideia-steps{grid-area:steps;gap:26px}
   .ideia-steps p{font-size:17px}
 }
-@media (max-width:860px){ .ideia .ideia-video{aspect-ratio:9/14;border-radius:20px} }
+@media (max-width:860px){ .ideia .ideia-video{aspect-ratio:9/16;border-radius:20px} }
 
 
 /* hero e ideia colados: sem faixa vazia entre eles */
@@ -644,7 +644,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
     </header>
     <!-- ESPAÇO DO VÍDEO: troque o arquivo em VIDEOS.ideia (no script) e o poster pelo vídeo final do Temyr (vertical) -->
     <figure class="ideia-video">
-      <video data-key="ideia" muted loop playsinline preload="none" poster="video/cena3-poster.jpg?v=48a2fccb" aria-label="Vídeo do processo de tatuagem do Temyr"></video>
+      <video data-key="ideia" muted loop playsinline preload="none" poster="video/ideia-processo-poster.jpg?v=e9d47af5" aria-label="Vídeo do processo de tatuagem do Temyr"></video>
     </figure>
     <ol class="ideia-steps">
       <li><span>01.</span><p>Tudo nasce da ideia ou memória que só existe na sua cabeça.</p></li>
@@ -910,8 +910,8 @@ const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
 
 /* vídeos (16:9 no computador, 9:16 no celular) */
 const VIDEOS = MOBILE
-  ? { hero:'video/cena1-tinta-m.mp4?v=53bafdcd', gota:'video/gota-preto2.mp4?v=d0152b42', agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/cena3-agulha.mp4?v=3d45c3e8' }
-  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-preto2.mp4?v=d0152b42',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/cena3-agulha.mp4?v=3d45c3e8' };
+  ? { hero:'video/cena1-tinta-m.mp4?v=53bafdcd', gota:'video/gota-preto2.mp4?v=d0152b42', agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' }
+  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-preto2.mp4?v=d0152b42',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' };
 if (MOBILE){
   const ph=document.querySelector('video[data-key="hero"]'), pg=document.querySelector('video[data-key="gota"]');
   if (ph) ph.poster='video/cena1-poster-m.jpg?v=20a365ed'; 
