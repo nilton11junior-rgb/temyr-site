@@ -667,7 +667,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 </section>
 
 <section class="story" id="manifesto" style="--n:3.8" data-ink="blood" aria-label="Da gota à pele">
-  <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-preto2-poster.jpg?v=4a01bbb9" aria-hidden="true"></video>
+  <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-ouro-poster.jpg?v=d6416ea5" aria-hidden="true"></video>
 </section>
 
 <section class="sec" id="trabalhos" data-ink="bone">
@@ -923,8 +923,8 @@ const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
 
 /* vídeos (16:9 no computador, 9:16 no celular) */
 const VIDEOS = MOBILE
-  ? { hero:'video/cena1-tinta-m.mp4?v=53bafdcd', gota:'video/gota-preto2.mp4?v=d0152b42', agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' }
-  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-preto2.mp4?v=d0152b42',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' };
+  ? { hero:'video/cena1-tinta-m.mp4?v=53bafdcd', gota:'video/gota-ouro.mp4?v=5d492fed', agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' }
+  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-ouro.mp4?v=5d492fed',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' };
 if (MOBILE){
   const ph=document.querySelector('video[data-key="hero"]'), pg=document.querySelector('video[data-key="gota"]');
   if (ph) ph.poster='video/cena1-poster-m.jpg?v=20a365ed'; 
@@ -1142,7 +1142,7 @@ const GOTA = document.querySelector('video[data-key="gota"]');
   const n=lines.length; const state={p:0}; let cur=0;
 
   /* A GOTA CAI -> o site muda de cor. Instante do impacto em cada vídeo e onde ele acontece na tela */
-  const IMPACT_T = 5.5;   /* gota cinza: tela fica toda no cinza da parede aqui */
+  const IMPACT_T = 5.6;   /* gota dourada: a coroa do respingo sobe aqui */
   const GS = 0;
   const ORIGIN = MOBILE ? {x:50,y:67} : {x:52,y:80};
   let skinOn=false, ftl=null;
