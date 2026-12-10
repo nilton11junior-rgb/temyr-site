@@ -467,8 +467,8 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .story.is-off + #trabalhos{margin-top:0}
 :root.wall::before{opacity:1}
 @media (min-width:861px){ .story .story-video{object-fit:contain!important;mix-blend-mode:normal} }
-/* celular em pé: a gota dourada é horizontal; mostra a agulha e a coroa inteiras no meio da tela */
-@media (max-width:860px) and (orientation:portrait){ .story .story-video{object-fit:contain!important;transform:scale(1.7);transform-origin:50% 50%} }
+/* celular em pé: a gota preenche a tela inteira, centrada na agulha e na coroa */
+@media (max-width:860px) and (orientation:portrait){ .story .story-video{object-fit:cover!important;object-position:48% 50%!important} }
 .sec.ideia{position:relative;z-index:2;background:var(--ink)}
 /* ---------- React Bits no site ---------- */
 .rb-sparks{position:fixed;inset:0;z-index:170;pointer-events:none}
@@ -1146,7 +1146,7 @@ const GOTA = document.querySelector('video[data-key="gota"]');
   /* A GOTA CAI -> o site muda de cor. Instante do impacto em cada vídeo e onde ele acontece na tela */
   const IMPACT_T = 5.6;   /* gota dourada: a coroa do respingo sobe aqui */
   const GS = 0;
-  const ORIGIN = MOBILE ? {x:50,y:55} : {x:50,y:64};
+  const ORIGIN = MOBILE ? {x:50,y:62} : {x:50,y:64};
   let skinOn=false, ftl=null;
 
   /* MANCHA DE TINTA VIVA: shader WebGL. A tinta se espalha do impacto com bordas orgânicas,
