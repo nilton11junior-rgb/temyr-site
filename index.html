@@ -450,6 +450,9 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 @media (orientation:landscape) and (max-height:600px){ .story .story-video{object-fit:contain!important} }
 /* Trabalhos já sobe de dentro da fumaça: sem trecho vazio entre a gota e a seção */
 #trabalhos{position:relative;z-index:3;margin-top:-55vh;margin-top:-55svh}
+/* vídeo da transição desligado enquanto o novo não chega: sem a seção da gota, Trabalhos vem direto */
+.story.is-off{display:none!important}
+.story.is-off + #trabalhos{margin-top:0}
 :root.wall::before{opacity:1}
 @media (min-width:861px){ .story .story-video{object-fit:contain!important;mix-blend-mode:normal} }
 .sec.ideia{position:relative;z-index:2;background:var(--ink)}
@@ -651,7 +654,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
   </div>
 </section>
 
-<section class="story" id="manifesto" style="--n:3.8" data-ink="blood" aria-label="Da gota à pele">
+<section class="story is-off" id="manifesto" hidden style="--n:3.8" data-ink="blood" aria-label="Da gota à pele">
   <video class="story-video" data-key="gota" muted playsinline preload="auto" poster="video/gota-preto2-poster.jpg?v=4a01bbb9" aria-hidden="true"></video>
 </section>
 
