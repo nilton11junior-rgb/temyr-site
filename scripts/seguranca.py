@@ -28,7 +28,7 @@ csp = "; ".join([
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'self'",
+    "frame-ancestors 'none'",
     "upgrade-insecure-requests",
 ])
 
@@ -41,10 +41,19 @@ cfg = {
             {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
             {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"},
             {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"},
+            # só HTTPS, sempre (o navegador recusa qualquer versão sem cadeado do site)
+            {"key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload"},
+            # ninguém consegue colocar o site dentro de outro (golpe de "clique falso" por cima dos botões)
+            {"key": "X-Frame-Options", "value": "DENY"},
+            {"key": "X-Permitted-Cross-Domain-Policies", "value": "none"},
         ]},
-        {"source": "/(video|works|img|brand|model)/(.*)", "headers": [
-            {"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"},
+        # arquivos com ?v=<hash> no endereço: guardar por 1 ano (mudou o arquivo, muda o endereço)
+        {"source": "/(video|works|img|brand|model|js)/(.*)", "headers": [
+            {"key": "Cache-Control", "value": "public, max-age=31536000, immutable"},
         ]},
+        # a página sempre confere se tem versão nova
+        {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache, must-revalidate"}]},
+        {"source": "/index.html", "headers": [{"key": "Cache-Control", "value": "no-cache, must-revalidate"}]},
     ],
 }
 (ROOT / 'vercel.json').write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding='utf-8')

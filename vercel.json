@@ -6,7 +6,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js 'sha256-tBEVSZnSy0cjEB9bT6QsawTs72jYVCup9oKdemlQJnY=' 'sha256-OXEU5W1MSDB9sBFc5s7CmRC78iZqE4kb8oNthCBNlWo=' 'sha256-P7kUr0m4fnfZvhHsfqsE+uGgAqLzj3Ke6epMPKSRi14='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' blob:; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js 'sha256-tBEVSZnSy0cjEB9bT6QsawTs72jYVCup9oKdemlQJnY=' 'sha256-ZQPktmSQBgRqv2QBceJHDZLTqfB/hk1zERKOKjACq+w=' 'sha256-OXEU5W1MSDB9sBFc5s7CmRC78iZqE4kb8oNthCBNlWo=' 'sha256-P7kUr0m4fnfZvhHsfqsE+uGgAqLzj3Ke6epMPKSRi14='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' blob:; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",
@@ -23,15 +23,45 @@
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
         }
       ]
     },
     {
-      "source": "/(video|works|img|brand|model)/(.*)",
+      "source": "/(video|works|img|brand|model|js)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
         }
       ]
     }

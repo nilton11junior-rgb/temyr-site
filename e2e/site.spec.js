@@ -185,3 +185,22 @@ test('F05-S1 sem JavaScript o formulário não manda dados pela URL', async ({ b
   await page.locator('#quiz button[type=submit]').click({ force: true, timeout: 5000 }); await page.waitForTimeout(800);
   expect(page.url()).not.toContain('nome='); await ctx.close();
 });
+
+test('S01 segurança: links oficiais certos e trava desfaz troca de link', async ({ page }) => {
+  await page.goto('/');
+  const hrefs = await page.$$eval('a[href^="http"], a[href^="mailto:"]', l => l.map(a => a.getAttribute('href')));
+  for (const h of hrefs) {
+    if (/fonts\.g/.test(h)) continue;
+    expect([WA, 'https://www.instagram.com/temyr.ink/', 'mailto:projetos.temyr@gmail.com']).toContain(h);
+  }
+  // alguém tenta trocar os links pela página
+  await page.evaluate(() => {
+    document.querySelectorAll('a[href*="wa.me"]').forEach(a => a.setAttribute('href', 'https://wa.me/5500000000000'));
+    document.querySelectorAll('a[href*="instagram"]').forEach(a => a.setAttribute('href', 'https://www.instagram.com/golpe/'));
+    const x = document.createElement('a'); x.href = 'https://site-falso.example/'; x.id = 'falso'; document.body.appendChild(x);
+  });
+  await page.waitForTimeout(50);
+  expect(new Set(await page.$$eval('a[href*="wa.me"]', l => l.map(a => a.getAttribute('href'))))).toEqual(new Set([WA]));
+  expect(new Set(await page.$$eval('a[href*="instagram"]', l => l.map(a => a.getAttribute('href'))))).toEqual(new Set(['https://www.instagram.com/temyr.ink/']));
+  expect(await page.$eval('#falso', a => a.hasAttribute('href'))).toBe(false);
+});

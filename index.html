@@ -901,6 +901,31 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
   <span class="fab-txt">Orçamento</span>
 </a>
 
+<script>/* TRAVA DOS LINKS: os únicos contatos oficiais ficam gravados aqui. Se algo na página tentar trocar
+   um link de WhatsApp, Instagram ou e-mail (extensão, script injetado, edição da página), ele volta ao oficial;
+   link para qualquer outro site de fora é desligado. */
+(function(){
+  var OFICIAL={wa:'https://wa.me/message/IAPX54EXRFSAF1',ig:'https://www.instagram.com/temyr.ink/',mail:'mailto:projetos.temyr@gmail.com'};
+  var FORA_OK={'wa.me':1,'www.instagram.com':1,'instagram.com':1};
+  Object.freeze(OFICIAL);
+  function trava(a){
+    var h=a.getAttribute('href'); if(!h||h.charAt(0)==='#') return;
+    var low=h.toLowerCase();
+    if(/wa\.me|whatsapp/.test(low)){ if(h!==OFICIAL.wa) a.setAttribute('href',OFICIAL.wa); return; }
+    if(low.indexOf('instagram')>=0){ if(h!==OFICIAL.ig) a.setAttribute('href',OFICIAL.ig); return; }
+    if(low.indexOf('mailto:')===0){ if(low.split('?')[0]!==OFICIAL.mail) a.setAttribute('href',OFICIAL.mail); return; }
+    if(/^(javascript|data|vbscript):/.test(low.replace(/\s/g,''))){ a.removeAttribute('href'); return; }
+    try{ var u=new URL(h,location.href); if(u.origin!==location.origin && !FORA_OK[u.hostname]) a.removeAttribute('href'); }catch(e){ a.removeAttribute('href'); }
+  }
+  function tudo(){ var l=document.querySelectorAll('a[href]'); for(var i=0;i<l.length;i++) trava(l[i]); }
+  document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('a[href]'); if(a) trava(a); },true);
+  document.addEventListener('auxclick',function(e){ var a=e.target&&e.target.closest&&e.target.closest('a[href]'); if(a) trava(a); },true);
+  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var m=ms[i];
+    if(m.type==='attributes'&&m.target.tagName==='A') trava(m.target);
+    else for(var j=0;j<m.addedNodes.length;j++){ var n=m.addedNodes[j]; if(n.nodeType!==1) continue; if(n.tagName==='A') trava(n); if(n.querySelectorAll){ var l=n.querySelectorAll('a[href]'); for(var k=0;k<l.length;k++) trava(l[k]); } } } })
+    .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tudo); else tudo();
+})();</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-FassWWYNEPQsuRQm+59KIMcDetEc30bNyE9yfx16Ok8lvoowyH81LtrPmLWltJMh" crossorigin="anonymous" defer></script>
 <script src="js/hand3d.js?v=8c25affd" defer></script>
