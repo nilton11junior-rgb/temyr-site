@@ -466,7 +466,7 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .story.is-off{display:none!important}
 .story.is-off + #trabalhos{margin-top:0}
 :root.wall::before{opacity:1}
-@media (min-width:861px){ .story .story-video{object-fit:contain!important;mix-blend-mode:normal} }
+@media (min-width:861px){ .story .story-video{object-fit:cover!important;mix-blend-mode:normal} }
 /* celular em pé: a gota preenche a tela inteira, centrada na agulha e na coroa */
 @media (max-width:860px) and (orientation:portrait){ .story .story-video{object-fit:cover!important;object-position:50% 50%!important} }
 .sec.ideia{position:relative;z-index:2;background:var(--ink)}
@@ -926,7 +926,7 @@ const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
 /* vídeos (16:9 no computador, 9:16 no celular) */
 const VIDEOS = MOBILE
   ? { hero:'video/cena1-tinta-m.mp4?v=53bafdcd', gota:'video/gota-creme.mp4?v=e493dd7c', agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' }
-  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-creme.mp4?v=e493dd7c',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' };
+  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-creme-d.mp4?v=4843b232',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' };
 if (MOBILE){
   const ph=document.querySelector('video[data-key="hero"]'), pg=document.querySelector('video[data-key="gota"]');
   if (ph) ph.poster='video/cena1-poster-m.jpg?v=20a365ed'; 
