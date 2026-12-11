@@ -204,3 +204,20 @@ test('S01 segurança: links oficiais certos e trava desfaz troca de link', async
   expect(new Set(await page.$$eval('a[href*="instagram"]', l => l.map(a => a.getAttribute('href'))))).toEqual(new Set(['https://www.instagram.com/temyr.ink/']));
   expect(await page.$eval('#falso', a => a.hasAttribute('href'))).toBe(false);
 });
+
+test('S02 mão 3D: com placa de vídeo carrega o three.js sob demanda; sem placa fica a logo parada', async ({ browser }) => {
+  // aparelho "com GPU": finge um renderizador de hardware
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.addInitScript(() => { for (const C of [WebGLRenderingContext, window.WebGL2RenderingContext].filter(Boolean)) { const g = C.prototype.getParameter; C.prototype.getParameter = function (p) { return p === 37446 ? 'Apple GPU' : g.call(this, p); }; } });
+  if (THREE) await page.route(/cdn\.jsdelivr\.net\/npm\/three@0\.147\.0\/(.*)/, r => { const m = r.request().url().match(/three@0\.147\.0\/(.*)$/); r.fulfill({ path: path.join(THREE, m[1]), contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' } }); });
+  await page.goto('/');
+  await expect(page.locator('.hero-logo.is-3d')).toHaveCount(1, { timeout: 20000 });
+  expect(await page.evaluate(() => !!window.THREE)).toBe(true);
+  await ctx.close();
+  // aparelho sem GPU (desenho por software): nada de three.js, logo parada visível
+  const c2 = await browser.newContext(); const p2 = await c2.newPage();
+  await p2.goto('/'); await p2.waitForTimeout(2500);
+  expect(await p2.evaluate(() => ({ soft: !!window.__softGL, three: !!window.THREE, d3: document.querySelector('.hero-logo').classList.contains('is-3d') }))).toEqual({ soft: true, three: false, d3: false });
+  await c2.close();
+});

@@ -19,3 +19,6 @@ Métrica: mediana / p95 do tempo de cada quadro e nº de quadros acima de 100 ms
 | Fotos em WebP 600/1000 px com `<picture>` (JPG de reserva) | 3,3 MB → 2,9 MB | mantido |
 | Fontes no próprio site (sem Google Fonts, com preload) | FCP 4,1 s → 2,0 s (parte disso é a compressão) | mantido |
 | LCP ~6 s: é a animação de entrada do logo depois do carregamento | — | decisão de design, não mexido |
+| PageSpeed (Moto G Power): TBT 28 s, 7 MB. Causa: fumaça WebGL + mão 3D desenhadas por software (sem GPU) | — | — |
+| Sem GPU (SwiftShader/llvmpipe): fumaça e mão 3D desligadas, three.js e modelo (4 MB) não baixam | local: TBT 980 → 340 ms, 2,9 MB | mantido |
+| Gota não pré-carrega mais 3 s após o load (só perto da seção ou no toque) | −2,4 MB no teste | mantido |
