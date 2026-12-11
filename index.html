@@ -12,9 +12,16 @@
 <title>TEMYR – Tatuagem autoral no Rio de Janeiro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/png" href="brand/favicon.png?v=1c442d9e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/montserrat-400.woff2?v=6e2658ad" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/zen-dots-400.woff2?v=ff52cb62" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Zen Dots';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/zen-dots-400.woff2?v=ff52cb62) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/montserrat-400.woff2?v=6e2658ad) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-500.woff2?v=12a7d81d) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-600.woff2?v=a4f64ab8) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-700.woff2?v=ae5da15d) format('woff2')}
+picture{display:contents}
+</style>
 <style>
 /* Sistema: um fundo só (o preto dos vídeos), tinta líquida atrás de tudo, e toda seção abre do mesmo jeito:
    linha fina + título à esquerda + contagem ou ação à direita. Ritmo vertical único. Tema escuro único, por escolha. */
@@ -680,47 +687,47 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
     </div>
     <div class="works">
       <figure class="work is-feature" data-title="Cansado, Jamais Vencido" data-desc="Esta tatuagem nasceu do desejo de eternizar a resiliência. Ela representa as cicatrizes invisíveis de quem já enfrentou inúmeras tempestades e sente o peso da jornada, mas mantém intacta a sua força. A imponência de um leão que conhece o cansaço da batalha, mas jamais baixa a guarda.">
-        <button class="frame" type="button" aria-label="Ampliar: Aura do Guerreiro"><img src="works/aura-guerreiro-v2.jpg?v=0f7558b3" alt="Aura do Guerreiro: guerreiro e dragão em realismo no antebraço" width="1040" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Aura do Guerreiro"><picture><source type="image/webp" srcset="works/w/aura-guerreiro-v2-600.webp?v=a21d1c26 600w, works/w/aura-guerreiro-v2-1000.webp?v=a442f435 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/aura-guerreiro-v2.jpg?v=0f7558b3" alt="Aura do Guerreiro: guerreiro e dragão em realismo no antebraço" width="1040" height="1300"></picture></button>
         <figcaption><b>Aura do Guerreiro</b><span>Realismo, antebraço</span></figcaption>
       </figure>
       <figure class="work" data-desc="Projeto desenvolvido para eternizar o marco zero da história do cliente: o ano em que tudo começou. A tipografia expressiva carrega o peso da sua trajetória e superação, complementada por uma cruz minimalista sob os olhos que traduz sua identidade de forma sutil e autêntica.">
-        <button class="frame" type="button" aria-label="Ampliar: 1996"><img src="works/pescoco-lettering.jpg?v=92c6f90d" alt="Lettering em blackwork no pescoço de um cliente" loading="lazy" decoding="async" width="975" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: 1996"><picture><source type="image/webp" srcset="works/w/pescoco-lettering-600.webp?v=1c2d61ac 600w, works/w/pescoco-lettering-1000.webp?v=293691b3 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/pescoco-lettering.jpg?v=92c6f90d" alt="Lettering em blackwork no pescoço de um cliente" loading="lazy" decoding="async" width="975" height="1300"></picture></button>
         <figcaption><b>1996</b><span>Dark Lettering</span></figcaption>
       </figure>
       <figure class="work" data-desc="Uma criação exclusiva que representa a personalidade marcante e a dualidade da cliente. A composição faz referência à mitologia da súcubo e sua estética vampírica, unindo sensualidade, mistério e poder por meio de traços e sombras intensas em blackwork.">
-        <button class="frame" type="button" aria-label="Ampliar: Sucubus"><img src="works/sucubus-v3.jpg?v=d6c1bd78" alt="Tattoo darkart de demônia com morcego no antebraço" loading="lazy" decoding="async" width="905" height="1207"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Sucubus"><picture><source type="image/webp" srcset="works/w/sucubus-v3-600.webp?v=f0f399ac 600w, works/w/sucubus-v3-1000.webp?v=322370e0 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/sucubus-v3.jpg?v=d6c1bd78" alt="Tattoo darkart de demônia com morcego no antebraço" loading="lazy" decoding="async" width="905" height="1207"></picture></button>
         <figcaption><b>Sucubus</b><span>Blackwork</span></figcaption>
       </figure>
       <figure class="work" data-desc="Uma composição autoral criada para representar a identidade do cliente além dos clichês. O projeto integra detalhes em microrrealismo inspirados em Fullmetal Alchemist, Star Wars, The Last of Us e Chainsaw Man à sua paixão pela fotografia, conectando universo geek e profissão com precisão e fluidez.">
-        <button class="frame" type="button" aria-label="Ampliar: Troca Equivalente"><img src="works/troca-equivalente-v2.jpg?v=ad3ad631" alt="Tattoo geek em fineline nas costas da mão" loading="lazy" decoding="async" width="912" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Troca Equivalente"><picture><source type="image/webp" srcset="works/w/troca-equivalente-v2-600.webp?v=c92458e8 600w, works/w/troca-equivalente-v2-1000.webp?v=b82b7337 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/troca-equivalente-v2.jpg?v=ad3ad631" alt="Tattoo geek em fineline nas costas da mão" loading="lazy" decoding="async" width="912" height="1300"></picture></button>
         <figcaption><b>Troca Equivalente</b><span>Conceptual Micro-Realism</span></figcaption>
       </figure>
       <figure class="work" data-desc="Criação exclusiva pensada para materializar a identidade da cliente na pele, unindo linhas intensas, movimento e um equilíbrio preciso entre força e sensualidade.">
-        <button class="frame" type="button" aria-label="Ampliar: Musa Dark"><img src="works/musa-dark.jpg?v=da88b834" alt="Tattoo dark ornamental na lateral do corpo de uma cliente" loading="lazy" decoding="async" width="975" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Musa Dark"><picture><source type="image/webp" srcset="works/w/musa-dark-600.webp?v=78f6fe76 600w, works/w/musa-dark-1000.webp?v=ca605149 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/musa-dark.jpg?v=da88b834" alt="Tattoo dark ornamental na lateral do corpo de uma cliente" loading="lazy" decoding="async" width="975" height="1300"></picture></button>
         <figcaption><b>Musa Dark</b><span>Dark Ornamental</span></figcaption>
       </figure>
       <figure class="work" data-desc="Uma homenagem à paixão do cliente pela mitologia oriental. Desenvolvida sob medida em blackwork, a arte destaca a fluidez e a imponência do dragão chinês por meio de traços marcantes, texturas e profundidade.">
-        <button class="frame" type="button" aria-label="Ampliar: Dragão Chinês"><img src="works/dragao-oriental.jpg?v=b8bae81f" alt="Dragão oriental em preto e cinza na panturrilha" loading="lazy" decoding="async" width="1000" height="1231"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Dragão Chinês"><picture><source type="image/webp" srcset="works/w/dragao-oriental-600.webp?v=0c4d12a1 600w, works/w/dragao-oriental-1000.webp?v=212b86d7 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/dragao-oriental.jpg?v=b8bae81f" alt="Dragão oriental em preto e cinza na panturrilha" loading="lazy" decoding="async" width="1000" height="1231"></picture></button>
         <figcaption><b>Dragão Chinês</b><span>Blackwork</span></figcaption>
       </figure>
       <figure class="work">
-        <button class="frame" type="button" aria-label="Ampliar: Arcanjo"><img src="works/arcanjo-v4.jpg?v=81338170" alt="Arcanjo realista no braço descendo até a mão" loading="lazy" decoding="async" width="919" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Arcanjo"><picture><source type="image/webp" srcset="works/w/arcanjo-v4-600.webp?v=4f3b0cfe 600w, works/w/arcanjo-v4-1000.webp?v=fc5918c1 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/arcanjo-v4.jpg?v=81338170" alt="Arcanjo realista no braço descendo até a mão" loading="lazy" decoding="async" width="919" height="1300"></picture></button>
         <figcaption><b>Arcanjo</b><span>Realismo, braço e mão</span></figcaption>
       </figure>
       <figure class="work">
-        <button class="frame" type="button" aria-label="Ampliar: Rosa com espinhos"><img src="works/rosa-v2.jpg?v=aa0cdcbd" alt="Rosa com galhos de espinhos no peitoral" loading="lazy" decoding="async" width="936" height="702"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Rosa com espinhos"><picture><source type="image/webp" srcset="works/w/rosa-v2-600.webp?v=a33dea72 600w, works/w/rosa-v2-1000.webp?v=b08d3c4e 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/rosa-v2.jpg?v=aa0cdcbd" alt="Rosa com galhos de espinhos no peitoral" loading="lazy" decoding="async" width="936" height="702"></picture></button>
         <figcaption><b>Rosa com espinhos</b><span>Blackwork, peitoral</span></figcaption>
       </figure>
       <figure class="work" data-desc="Arte exclusiva criada para materializar a conexão e o amor do cliente pelo mar, equilibrando textura, profundidade e delicadeza.">
-        <button class="frame" type="button" aria-label="Ampliar: O Mapa"><img src="works/bussola-mapa.jpg?v=ad717fc7" alt="Bússola sobre mapa em realismo no antebraço" loading="lazy" decoding="async" width="984" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: O Mapa"><picture><source type="image/webp" srcset="works/w/bussola-mapa-600.webp?v=f3f32884 600w, works/w/bussola-mapa-1000.webp?v=f4f47f6f 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/bussola-mapa.jpg?v=ad717fc7" alt="Bússola sobre mapa em realismo no antebraço" loading="lazy" decoding="async" width="984" height="1300"></picture></button>
         <figcaption><b>O Mapa</b><span>Realismo preto e cinza</span></figcaption>
       </figure>
       <figure class="work" data-desc="Projeto desenvolvido para refletir sobre a passagem implacável do tempo e sua soberania sobre tudo o que nasce e vive. Inspirada no mito de Cronus, a figura que devorava os próprios filhos como metáfora do tempo consumindo a juventude, a arte traduz o ciclo entre o início e o fim com dramaticidade e contrastes profundos em blackwork.">
-        <button class="frame" type="button" aria-label="Ampliar: Ira de Cronus"><img src="works/cronus-v4.jpg?v=a0e85106" alt="Tattoo darkart na lateral da cabeça descendo pelo pescoço" loading="lazy" decoding="async" width="973" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Ira de Cronus"><picture><source type="image/webp" srcset="works/w/cronus-v4-600.webp?v=83564196 600w, works/w/cronus-v4-1000.webp?v=5ca708be 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/cronus-v4.jpg?v=a0e85106" alt="Tattoo darkart na lateral da cabeça descendo pelo pescoço" loading="lazy" decoding="async" width="973" height="1300"></picture></button>
         <figcaption><b>Ira de Cronus</b><span>Blackwork</span></figcaption>
       </figure>
       <figure class="work">
-        <button class="frame" type="button" aria-label="Ampliar: Coração e coroa de espinhos"><img src="works/coracao-espinhos.jpg?v=ac1e8c52" alt="Coração anatômico com coroa de espinhos no peito" loading="lazy" decoding="async" width="975" height="1300"></button>
+        <button class="frame" type="button" aria-label="Ampliar: Coração e coroa de espinhos"><picture><source type="image/webp" srcset="works/w/coracao-espinhos-600.webp?v=0db05b2f 600w, works/w/coracao-espinhos-1000.webp?v=fd722536 1000w" sizes="(max-width: 860px) 78vw, 420px"><img src="works/coracao-espinhos.jpg?v=ac1e8c52" alt="Coração anatômico com coroa de espinhos no peito" loading="lazy" decoding="async" width="975" height="1300"></picture></button>
         <figcaption><b>Coração e coroa de espinhos</b><span>Blackwork, peito</span></figcaption>
       </figure>
     </div>
@@ -744,8 +751,8 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
     </div>
     <div class="about">
       <div class="about-pics">
-        <div class="frame about-main"><img src="img/jhow-retrato.jpg?v=7a089000" alt="Temyr de perfil, com as mãos tatuadas cruzadas" loading="lazy" decoding="async" width="1099" height="1466" style="object-position:center 30%"></div>
-        <div class="frame about-small"><img src="img/jhow-perfil.jpg?v=b489a56a" alt="Temyr de perfil com a mão em blackwork no queixo" loading="lazy" decoding="async" width="1099" height="1466" style="object-position:center 40%"></div>
+        <div class="frame about-main"><picture><source type="image/webp" srcset="img/w/jhow-retrato-600.webp?v=368c62df 600w, img/w/jhow-retrato-1000.webp?v=00a9eb07 1000w" sizes="(max-width: 860px) 90vw, 520px"><img src="img/jhow-retrato.jpg?v=7a089000" alt="Temyr de perfil, com as mãos tatuadas cruzadas" loading="lazy" decoding="async" width="1099" height="1466" style="object-position:center 30%"></picture></div>
+        <div class="frame about-small"><picture><source type="image/webp" srcset="img/w/jhow-perfil-600.webp?v=ad2da578 600w, img/w/jhow-perfil-1000.webp?v=8203a9d0 1000w" sizes="(max-width: 860px) 90vw, 520px"><img src="img/jhow-perfil.jpg?v=b489a56a" alt="Temyr de perfil com a mão em blackwork no queixo" loading="lazy" decoding="async" width="1099" height="1466" style="object-position:center 40%"></picture></div>
       </div>
       <div class="about-text">
         <div class="acts is-clamped" id="acts">
@@ -799,17 +806,17 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
       </div>
     </div>
     <div class="quotes">
-      <div class="q-img"><img id="qImg" src="works/depo-pescoco.jpg?v=655d80aa" alt="Tattoo no pescoço feita pelo Temyr" loading="lazy"></div>
+      <div class="q-img"><img id="qImg" src="works/depo-pescoco.webp?v=7619b269" alt="Tattoo no pescoço feita pelo Temyr" loading="lazy"></div>
       <div aria-live="polite">
-        <figure class="q-slide" data-img="works/depo-pescoco.jpg?v=655d80aa" style="margin:0">
+        <figure class="q-slide" data-img="works/depo-pescoco.webp?v=7619b269" style="margin:0">
           <blockquote class="q-text">“Era minha primeira tattoo e cheguei bem nervoso, sem saber o que esperar. Desde o início, fui muito bem recebido. Ele explicou todo o processo, me deixou tranquilo e respeitou meu tempo. O resultado ficou melhor do que eu imaginava.”</blockquote>
           <figcaption class="q-who"><b>Primeira tatuagem</b><span>Cliente do estúdio</span></figcaption>
         </figure>
-        <figure class="q-slide" data-img="works/depo-costas.jpg?v=918790af" style="margin:0" hidden>
+        <figure class="q-slide" data-img="works/depo-costas.webp?v=8386fe06" style="margin:0" hidden>
           <blockquote class="q-text">“Gostei muito de como a ideia foi desenvolvida e de como cada detalhe ganhou significado. O que mais me marcou foi a criatividade na construção do desenho e o cuidado na execução. Foi muito especial ver nossa ideia se transformar em uma tatuagem tão bonita e cheia de significado. Estou amando ❤️”</blockquote>
           <figcaption class="q-who"><b>Ideia cheia de significado</b><span>Cliente do estúdio</span></figcaption>
         </figure>
-        <figure class="q-slide" data-img="works/depo-antebraco.jpg?v=83f3f756" style="margin:0" hidden>
+        <figure class="q-slide" data-img="works/depo-antebraco.webp?v=ee1b7e53" style="margin:0" hidden>
           <blockquote class="q-text">“Realizar esse projeto com o Temyr foi o gasto mais impulsivo e mais bem feito da minha vida, a forma como ele expressa o amor à profissão e como ele deposita toda a atenção e o cuidado em cada traço minúsculo da tatuagem me encanta, tatuar com ele tá sendo uma experiência muito foda, eu estou bizarramente apaixonado pela tatuagem, digo e repito, melhor investimento que eu tive 🗣️🗣️”</blockquote>
           <figcaption class="q-who"><b>Melhor investimento</b><span>Cliente do estúdio</span></figcaption>
         </figure>
@@ -833,7 +840,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
         <a class="btn btn-amber btn-xl" data-magnet href="#quiz">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>
           <span>Começar meu orçamento</span></a>
-        <div class="me"><img src="img/jhow-aponta.jpg?v=154fe1a8" alt="" width="400" height="400" loading="lazy"><p>Quem responde a mensagem é o próprio Temyr.</p></div>
+        <div class="me"><picture><source type="image/webp" srcset="img/w/jhow-aponta-600.webp?v=1b0883c8 600w, img/w/jhow-aponta-1000.webp?v=1b0883c8 1000w" sizes="(max-width: 860px) 90vw, 520px"><img src="img/jhow-aponta.jpg?v=154fe1a8" alt="" width="400" height="400" loading="lazy"></picture><p>Quem responde a mensagem é o próprio Temyr.</p></div>
         <ul class="clist">
           <li><a href="https://www.instagram.com/temyr.ink/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg>@temyr.ink<small>Instagram</small></a></li>
           <li><a href="mailto:projetos.temyr@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>E-mail<small>projetos.temyr@gmail.com</small></a></li>
@@ -1142,8 +1149,13 @@ const GOTA = document.querySelector('video[data-key="gota"]');
   const tryPlay=v=>{ if(v.dataset.key==='hero'){ v.defaultPlaybackRate=.825; v.playbackRate=.825; } const p=v.play&&v.play(); if(p&&p.catch) p.catch(()=>{});};
   const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ if(!v.src) v.src=VIDEOS[v.dataset.key]; tryPlay(v);} else v.pause(); }),{rootMargin:'200px 0px'});
   document.querySelectorAll('video[data-key]').forEach(v=>{ if(v!==GOTA) io.observe(v); });
-  if (GOTA){ GOTA.muted=true; GOTA.setAttribute('muted',''); GOTA.playsInline=true; GOTA.src=VIDEOS.gota;
-    if (!MOBILE) GOTA.addEventListener('loadeddata',()=>{const p=GOTA.play(); if(p&&p.then) p.then(()=>GOTA.pause()).catch(()=>{});},{once:true}); }
+  if (GOTA){ GOTA.muted=true; GOTA.setAttribute('muted',''); GOTA.playsInline=true;
+    /* a gota (2 MB) só começa a baixar quando a seção está chegando, ou com a página já parada; o topo carrega primeiro */
+    window.__loadGota=()=>{ if(GOTA.getAttribute('src')) return; GOTA.src=VIDEOS.gota;
+      if (!MOBILE) GOTA.addEventListener('loadeddata',()=>{const p=GOTA.play(); if(p&&p.then) p.then(()=>GOTA.pause()).catch(()=>{});},{once:true}); };
+    const gio=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ gio.disconnect(); window.__loadGota(); } },{rootMargin:'200% 0px'});
+    gio.observe(GOTA.closest('section')||GOTA);
+    addEventListener('load',()=>setTimeout(()=>window.__loadGota(),3000),{once:true}); }
 })();
 
 /* ---------------- cor da tinta por seção ---------------- */
@@ -1263,7 +1275,7 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
   /* agora o celular também segue a rolagem (vídeo novo tem todos os quadros-chave, o iPhone desenha cada quadro).
      No iPhone o vídeo precisa ser "destravado" uma vez com um toque: dá play e pausa na hora. */
   let playMode = false;
-  if (MOBILE && GOTA){ const unlock=()=>{ const t=GOTA.currentTime; GOTA.style.visibility='hidden'; const back=()=>{ GOTA.pause(); try{ GOTA.currentTime=t; }catch(e){} GOTA.style.visibility=''; }; const pr=GOTA.play(); if(pr&&pr.then) pr.then(back).catch(()=>{ back(); if(GOTA.readyState<2){ try{ GOTA.load(); }catch(e){} } }); else back(); };
+  if (MOBILE && GOTA){ const unlock=()=>{ if(window.__loadGota) window.__loadGota(); const t=GOTA.currentTime; GOTA.style.visibility='hidden'; const back=()=>{ GOTA.pause(); try{ GOTA.currentTime=t; }catch(e){} GOTA.style.visibility=''; }; const pr=GOTA.play(); if(pr&&pr.then) pr.then(back).catch(()=>{ back(); if(GOTA.readyState<2){ try{ GOTA.load(); }catch(e){} } }); else back(); };
     addEventListener('touchstart',unlock,{once:true,passive:true}); GOTA.preload='auto'; }
   if (playMode){
     ScrollTrigger.create({ trigger:story, start:'top 8%', end:'bottom top',   /* a gota só começa com a seção ocupando a tela */

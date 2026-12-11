@@ -3,7 +3,7 @@ Assim o celular baixa a versão nova sempre que um arquivo muda, mesmo com cache
 Rode depois de editar e ANTES de scripts/seguranca.py (os hashes do CSP mudam).
 Uso: python3 scripts/versao.py [index.html ...]  (a raiz dos arquivos é a pasta do html)"""
 import hashlib, os, re, sys
-PAT = re.compile(r'(?<![\w/.-])((?:video|works|img|brand|model|js)/[A-Za-z0-9_.-]+\.(?:mp4|jpe?g|png|webp|svg|txt|js))(\?v=[0-9a-f]+)?')
+PAT = re.compile(r'(?<![\w/.-])((?:video|works|img|brand|model|js|fonts)/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.(?:mp4|jpe?g|png|webp|svg|txt|js|woff2))(\?v=[0-9a-f]+)?')
 for html in sys.argv[1:] or ['index.html']:
     root = os.path.dirname(os.path.abspath(html)); s = open(html).read(); cache = {}; faltando = set()
     def rep(m):

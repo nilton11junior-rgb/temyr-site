@@ -18,8 +18,8 @@ for attrs, body in re.findall(r'<script([^>]*)>(.*?)</script>', html, re.S):
 csp = "; ".join([
     "default-src 'self'",
     "script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js " + " ".join(hashes),
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     "img-src 'self' data: blob:",
     "media-src 'self'",
     "connect-src 'self' blob:",
@@ -48,7 +48,7 @@ cfg = {
             {"key": "X-Permitted-Cross-Domain-Policies", "value": "none"},
         ]},
         # arquivos com ?v=<hash> no endereço: guardar por 1 ano (mudou o arquivo, muda o endereço)
-        {"source": "/(video|works|img|brand|model|js)/(.*)", "headers": [
+        {"source": "/(video|works|img|brand|model|js|fonts)/(.*)", "headers": [
             {"key": "Cache-Control", "value": "public, max-age=31536000, immutable"},
         ]},
         # a página sempre confere se tem versão nova
