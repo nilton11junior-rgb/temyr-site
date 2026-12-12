@@ -32,8 +32,9 @@ test('F01-H1 abre; botões de orçamento levam ao questionário; links de WhatsA
   await page.waitForTimeout(1500);
   await page.getByRole('link', { name: 'Dar vida à minha ideia' }).click();
   await page.waitForTimeout(2200);
-  const top = await page.evaluate(() => document.getElementById('quiz').getBoundingClientRect().top);
-  expect(Math.abs(top), 'questionário perto do topo').toBeLessThan(260);
+  // perto do topo, ou a página já chegou no fim (tela grande: o questionário é o último bloco)
+  const { top, atEnd } = await page.evaluate(() => ({ top: document.getElementById('quiz').getBoundingClientRect().top, atEnd: innerHeight + scrollY >= document.documentElement.scrollHeight - 4 }));
+  expect(Math.abs(top) < 260 || (atEnd && top < 700), 'questionário à vista').toBe(true);
   const links = page.locator(`a[href="${WA}"]`);
   expect(await links.count()).toBe(2);   // a bolha e o botão final do questionário
   for (const a of await links.all()) { await expect(a).toHaveAttribute('target', '_blank'); await expect(a).toHaveAttribute('rel', /noopener/); }
