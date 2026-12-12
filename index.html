@@ -430,18 +430,19 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .ideia-head{text-align:center}
 .ideia-eyebrow{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .ideia .ideia-t{font-size:clamp(28px,3.6vw,46px);line-height:1.12;text-transform:none;letter-spacing:0;max-width:16ch;margin:0 auto}
-.ideia .ideia-video{width:min(300px,72vw);max-width:none;aspect-ratio:9/16;border-radius:22px;border:1.5px solid rgba(245,197,24,.75);
+.ideia .ideia-video{width:min(300px,72vw);max-width:none;aspect-ratio:576/812;border-radius:22px;border:1.5px solid rgba(245,197,24,.75);
   box-shadow:0 0 34px rgba(245,197,24,.22),0 0 2px rgba(245,197,24,.9),0 30px 70px rgba(0,0,0,.6);margin:8px 0 0}
 .ideia-steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:18px;max-width:36ch}
 .ideia-steps li{display:grid;grid-template-columns:2.4em 1fr;align-items:baseline}
 .ideia-steps span{font-family:var(--display);color:var(--accent-text);font-size:15px}
 .ideia-steps p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
+.ideia-steps.one-by-one li{grid-area:1/1}   /* um tópico por vez, todos no mesmo lugar */
 @media (min-width:861px){
   .ideia-in{grid-template-columns:auto minmax(0,38ch);grid-template-areas:"head head" "vid steps";column-gap:72px;justify-content:center;align-items:center}
   .ideia-head{grid-area:head;margin-bottom:12px} .ideia .ideia-video{grid-area:vid;width:320px} .ideia-steps{grid-area:steps;gap:26px}
   .ideia-steps p{font-size:17px}
 }
-@media (max-width:860px){ .ideia .ideia-video{aspect-ratio:9/16;border-radius:20px} }
+@media (max-width:860px){ .ideia .ideia-video{aspect-ratio:576/812;border-radius:20px} }
 
 
 /* hero e ideia colados: sem faixa vazia entre eles */
@@ -665,7 +666,7 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
     </header>
     <!-- ESPAÇO DO VÍDEO: troque o arquivo em VIDEOS.ideia (no script) e o poster pelo vídeo final do Temyr (vertical) -->
     <figure class="ideia-video">
-      <video data-key="ideia" muted loop playsinline preload="none" poster="video/ideia-processo-poster.jpg?v=e9d47af5" aria-label="Vídeo do processo de tatuagem do Temyr"></video>
+      <video data-key="ideia" muted loop playsinline preload="none" poster="video/ideia-processo-poster.jpg?v=dfdc5cfd" aria-label="Vídeo do processo de tatuagem do Temyr"></video>
     </figure>
     <ol class="ideia-steps">
       <li><span>01.</span><p>Tudo nasce da ideia ou memória que só existe na sua cabeça.</p></li>
@@ -953,8 +954,8 @@ const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
 
 /* vídeos (16:9 no computador, 9:16 no celular) */
 const VIDEOS = MOBILE
-  ? { hero:'video/cena1-tinta-m.mp4?v=53bafdcd', gota:'video/gota-creme.mp4?v=e493dd7c', agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' }
-  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-creme-d.mp4?v=4843b232',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=f046fc7e' };
+  ? { hero:'video/cena1-tinta-m.mp4?v=53bafdcd', gota:'video/gota-creme.mp4?v=e493dd7c', agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=a260bd8f' }
+  : { hero:'video/cena1-tinta.mp4?v=6269a640',   gota:'video/gota-creme-d.mp4?v=4843b232',   agulha:'video/cena3-agulha.mp4?v=3d45c3e8', ideia:'video/ideia-processo.mp4?v=a260bd8f' };
 if (MOBILE){
   const ph=document.querySelector('video[data-key="hero"]'), pg=document.querySelector('video[data-key="gota"]');
   if (ph) ph.poster='video/cena1-poster-m.jpg?v=20a365ed'; 
@@ -1354,9 +1355,12 @@ if (HAS_GSAP && !REDUCE){
   tl.from('.ideia-eyebrow',{opacity:0,y:18,duration:.6,ease:'power2.out'})
     .from('.ideia .ideia-video',{opacity:0,y:60,scale:.92,duration:1.1,ease:'power3.out'},'-=.2');
   /* a seção fica presa: a pessoa vê o vídeo e, rolando, os tópicos aparecem um a um */
-  gsap.set('.ideia-steps li',{opacity:0,y:28});
+  /* um tópico por vez: quando o próximo entra, o anterior sai */
+  const steps=gsap.utils.toArray('.ideia-steps li'); document.querySelector('.ideia-steps').classList.add('one-by-one');
+  gsap.set(steps,{opacity:0,y:28});
   const st=gsap.timeline({scrollTrigger:{trigger:'#ideia',start:'top top',end:'+=170%',pin:true,scrub:.6,anticipatePin:1}});
-  gsap.utils.toArray('.ideia-steps li').forEach((li,i)=>st.to(li,{opacity:1,y:0,duration:1,ease:'power2.out'},i*1.2));
+  steps.forEach((li,i)=>{ st.to(li,{opacity:1,y:0,duration:.8,ease:'power2.out'},i*1.4);
+    if(i<steps.length-1) st.to(li,{opacity:0,y:-28,duration:.6,ease:'power2.in'},i*1.4+1.0); });
   st.to({}, {duration:.8});
   /* a seção presa foi criada depois dos gatilhos de baixo: reordena pra gota e o fundo calcularem a posição certa */
   ScrollTrigger.sort(); ScrollTrigger.refresh();
