@@ -1112,7 +1112,10 @@ if (!REDUCE && window.Lenis){
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const id = a.getAttribute('href'); const el = id === '#' ? null : document.querySelector(id);
   if (!el) return; e.preventDefault();
-  if (lenis) lenis.scrollTo(el, { offset: id === '#inicio' ? 0 : -20 }); else el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' });
+  /* a página muda de altura no caminho (seções presas, fotos carregando): ao chegar, confere e corrige o alvo */
+  const off = id === '#inicio' ? 0 : -20;
+  if (lenis) lenis.scrollTo(el, { offset: off, onComplete: () => { if (Math.abs(el.getBoundingClientRect().top + off) > 40) lenis.scrollTo(el, { offset: off, duration: .5 }); } });
+  else el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' });
   if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1'); el.focus({ preventScroll:true });
 }));
 
@@ -1344,7 +1347,7 @@ ScrollTrigger.create({ trigger:'#trabalhos', start:'top 85%', onEnter:()=>{ if(!
 if (window.TemyrBits && !document.documentElement.classList.contains('no-bits')) {
   try {
     TemyrBits.mount({ mobile: MOBILE, reduce: REDUCE, onMenu: open => { if (lenis) open ? lenis.stop() : lenis.start(); },
-      scrollTo: el => { if (lenis) lenis.scrollTo(el, { offset: -20 }); else el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }); } });
+      scrollTo: el => { if (lenis) lenis.scrollTo(el, { offset: -20, onComplete: () => { if (Math.abs(el.getBoundingClientRect().top - 20) > 40) lenis.scrollTo(el, { offset: -20, duration: .5 }); } }); else el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }); } });
     if (HAS_GSAP) setTimeout(() => ScrollTrigger.refresh(), 300);
   } catch (e) { console.warn('React Bits', e); }
 }
