@@ -28,14 +28,14 @@ test('F01-H1 abre; botões de orçamento levam ao questionário; links de WhatsA
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   for (const name of ['Dar vida à minha ideia', 'Começar meu orçamento']) await expect(page.getByRole('link', { name })).toHaveAttribute('href', '#quiz');
-  await expect(page.locator('a.fab')).toHaveAttribute('href', '#quiz');
+  await expect(page.locator('a.fab')).toHaveAttribute('href', WA);   // a bolha é o atalho para o WhatsApp
   await page.waitForTimeout(1500);
-  await page.locator('a.fab').click();
+  await page.getByRole('link', { name: 'Dar vida à minha ideia' }).click();
   await page.waitForTimeout(2200);
   const top = await page.evaluate(() => document.getElementById('quiz').getBoundingClientRect().top);
   expect(Math.abs(top), 'questionário perto do topo').toBeLessThan(260);
   const links = page.locator(`a[href="${WA}"]`);
-  expect(await links.count()).toBeGreaterThanOrEqual(2);
+  expect(await links.count()).toBe(2);   // a bolha e o botão final do questionário
   for (const a of await links.all()) { await expect(a).toHaveAttribute('target', '_blank'); await expect(a).toHaveAttribute('rel', /noopener/); }
 });
 

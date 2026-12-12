@@ -6,7 +6,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js 'sha256-tBEVSZnSy0cjEB9bT6QsawTs72jYVCup9oKdemlQJnY=' 'sha256-ZQPktmSQBgRqv2QBceJHDZLTqfB/hk1zERKOKjACq+w=' 'sha256-OXEU5W1MSDB9sBFc5s7CmRC78iZqE4kb8oNthCBNlWo=' 'sha256-ZXWI1zgdjbrjMvdQHw3BnDOykLbAhjeBltGVWQ1m6M0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' blob:; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js 'sha256-tBEVSZnSy0cjEB9bT6QsawTs72jYVCup9oKdemlQJnY=' 'sha256-ZQPktmSQBgRqv2QBceJHDZLTqfB/hk1zERKOKjACq+w=' 'sha256-bsGos6I+7Sox8bvy46mg6JnOiRvF7YPBRa3OE7Vrr1Y=' 'sha256-ZXWI1zgdjbrjMvdQHw3BnDOykLbAhjeBltGVWQ1m6M0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' blob:; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",
